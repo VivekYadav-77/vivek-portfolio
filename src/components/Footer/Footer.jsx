@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { useRotatingTypewriter } from '../hooks/useTypewriter.js';
-import ContactForm from './ContactForm';
-import Resume from '../assests/Vivek_Yadav_2.pdf';
+import { useRotatingTypewriter } from '../../hooks/useTypewriter.js';
+import ContactForm from '../ContactForm/ContactForm.jsx';
+import Resume from '../../assests/Vivek_Yadav_2.pdf';
 export default function Footer() {
   const [showResumeMenu, setShowResumeMenu] = useState(false);
   const [showEmailMenu, setShowEmailMenu] = useState(false);

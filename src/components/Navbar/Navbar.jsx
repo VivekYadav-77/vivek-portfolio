@@ -1,13 +1,6 @@
 import { useState, useEffect } from 'react';
-import ThemeToggle from './ThemeToggle';
-
-const navLinks = [
-  { name: 'About', id: 'terminal' },
-  { name: 'Stack', id: 'stack' },
-  { name: 'Projects', id: 'projects' },
-  { name: 'Validation', id: 'certs' },
-  { name: 'Contact', id: 'contact' },
-];
+import ThemeToggle from '../ThemeToggle/ThemeToggle';
+import { navLinks } from '../../constants/navigation';
 
 export default function Navbar({ isDark, onToggleTheme }) {
   const [activeSection, setActiveSection] = useState('terminal');

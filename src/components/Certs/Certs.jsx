@@ -1,8 +1,8 @@
 import { useState } from "react";
-import GenAi from "../certificates/VI_GenAi.png"
-import DataAnalysis from "../certificates/DataAnalysis.png"
-import WebDesign from "../certificates/WebDesign.png"
-import CodeForge from "../certificates/CodeForge.png"
+import GenAi from "../../certificates/VI_GenAi.png"
+import DataAnalysis from "../../certificates/DataAnalysis.png"
+import WebDesign from "../../certificates/WebDesign.png"
+import CodeForge from "../../certificates/CodeForge.png"
 export default function Certs() {
   // State to handle the modal visibility and the currently selected image
   const [modalOpen, setModalOpen] = useState(false);

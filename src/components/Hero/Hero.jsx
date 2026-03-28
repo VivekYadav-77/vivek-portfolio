@@ -1,4 +1,4 @@
-import VYimage from '../assests/VYimage.jpeg'
+import VYimage from '../../assests/VYimage.jpeg'
 
 export default function Hero() {
   return (
