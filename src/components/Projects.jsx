@@ -1,3 +1,4 @@
+import React from 'react';
 import CodexEnvironment from '../Images/CodexEnvironment.png';
 import Shortly from '../Images/Shortly.png';
 import TheRoustingHouse from '../Images/TheRoustingHouse.png';
@@ -47,7 +48,7 @@ const projects = [
     description: 'Git Foundry is an interactive, single-page application (SPA) designed to take developers from version control beginners to Git masters.',
     tags: ['Html','CSS','JavaScript'],
     number: '004',
-    color: 'primary',
+    color: 'secondary',
     link: 'https://github.com/VivekYadav-77/Git-Mastery-Spa',
     liveLink: ' https://vivekyadav-77.github.io/Git-Mastery-Spa/',
     image: GitMastry,
@@ -59,7 +60,7 @@ const projects = [
     description: 'Multi-tenant marketplace engine with complex vendor onboarding workflows and automated billing reconciliation.',
     tags: ['JAVA','DSA'],
     number: '005',
-    color: 'primary',
+    color: 'tertiary',
     link: 'https://github.com/VivekYadav-77/Java-Foundry',
     liveLink: 'https://github.com/VivekYadav-77/Java-Foundry', 
     image: JavaFoundry,
@@ -67,8 +68,44 @@ const projects = [
   },
 ];
 
+// 1. Define the complete Tailwind class names for each color theme
+const colorStyles = {
+  primary: {
+    text: 'text-primary',
+    bg: 'bg-primary',
+    bg10: 'bg-primary/10',
+    border: 'border-primary',
+    border20: 'border-primary/20',
+    border30: 'border-primary/30',
+    hoverBg10: 'hover:bg-primary/10',
+  },
+  secondary: {
+    text: 'text-secondary',
+    bg: 'bg-secondary',
+    bg10: 'bg-secondary/10',
+    border: 'border-secondary',
+    border20: 'border-secondary/20',
+    border30: 'border-secondary/30',
+    hoverBg10: 'hover:bg-secondary/10',
+  },
+  tertiary: {
+    text: 'text-tertiary',
+    bg: 'bg-tertiary',
+    bg10: 'bg-tertiary/10',
+    border: 'border-tertiary',
+    border20: 'border-tertiary/20',
+    border30: 'border-tertiary/30',
+    hoverBg10: 'hover:bg-tertiary/10',
+  }
+};
+
 function ProjectCard({ project }) {
   const { title, subtitle, description, tags, number, color, link, liveLink, image, offset } = project;
+  
+  // 2. Select the correct color theme based on the project's color property
+  // We use a fallback to 'primary' just in case an invalid color is passed
+  const theme = colorStyles[color] || colorStyles.primary;
+
   return (
     <div className={`group relative${offset ? ' md:mt-24' : ''}`}>
       <div className="isometric-card bg-surface-container border border-white/5 overflow-hidden rounded-lg">
@@ -78,11 +115,16 @@ function ProjectCard({ project }) {
           alt={title}
         />
         <div className="absolute inset-0 glass-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-center p-8 bg-black/80">
-          <h3 className={`font-headline font-black text-3xl tracking-tight uppercase text-${color} mb-4`}>{title}</h3>
+          
+          {/* 3. Apply the statically defined Tailwind classes from the theme object */}
+          <h3 className={`font-headline font-black text-3xl tracking-tight uppercase ${theme.text} mb-4`}>{title}</h3>
           <p className="font-body text-sm text-on-surface mb-6 leading-relaxed">{description}</p>
+          
           <div className="flex flex-wrap gap-2 mb-6">
             {tags.map(tag => (
-              <span key={tag} className={`px-3 py-1 bg-${color}/10 border border-${color}/20 text-${color} text-[10px] uppercase font-bold rounded`}>{tag}</span>
+              <span key={tag} className={`px-3 py-1 ${theme.bg10} border ${theme.border20} ${theme.text} text-[10px] uppercase font-bold rounded`}>
+                {tag}
+              </span>
             ))}
           </div>
           
@@ -91,7 +133,7 @@ function ProjectCard({ project }) {
               href={link} 
               target="_blank" 
               rel="noopener noreferrer"
-              className={`flex-1 flex justify-center items-center gap-2 py-2 px-4 border border-${color} text-${color} hover:bg-${color}/10 transition-colors uppercase text-xs font-bold tracking-widest rounded`}
+              className={`flex-1 flex justify-center items-center gap-2 py-2 px-4 border ${theme.border} ${theme.text} ${theme.hoverBg10} transition-colors uppercase text-xs font-bold tracking-widest rounded`}
             >
               Repo <span className="material-symbols-outlined text-sm">code</span>
             </a>
@@ -99,7 +141,7 @@ function ProjectCard({ project }) {
               href={liveLink} 
               target="_blank" 
               rel="noopener noreferrer"
-              className={`flex-1 flex justify-center items-center gap-2 py-2 px-4 bg-${color} text-black hover:opacity-90 transition-opacity uppercase text-xs font-bold tracking-widest rounded`}
+              className={`flex-1 flex justify-center items-center gap-2 py-2 px-4 ${theme.bg} text-black hover:opacity-90 transition-opacity uppercase text-xs font-bold tracking-widest rounded`}
             >
               Visit <span className="material-symbols-outlined text-sm">open_in_new</span>
             </a>
@@ -109,7 +151,7 @@ function ProjectCard({ project }) {
         <div className="p-8 group-hover:opacity-0 transition-opacity">
           <div className="flex justify-between items-start mb-4">
             <h3 className="font-headline font-black text-3xl tracking-tight uppercase">{title}</h3>
-            <span className={`font-label text-xs text-${color} border border-${color}/30 px-2 py-1`}>{number}</span>
+            <span className={`font-label text-xs ${theme.text} border ${theme.border30} px-2 py-1`}>{number}</span>
           </div>
           <p className="font-body text-sm text-outline mb-2 leading-relaxed">{subtitle}</p>
         </div>

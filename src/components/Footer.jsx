@@ -4,8 +4,10 @@ import ContactForm from './ContactForm';
 import Resume from '../assests/Vivek_Yadav_2.pdf';
 export default function Footer() {
   const [showResumeMenu, setShowResumeMenu] = useState(false);
+  const [showEmailMenu, setShowEmailMenu] = useState(false);
+  const [copied, setCopied] = useState(false);
   const menuRef = useRef(null);
-
+  const emailMenuRef = useRef(null);
   const phrases = [
     "VIVEK_YADAV.INIT()",
     `System.out.println("Let's collaborate on your next big project.");`,
@@ -24,8 +26,11 @@ export default function Footer() {
       if (menuRef.current && !menuRef.current.contains(event.target)) {
         setShowResumeMenu(false);
       }
+      if (emailMenuRef.current && !emailMenuRef.current.contains(event.target)) {
+        setShowEmailMenu(false);
+      }
     }
-    
+
     // Bind the event listener
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
@@ -33,6 +38,14 @@ export default function Footer() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText('shivamyadav9462@gmail.com'); // <-- UPDATE YOUR EMAIL HERE
+    setCopied(true);
+    setTimeout(() => {
+      setCopied(false);
+      setShowEmailMenu(false); // Optional: close menu after copying
+    }, 2000);
+  };
 
   return (
     <footer className="py-32 px-12 bg-[#050505] text-on-surface relative border-t border-white/5" id="contact">
@@ -45,7 +58,7 @@ export default function Footer() {
               </code>
               <span className="w-2 h-6 bg-cyan-400 cursor-blink animate-pulse"></span>
             </div>
-            
+
             <h2 className="font-headline text-[10vw] font-black leading-[0.85] tracking-tighter opacity-10 select-none absolute -left-20 pointer-events-none text-black dark:text-white">
               CONNECT_
             </h2>
@@ -53,7 +66,7 @@ export default function Footer() {
               Available for High-Impact Roles.
             </h3>
           </div>
-          
+
           <div className="flex flex-wrap gap-8 text-sm font-label tracking-widest uppercase items-center relative z-20">
             <a className="text-stone-400 hover:text-cyan-400 transition-colors flex items-center gap-2" href="https://github.com/VivekYadav-77" target="_blank" rel="noopener noreferrer">
               <span className="material-symbols-outlined text-base">code</span> GITHUB
@@ -61,10 +74,10 @@ export default function Footer() {
             <a className="text-stone-400 hover:text-cyan-400 transition-colors flex items-center gap-2" href="https://www.linkedin.com/in/vivekyadav94/" target="_blank" rel="noopener noreferrer">
               <span className="material-symbols-outlined text-base">person_add</span> LINKEDIN
             </a>
-            
+
             {/* Resume Dropdown Container */}
             <div className="relative" ref={menuRef}>
-              <button 
+              <button
                 onClick={() => setShowResumeMenu(!showResumeMenu)}
                 className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showResumeMenu ? 'text-cyan-400' : 'text-stone-400 hover:text-cyan-400'}`}
               >
@@ -75,19 +88,19 @@ export default function Footer() {
               {showResumeMenu && (
                 <div className="absolute bottom-full left-0 mb-4 bg-[#111] border border-white/10 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[160px] transform transition-all z-50">
                   {/* View Option */}
-                  <a 
-                    href={Resume} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
+                  <a
+                    href={Resume}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="px-5 py-4 text-stone-300 hover:text-cyan-400 hover:bg-white/5 transition-colors flex items-center gap-3 text-xs font-label uppercase tracking-wider border-b border-white/5"
                     onClick={() => setShowResumeMenu(false)}
                   >
                     <span className="material-symbols-outlined text-[16px]">visibility</span> View
                   </a>
                   {/* Download Option */}
-                  <a 
-                    href={Resume} 
-                    download="Vivek_Yadav_Resume.pdf" 
+                  <a
+                    href={Resume}
+                    download="Vivek_Yadav_Resume.pdf"
                     className="px-5 py-4 text-stone-300 hover:text-cyan-400 hover:bg-white/5 transition-colors flex items-center gap-3 text-xs font-label uppercase tracking-wider"
                     onClick={() => setShowResumeMenu(false)}
                   >
@@ -96,9 +109,41 @@ export default function Footer() {
                 </div>
               )}
             </div>
+            {/* Email Dropdown Container */}
+            <div className="relative" ref={emailMenuRef}>
+              <button
+                onClick={() => {
+                  setShowEmailMenu(!showEmailMenu);
+                  setShowResumeMenu(false); // Close resume menu if open
+                }}
+                className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showEmailMenu ? 'text-cyan-400' : 'text-stone-400 hover:text-cyan-400'}`}
+              >
+                <span className="material-symbols-outlined text-base">mail</span> EMAIL
+              </button>
+
+              {/* Email Popup Menu */}
+              {showEmailMenu && (
+                <div className="absolute bottom-full left-0 mb-4 bg-[#111] border border-white/10 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[220px] transform transition-all z-50">
+                  <div className="px-5 py-4 border-b border-white/5 flex items-center justify-center bg-black/20">
+                    <span className="text-stone-300 text-sm font-mono tracking-normal normal-case">
+                      shivamyadav9462@gmail.com{/* <-- UPDATE YOUR EMAIL HERE */}
+                    </span>
+                  </div>
+                  <button
+                    onClick={handleCopyEmail}
+                    className="px-5 py-4 text-stone-300 hover:text-cyan-400 hover:bg-white/5 transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">
+                      {copied ? 'check' : 'content_copy'}
+                    </span>
+                    {copied ? 'COPIED!' : 'COPY EMAIL'}
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
-        
+
         {/* IDE Contact Form */}
         <ContactForm />
       </div>

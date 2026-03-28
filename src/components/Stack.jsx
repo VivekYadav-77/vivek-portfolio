@@ -7,20 +7,25 @@ export default function Stack() {
           <div className="h-px flex-grow bg-outline-variant/30 mb-4 hidden md:block"></div>
           <div className="font-label text-xs tracking-[0.2em] text-outline uppercase mb-4">[ TECHNICAL_INFRASTRUCTURE_GRAPH ]</div>
         </div>
+        
         <div className="relative min-h-[600px] flex items-center justify-center">
           {/* Animated SVG Background Lines */}
           <svg 
-  className="absolute inset-0 w-full h-full pointer-events-none opacity-60 dark:opacity-20" 
-  preserveAspectRatio="xMidYMid slice" 
-  viewBox="0 0 1000 600"
->
-  <path className="topology-line stroke-secondary stroke-2 fill-none" d="M200 300 L500 300"></path>
-  <path className="topology-line stroke-primary stroke-2 fill-none" d="M500 300 L800 300"></path>
-  <path className="topology-line stroke-tertiary stroke-2 fill-none" d="M500 150 L500 300"></path>
-  <path className="topology-line stroke-on-surface stroke-2 fill-none" d="M500 300 L500 450"></path>
-  <path className="topology-line stroke-secondary stroke-1 fill-none" d="M200 300 L500 150"></path>
-  <path className="topology-line stroke-primary stroke-1 fill-none" d="M800 300 L500 450"></path>
-</svg>
+            className="absolute inset-0 w-full h-full pointer-events-none opacity-60 dark:opacity-20" 
+            preserveAspectRatio="xMidYMid slice" 
+            viewBox="0 0 1000 600"
+          >
+            <path className="topology-line stroke-secondary stroke-2 fill-none" d="M200 300 L500 300"></path>
+            <path className="topology-line stroke-primary stroke-2 fill-none" d="M500 300 L800 300"></path>
+            <path className="topology-line stroke-tertiary stroke-2 fill-none" d="M500 150 L500 300"></path>
+            <path className="topology-line stroke-on-surface stroke-2 fill-none" d="M500 300 L500 450"></path>
+            <path className="topology-line stroke-secondary stroke-1 fill-none" d="M200 300 L500 150"></path>
+            <path className="topology-line stroke-primary stroke-1 fill-none" d="M800 300 L500 450"></path>
+            
+            {/* NEW: DevOps to Center Hub Connection */}
+            <path className="topology-line stroke-tertiary stroke-2 fill-none dark:stroke-tertiary/80" d="M200 450 L500 300"></path>
+          </svg>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10 w-full max-w-5xl">
             {/* Center Hub */}
             <div className="md:col-start-2 md:row-start-2 flex justify-center items-center">
@@ -28,6 +33,7 @@ export default function Stack() {
                 <span className="material-symbols-outlined text-4xl text-outline-variant group-hover:text-primary transition-colors">settings_input_component</span>
               </div>
             </div>
+
             {/* Node 1: Frontend/UI */}
             <div className="md:col-start-1 md:row-start-2 flex justify-center items-center">
               <div className="p-6 bg-surface-container border border-secondary/20 rounded-xl shadow-[0_0_20px_rgba(76,215,246,0.1)] hover:shadow-[0_0_30px_rgba(76,215,246,0.2)] hover:scale-105 transition-all duration-300 w-full max-w-[240px]">
@@ -42,6 +48,7 @@ export default function Stack() {
                 </div>
               </div>
             </div>
+
             {/* Node 2: Backend/DSA */}
             <div className="md:col-start-2 md:row-start-1 flex justify-center items-center">
               <div className="p-6 bg-surface-container border border-primary/20 rounded-xl shadow-[0_0_20px_rgba(37,99,235,0.1)] hover:shadow-[0_0_30px_rgba(37,99,235,0.2)] hover:scale-105 transition-all duration-300 w-full max-w-[240px]">
@@ -56,6 +63,7 @@ export default function Stack() {
                 </div>
               </div>
             </div>
+
             {/* Node 3: Data Store */}
             <div className="md:col-start-3 md:row-start-2 flex justify-center items-center">
               <div className="p-6 bg-surface-container border border-tertiary-fixed/20 rounded-xl shadow-[0_0_20px_rgba(255,181,150,0.1)] hover:shadow-[0_0_30px_rgba(255,181,150,0.2)] hover:scale-105 transition-all duration-300 w-full max-w-[240px]">
@@ -70,6 +78,7 @@ export default function Stack() {
                 </div>
               </div>
             </div>
+
             {/* Node 4: Real-Time */}
             <div className="md:col-start-2 md:row-start-3 flex justify-center items-center">
               <div className="p-6 bg-surface-container border border-on-surface/20 rounded-xl shadow-[0_0_20px_rgba(229,226,225,0.05)] hover:shadow-[0_0_30px_rgba(229,226,225,0.1)] hover:scale-105 transition-all duration-300 w-full max-w-[240px]">
@@ -84,6 +93,7 @@ export default function Stack() {
                 </div>
               </div>
             </div>
+
             {/* Node 5: DevOps */}
             <div className="md:col-start-1 md:row-start-3 flex justify-center items-center">
               <div className="p-6 bg-surface-container border border-tertiary/20 rounded-xl shadow-[0_0_20px_rgba(255,181,150,0.1)] hover:shadow-[0_0_30px_rgba(255,181,150,0.2)] hover:scale-105 transition-all duration-300 w-full max-w-[240px]">
@@ -98,6 +108,7 @@ export default function Stack() {
                 </div>
               </div>
             </div>
+            
           </div>
         </div>
       </div>

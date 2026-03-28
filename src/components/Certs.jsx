@@ -2,6 +2,7 @@ import { useState } from "react";
 import GenAi from "../certificates/VI_GenAi.png"
 import DataAnalysis from "../certificates/DataAnalysis.png"
 import WebDesign from "../certificates/WebDesign.png"
+import CodeForge from "../certificates/CodeForge.png"
 export default function Certs() {
   // State to handle the modal visibility and the currently selected image
   const [modalOpen, setModalOpen] = useState(false);
@@ -118,30 +119,16 @@ export default function Certs() {
 
             {/* MongoDB Cert */}
             <div 
-              onClick={() => openCertificate({DataAnalysis})}
+              onClick={() => openCertificate(CodeForge)}
               className="md:col-span-3 lg:col-span-5 row-span-1 bg-surface-container border-l-4 border-outline p-6 hover:bg-white/5 transition-all group rounded-lg relative overflow-hidden cursor-pointer"
             >
               <div className="absolute inset-0 shimmer-bg opacity-0 group-hover:opacity-100 transition-opacity"></div>
               <div className="flex items-start gap-6">
-                <img alt="MongoDB Logo" className="w-10 h-10 grayscale group-hover:grayscale-0 transition-all" src={DataAnalysis} />
+                <img alt="MongoDB Logo" className="w-10 h-10 grayscale group-hover:grayscale-0 transition-all" src={CodeForge} />
                 <div>
-                  <h4 className="font-headline font-bold text-lg leading-tight uppercase">ASSOCIATE DBA</h4>
-                  <p className="font-label text-[8px] text-outline uppercase tracking-widest">MongoDB Inc. • Aug 2023</p>
+                  <h4 className="font-headline font-bold text-lg leading-tight uppercase">CodeForge</h4>
+                  <p className="font-label text-[8px] text-outline uppercase tracking-widest">BBDU. • Sep 2025</p>
                 </div>
-              </div>
-              
-              <div className="absolute top-6 right-6">
-                {"https://mongodb.com/verify" && (
-                  <a 
-                    className="text-[10px] font-bold text-on-surface uppercase tracking-widest hover:underline" 
-                    href="https://mongodb.com/verify"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    Verify →
-                  </a>
-                )}
               </div>
             </div>
           </div>

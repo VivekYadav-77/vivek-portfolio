@@ -7,6 +7,7 @@ import Projects from './components/Projects';
 import Certs from './components/Certs';
 import DevPipeline from './components/DevPipeline';
 import Footer from './components/Footer';
+import HelpWidget from './components/HelpWidget';
 
 export default function App() {
   const { isDark, toggleTheme } = useTheme();
@@ -19,8 +20,9 @@ export default function App() {
       <Stack />
       <Projects />
       <Certs />
-      <DevPipeline />
+     <DevPipeline isDark={isDark} />
       <Footer />
+      <HelpWidget isDark={isDark} />
     </div>
   );
 }
