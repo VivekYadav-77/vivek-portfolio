@@ -1,6 +1,6 @@
 <div align="center">
   <br />
-  <img src="../PortfolioWebsite/src/assests/logo.svg" alt="VYP Logo" width="80" />
+  <img src="./src/assests/logo.svg" alt="VYP Logo" width="80" />
   <h1>Interactive Developer Portfolio</h1>
   <p>An immersive, terminal-inspired developer portfolio featuring a live AI assistant, dynamic GitHub repository syncing, and a sleek modern UI.</p>
 
