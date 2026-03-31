@@ -1,34 +1,57 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { CONFIG, MINI_W, MINI_H } from '../../constants/helpWidget';
 import { ROUTES, SECTION_IDS, ID_TO_NAME, HELP_TEXT } from '../../constants/navigation';
+import { projects } from '../../constants/projects';
 import { askGemini } from '../../services/gemini.service';
 import { rand, clampVW, clampVH, getBootLines } from '../../utils/helpers';
+import DraggableWindow from './DraggableWindow';
 
+const AVAILABLE_COMMANDS = ['/apps', '/clear', '/c', '/help', ...Object.keys(ROUTES).map(r => `/${r}`)];
 
-/* ------------------------------------------------------------------ */
-/* Component                                                          */
-/* ------------------------------------------------------------------ */
-export default function HelpWidget({ isDark }) {
-  /* ---------- theme ---------- */
-  const [dark, setDark] = useState(
-    () => isDark ?? document.documentElement.classList.contains('dark'),
+function ProjectAppIframe({ app, dark }) {
+  const [showFallback, setShowFallback] = useState(true);
+  
+  useEffect(() => {
+    const timer = setTimeout(() => setShowFallback(false), 5000);
+    return () => clearTimeout(timer);
+  }, []);
+  
+  return (
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', background: dark ? '#111' : '#fff' }}>
+      <div aria-hidden={!showFallback} style={{
+        overflow: 'hidden', transition: 'all 0.5s ease',
+        opacity: showFallback ? 1 : 0, 
+        height: showFallback ? '32px' : '0px',
+        padding: showFallback ? '0 12px' : '0 12px',
+        background: dark ? '#222' : '#f0f0f0', borderBottom: showFallback ? '1px solid #333' : 'none', 
+        fontSize: '12px', textAlign: 'center',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: showFallback ? 'auto' : 'none'
+      }}>
+        <span style={{ color: dark ? '#ccc' : '#444' }}>If this app doesn't load,&nbsp;</span>
+        <a href={app.liveLink} target="_blank" rel="noopener noreferrer" style={{ color: '#60a5fa', textDecoration: 'underline' }}>
+          open it in a new tab
+        </a>.
+      </div>
+      <iframe 
+        src={app.liveLink} 
+        style={{ flex: 1, width: '100%', height: '100%', border: 'none', background: '#fff' }}
+        title={app.title}
+        sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+      />
+    </div>
   );
+}
+
+export default function HelpWidget({ isDark }) {
+  const [dark, setDark] = useState(() => isDark ?? document.documentElement.classList.contains('dark'));
   useEffect(() => {
     if (isDark !== undefined) { setDark(isDark); return; }
-    const obs = new MutationObserver(() =>
-      setDark(document.documentElement.classList.contains('dark')),
-    );
+    const obs = new MutationObserver(() => setDark(document.documentElement.classList.contains('dark')));
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     return () => obs.disconnect();
   }, [isDark]);
 
-  /* ---------- random initial button position ---------- */
-  const [btnPos, setBtnPos] = useState(() => ({
-    top: clampVH(rand(15, 75)),
-    left: clampVW(rand(5, 80)),
-  }));
-
-  /* ---------- mobile detection ---------- */
+  const [btnPos, setBtnPos] = useState(() => ({ top: clampVH(rand(15, 75)), left: clampVW(rand(5, 80)) }));
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 640);
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 640);
@@ -36,19 +59,13 @@ export default function HelpWidget({ isDark }) {
     return () => window.removeEventListener('resize', check);
   }, []);
 
-  /* ---------- section tracking ---------- */
   const [activeSection, setActiveSection] = useState('about');
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(ID_TO_NAME[entry.target.id] || 'about');
-          }
-        });
-      },
-      { rootMargin: '-20% 0px -80% 0px' },
-    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveSection(ID_TO_NAME[entry.target.id] || 'about');
+      });
+    }, { rootMargin: '-20% 0px -80% 0px' });
     SECTION_IDS.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -56,121 +73,74 @@ export default function HelpWidget({ isDark }) {
     return () => observer.disconnect();
   }, []);
 
-  /* ---------- widget state ---------- */
   const [open, setOpen] = useState(false);
-  const [visible, setVisible] = useState(false);
   const [hasClicked, setHasClicked] = useState(false);
   const [currentBtnLeft, setCurrentBtnLeft] = useState(btnPos.left);
-  const [hoverLights, setHoverLights] = useState(false);
 
-  /* ---------- continuous roaming effect ---------- */
+  // Focus & App state
+  const [activeWindowId, setActiveWindowId] = useState('terminal');
+  const [appsMode, setAppsMode] = useState(false);
+  const [appSelectedIndex, setAppSelectedIndex] = useState(0);
+  const [openAppWindows, setOpenAppWindows] = useState([]);
+
+  // Autocomplete state
+  const [suggestions, setSuggestions] = useState([]);
+  const [suggestionIndex, setSuggestionIndex] = useState(0);
+  const [hideSuggestions, setHideSuggestions] = useState(false);
+
   useEffect(() => {
     if (hasClicked || open) return;
     const interval = setInterval(() => {
-      setBtnPos({
-        top: clampVH(rand(10, 85)),
-        left: clampVW(rand(5, 90)),
-      });
+      setBtnPos({ top: clampVH(rand(10, 85)), left: clampVW(rand(5, 90)) });
     }, 4000);
     return () => clearInterval(interval);
   }, [hasClicked, open]);
 
-  /* ---------- window states ---------- */
-  const [winState, setWinState] = useState('normal');
-  const [winPos, setWinPos] = useState({ x: 0, y: 0 });
-  const [winSize, setWinSize] = useState({ width: MINI_W, height: MINI_H });
-  const prevPosRef = useRef({ x: 0, y: 0 });
-  const prevStateRef = useRef('normal');
-
-  /* ---------- dragging & resizing ---------- */
-  const draggingRef = useRef(false);
-  const dragOffsetRef = useRef({ x: 0, y: 0 });
-  const [isResizing, setIsResizing] = useState(false);
-  const resizingRef = useRef(false);
-  const resizeStartRef = useRef({ width: 0, height: 0, x: 0, y: 0 });
-
-  /* ---------- terminal state ---------- */
   const [lines, setLines] = useState([]);
   const [input, setInput] = useState('');
   const [booting, setBooting] = useState(false);
   const [bootDone, setBootDone] = useState(false);
-  const [isThinking, setIsThinking] = useState(false); /* AI loading state */
+  const [isThinking, setIsThinking] = useState(false);
+  
   const inputRef = useRef(null);
   const bottomRef = useRef(null);
-  const scrollAreaRef = useRef(null);
   const bootedRef = useRef(false);
   const historyRef = useRef([]);
   const historyIndexRef = useRef(-1);
   const bootIntervalRef = useRef(null);
   const linesRef = useRef([]);
+  const conversationRef = useRef([]);
 
-  /* ---------- AI conversation history ---------- */
-  const conversationRef = useRef([]); /* [{role, parts}] Gemini format */
-
-  /* sync lines ref */
   useEffect(() => { linesRef.current = lines; }, [lines]);
 
-  /* scroll to bottom on new lines */
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [lines, input, isThinking]);
-
-  /* auto-focus input */
-  useEffect(() => {
-    if (open && bootDone && winState !== 'minimized') inputRef.current?.focus();
-  }, [open, bootDone, winState]);
-
-  const focusInput = useCallback(() => {
-    if (bootDone && !isThinking) inputRef.current?.focus();
-  }, [bootDone, isThinking]);
-
-  /* ---------- drag / resize ---------- */
-  const onDragStart = useCallback((e) => {
-    if (winState === 'maximized') return;
-    if (e.target.closest('button')) return;
-    draggingRef.current = true;
-    const clientX = e.clientX ?? e.touches?.[0]?.clientX;
-    const clientY = e.clientY ?? e.touches?.[0]?.clientY;
-    dragOffsetRef.current = { x: clientX - winPos.x, y: clientY - winPos.y };
-  }, [winPos, winState]);
-
-  const onResizeStart = useCallback((e) => {
-    if (winState !== 'normal') return;
-    e.stopPropagation();
-    resizingRef.current = true;
-    setIsResizing(true);
-    const clientX = e.clientX ?? e.touches?.[0]?.clientX;
-    const clientY = e.clientY ?? e.touches?.[0]?.clientY;
-    resizeStartRef.current = { width: winSize.width, height: winSize.height, x: clientX, y: clientY };
-  }, [winState, winSize]);
+  }, [lines, input, isThinking, appsMode, appSelectedIndex, suggestions]);
 
   useEffect(() => {
-    const onMove = (e) => {
-      if (!draggingRef.current && !resizingRef.current) return;
-      const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
-      const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
-      if (draggingRef.current) {
-        setWinPos({ x: clientX - dragOffsetRef.current.x, y: clientY - dragOffsetRef.current.y });
-      } else if (resizingRef.current) {
-        const newWidth = Math.max(350, resizeStartRef.current.width + (clientX - resizeStartRef.current.x));
-        const newHeight = Math.max(200, resizeStartRef.current.height + (clientY - resizeStartRef.current.y));
-        setWinSize({ width: newWidth, height: newHeight });
-      }
-    };
-    const onUp = () => { draggingRef.current = false; resizingRef.current = false; setIsResizing(false); };
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
-    window.addEventListener('touchmove', onMove, { passive: false });
-    window.addEventListener('touchend', onUp);
-    return () => {
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseup', onUp);
-      window.removeEventListener('touchmove', onMove);
-      window.removeEventListener('touchend', onUp);
-    };
-  }, []);
+    if (open && bootDone && activeWindowId === 'terminal' && !appsMode) {
+      inputRef.current?.focus();
+    }
+  }, [open, bootDone, activeWindowId, appsMode]);
 
-  /* ---------- typewriter boot ---------- */
+  const focusTerminal = useCallback(() => {
+    setActiveWindowId('terminal');
+    if (bootDone && !isThinking && !appsMode) inputRef.current?.focus();
+  }, [bootDone, isThinking, appsMode]);
+
+  const handleInputChange = (e) => {
+    const val = e.target.value;
+    setInput(val);
+    setHideSuggestions(false);
+    if (val.startsWith('/') && val.length >= 1) {
+      const matches = AVAILABLE_COMMANDS.filter(c => c.startsWith(val.toLowerCase()));
+      setSuggestions(matches);
+      setSuggestionIndex(0);
+    } else {
+      setSuggestions([]);
+    }
+  };
+
   const runBoot = useCallback(() => {
     const bootLines = getBootLines();
     if (bootedRef.current) {
@@ -206,59 +176,49 @@ export default function HelpWidget({ isDark }) {
     }, 10);
   }, []);
 
-  /* ---------- open terminal ---------- */
   const openTerminal = useCallback(() => {
-    const w = isMobile ? window.innerWidth - 16 : winSize.width;
-    const h = isMobile ? window.innerHeight - 96 : winSize.height;
-    const x = Math.max(0, (window.innerWidth - w) / 2);
-    const y = Math.max(0, (window.innerHeight - h) / 2);
-    setWinPos({ x, y });
-    prevPosRef.current = { x, y };
-    setWinState('normal');
     setOpen(true);
-    requestAnimationFrame(() => requestAnimationFrame(() => setVisible(true)));
     setInput('');
+    setSuggestions([]);
     historyIndexRef.current = -1;
+    setActiveWindowId('terminal');
     if (bootedRef.current && linesRef.current.length > 0) {
       setLines([...linesRef.current]);
       setBootDone(true);
     } else {
       runBoot();
     }
-  }, [runBoot, isMobile, winSize]);
+  }, [runBoot]);
 
   const killTerminal = useCallback(() => {
     if (bootIntervalRef.current) {
       clearInterval(bootIntervalRef.current);
       bootIntervalRef.current = null;
     }
-    setVisible(false);
-    setTimeout(() => {
-      setOpen(false);
-      setBootDone(false);
-      setBooting(false);
-    }, 150);
+    setOpen(false);
+    setBootDone(false);
+    setBooting(false);
+    setAppsMode(false);
   }, []);
 
-  const minimizeTerminal = useCallback(() => {
-    if (winState === 'minimized') {
-      setWinState(prevStateRef.current);
-    } else {
-      prevStateRef.current = winState;
-      setWinState('minimized');
-    }
-  }, [winState]);
+  const openAppWindow = useCallback((project) => {
+    setOpenAppWindows(prev => {
+      const exists = prev.find(w => w.id === project.id);
+      if (exists) {
+        setActiveWindowId(project.id);
+        return prev;
+      }
+      const topZ = prev.length > 0 ? Math.max(...prev.map(w => w.zIndex)) : 0;
+      const newWin = { ...project, zIndex: topZ + 1 };
+      setActiveWindowId(project.id);
+      return [...prev, newWin];
+    });
+  }, []);
 
-  const toggleMaximize = useCallback(() => {
-    if (winState === 'maximized') {
-      setWinState('normal');
-      setWinPos(prevPosRef.current);
-    } else {
-      prevPosRef.current = { ...winPos };
-      setWinState('maximized');
-      setWinPos({ x: 0, y: 0 });
-    }
-  }, [winState, winPos]);
+  const closeAppWindow = useCallback((id) => {
+    setOpenAppWindows(prev => prev.filter(w => w.id !== id));
+    if (activeWindowId === id) setActiveWindowId('terminal');
+  }, [activeWindowId]);
 
   const handleClick = useCallback(() => {
     if (!hasClicked) setHasClicked(true);
@@ -270,130 +230,177 @@ export default function HelpWidget({ isDark }) {
     }
   }, [hasClicked, open, openTerminal, killTerminal]);
 
-  /* ──────────────────────────────────────────────────────
-     KEY HANDLER — the core routing logic
-     /command  → local navigation
-     anything  → Gemini AI
-  ────────────────────────────────────────────────────── */
-  const handleKey = useCallback(
-    async (e) => {
+  const executeCommand = useCallback(async (rawText) => {
+    const raw = rawText.trim();
+    if (!raw) return;
+
+    historyRef.current.push(raw);
+    historyIndexRef.current = -1;
+    setInput('');
+    setSuggestions([]);
+    setHideSuggestions(true);
+
+    const promptPrefix = `vyp:\\${activeSection}>`;
+    const echoLine = `${promptPrefix} ${raw}`;
+
+    if (raw.startsWith('/')) {
+      const cmd = raw.slice(1).toLowerCase();
+      
+      if (cmd === 'c') {
+        setLines((p) => [...p, echoLine, '> Closing terminal...']);
+        setTimeout(killTerminal, 300);
+        return;
+      }
+      if (cmd === 'clear') {
+        setLines([...getBootLines()]);
+        conversationRef.current = [];
+        return;
+      }
+      if (cmd === 'apps') {
+        setLines((p) => [...p, echoLine]);
+        setAppsMode(true);
+        setAppSelectedIndex(0);
+        return;
+      }
+      if (cmd === 'help') {
+        setLines((p) => [...p, echoLine, ...HELP_TEXT]);
+        return;
+      }
+      if (cmd in ROUTES) {
+        setLines((p) => [...p, echoLine, `> Navigating to ${cmd}...`]);
+        document.getElementById(ROUTES[cmd])?.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(killTerminal, 500);
+        return;
+      }
+      setLines((p) => [...p, echoLine, `> ERROR: unknown command '${raw}'. Type /help to see commands.`]);
+      return;
+    }
+
+    if (isThinking) return;
+
+    setLines((p) => [...p, echoLine]);
+    setIsThinking(true);
+
+    try {
+      const reply = await askGemini(raw, conversationRef.current);
+      conversationRef.current = [
+        ...conversationRef.current,
+        { role: 'user', parts: [{ text: raw }] },
+        { role: 'model', parts: [{ text: reply }] },
+      ];
+      if (conversationRef.current.length > 12) {
+        conversationRef.current = conversationRef.current.slice(-12);
+      }
+      const replyLines = reply.split('\n').filter(Boolean).map((l) => `  ${l}`);
+      setLines((p) => [...p, `[VYP]`, ...replyLines]);
+    } catch (err) {
+      setLines((p) => [
+        ...p,
+        `> AI ERROR: ${err.message}`,
+        '> Check your Gemini API key in CONFIG.',
+      ]);
+    } finally {
+      setIsThinking(false);
+      setTimeout(() => {
+        if (!appsMode) inputRef.current?.focus();
+      }, 10);
+    }
+  }, [activeSection, killTerminal, isThinking, appsMode]);
+
+  const handleKey = useCallback((e) => {
+    // 1. Apps Mode shortcut overrides
+    if (appsMode) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setAppsMode(false);
+        setTimeout(() => inputRef.current?.focus(), 10);
+        return;
+      }
       if (e.key === 'ArrowUp') {
         e.preventDefault();
-        const hist = historyRef.current;
-        if (!hist.length) return;
-        const idx = Math.min(historyIndexRef.current + 1, hist.length - 1);
-        historyIndexRef.current = idx;
-        setInput(hist[hist.length - 1 - idx]);
+        setAppSelectedIndex(prev => (prev > 0 ? prev - 1 : projects.length - 1));
         return;
       }
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        if (historyIndexRef.current <= 0) {
-          historyIndexRef.current = -1;
-          setInput('');
-          return;
-        }
-        historyIndexRef.current -= 1;
-        setInput(historyRef.current[historyRef.current.length - 1 - historyIndexRef.current]);
+        setAppSelectedIndex(prev => (prev < projects.length - 1 ? prev + 1 : 0));
         return;
       }
-      if (e.key !== 'Enter') return;
-
-      const raw = input.trim();
-      if (!raw) return;
-
-      historyRef.current.push(raw);
-      historyIndexRef.current = -1;
-      setInput('');
-
-      const promptPrefix = `vyp:\\${activeSection}>`;
-      const echoLine = `${promptPrefix} ${raw}`;
-
-      /* ── SLASH COMMANDS ────────────────────────────────── */
-      if (raw.startsWith('/')) {
-        const cmd = raw.slice(1).toLowerCase(); /* strip the / */
-
-        /* /c — close */
-        if (cmd === 'c') {
-          setLines((p) => [...p, echoLine, '> Closing terminal...']);
-          setTimeout(killTerminal, 300);
-          return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const selectedProj = projects[appSelectedIndex];
+        if (selectedProj) {
+          setLines(p => [...p, `> Launched ${selectedProj.title}`]);
+          openAppWindow(selectedProj);
         }
-
-        /* /clear — clear */
-        if (cmd === 'clear') {
-          setLines([...getBootLines()]);
-          conversationRef.current = []; /* reset AI context too */
-          return;
-        }
-
-        /* /help — show commands */
-        if (cmd === 'help') {
-          setLines((p) => [...p, echoLine, ...HELP_TEXT]);
-          return;
-        }
-
-        /* /about, /stack, /projects, /validation, /contact */
-        if (cmd in ROUTES) {
-          setLines((p) => [...p, echoLine, `> Navigating to ${cmd}...`]);
-          document.getElementById(ROUTES[cmd])?.scrollIntoView({ behavior: 'smooth' });
-          setTimeout(killTerminal, 500);
-          return;
-        }
-
-        /* unknown slash command */
-        setLines((p) => [
-          ...p,
-          echoLine,
-          `> ERROR: unknown command '${raw}'. Type /help to see commands.`,
-        ]);
+        setAppsMode(false);
         return;
       }
+      e.preventDefault();
+      return;
+    }
 
-      /* ── AI QUERY (no slash prefix) ─────────────────────── */
-      if (isThinking) return; /* guard against double-submit */
-
-      setLines((p) => [...p, echoLine]);
-      setIsThinking(true);
-
-      try {
-        const reply = await askGemini(raw, conversationRef.current);
-
-        /* append to conversation history for multi-turn context */
-        conversationRef.current = [
-          ...conversationRef.current,
-          { role: 'user', parts: [{ text: raw }] },
-          { role: 'model', parts: [{ text: reply }] },
-        ];
-        /* keep history short — last 6 turns to avoid huge payloads */
-        if (conversationRef.current.length > 12) {
-          conversationRef.current = conversationRef.current.slice(-12);
-        }
-
-        /* split reply by newline so each line gets its own <p> */
-        const replyLines = reply.split('\n').filter(Boolean).map((l) => `  ${l}`);
-        setLines((p) => [...p, `[VYP]`, ...replyLines]);
-      } catch (err) {
-        setLines((p) => [
-          ...p,
-          `> AI ERROR: ${err.message}`,
-          '> Check your Gemini API key in CONFIG.',
-        ]);
-      } finally {
-        setIsThinking(false);
-       setTimeout(() => {
-          inputRef.current?.focus();
-        }, 10);
+    // 2. Autocomplete suggestions overrides
+    if (suggestions.length > 0 && !hideSuggestions) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        setInput(suggestions[suggestionIndex]);
+        setHideSuggestions(true);
+        return;
       }
-    },
-    [input, activeSection, killTerminal, isThinking],
-  );
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSuggestionIndex(prev => (prev > 0 ? prev - 1 : suggestions.length - 1));
+        return;
+      }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSuggestionIndex(prev => (prev < suggestions.length - 1 ? prev + 1 : 0));
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const toExecute = suggestions[suggestionIndex];
+        executeCommand(toExecute);
+        return;
+      }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setHideSuggestions(true);
+        return;
+      }
+    }
 
-  /* ---------------------------------------------------------------- */
-  /* Computed styles                                                   */
-  /* ---------------------------------------------------------------- */
-  const isMax = winState === 'maximized';
-  const isMin = winState === 'minimized';
+    // 3. Command History overrides
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      const hist = historyRef.current;
+      if (!hist.length) return;
+      const idx = Math.min(historyIndexRef.current + 1, hist.length - 1);
+      historyIndexRef.current = idx;
+      setInput(hist[hist.length - 1 - idx]);
+      return;
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (historyIndexRef.current <= 0) {
+        historyIndexRef.current = -1;
+        setInput('');
+        return;
+      }
+      historyIndexRef.current -= 1;
+      setInput(historyRef.current[historyRef.current.length - 1 - historyIndexRef.current]);
+      return;
+    }
+
+    // 4. Standard Execute
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      executeCommand(input);
+    }
+  }, [appsMode, appSelectedIndex, openAppWindow, suggestions, suggestionIndex, hideSuggestions, input, executeCommand]);
+
+  const outputFontSize = isMobile ? 12 : 13;
 
   const btnStyle = {
     top: hasClicked ? 'calc(100vh - 5rem)' : `${btnPos.top}vh`,
@@ -404,249 +411,188 @@ export default function HelpWidget({ isDark }) {
     transition: 'top 4s ease-in-out, left 4s ease-in-out, background-color 0.3s, box-shadow 0.3s',
   };
 
-  const winWidth = isMax ? '100vw' : isMobile ? 'calc(100vw - 1rem)' : winSize.width;
-  const winHeight = isMax ? '100vh' : isMin ? 'auto' : isMobile ? 'calc(100vh - 6rem)' : winSize.height;
-
-  const termStyle = {
-    position: 'fixed',
-    top: isMax ? 0 : winPos.y,
-    left: isMax ? 0 : winPos.x,
-    zIndex: 9998,
-    width: winWidth,
-    maxWidth: isMax ? '100vw' : 'calc(100vw - 1rem)',
-    height: winHeight,
-    maxHeight: isMax ? '100vh' : 'calc(100vh - 2rem)',
-    borderRadius: isMax ? 0 : 12,
-    overflow: 'hidden',
-    display: 'flex',
-    flexDirection: 'column',
-    background: dark ? 'rgba(30,30,30,0.96)' : 'rgba(28,28,30,0.94)',
-    border: isMax ? 'none' : `1px solid ${dark ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.15)'}`,
-    boxShadow: isMax ? 'none' : dark
-      ? '0 25px 60px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(255,255,255,0.08)'
-      : '0 25px 60px rgba(0,0,0,0.35), 0 0 0 0.5px rgba(255,255,255,0.1)',
-    transition: visible
-      ? `opacity 200ms ease-out, border-radius 200ms${!isResizing ? ', width 200ms, height 200ms' : ''}`
-      : 'opacity 150ms ease-in',
-    opacity: visible ? 1 : 0,
-    transform: visible ? 'scale(1)' : 'scale(0.97)',
-  };
-
-  const outputFontSize = isMobile ? 12 : 13;
-
-  const dotBtn = {
-    width: 20, height: 20, borderRadius: '50%', border: 'none',
-    flexShrink: 0, cursor: 'pointer', padding: 0,
-    position: 'relative', zIndex: 10,
-    pointerEvents: 'all',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-  };
-
-  const onRedClick = useCallback((e) => { e.stopPropagation(); killTerminal(); }, [killTerminal]);
-  const onYellowClick = useCallback((e) => { e.stopPropagation(); minimizeTerminal(); }, [minimizeTerminal]);
-  const onGreenClick = useCallback((e) => { e.stopPropagation(); toggleMaximize(); }, [toggleMaximize]);
-
-  /* ---------------------------------------------------------------- */
-  /* Render                                                           */
-  /* ---------------------------------------------------------------- */
   return (
     <>
-      {/* ——— Floating >_ button ——— */}
       <button
         onClick={handleClick}
         aria-label="Terminal Help"
-        className={[
-          'fixed z-[9999] w-11 h-11 rounded-full flex items-center justify-center',
-          'text-lg font-bold shadow-lg cursor-pointer select-none pointer-events-auto',
-          hasClicked ? 'animate-bounce' : 'help-float',
-        ].join(' ')}
+        className={['fixed z-[9999] w-11 h-11 rounded-full flex items-center justify-center',
+          'text-lg font-bold shadow-lg cursor-pointer select-none pointer-events-auto flex-col',
+          hasClicked ? 'animate-bounce' : 'help-float'].join(' ')}
         style={btnStyle}
       >
         <span className="tracking-tighter">&gt;_</span>
+        
+        {!hasClicked && (
+          <div className="absolute top-full mt-3 whitespace-nowrap pointer-events-none animate-pulse"
+               style={{
+                 background: dark ? '#818cf8' : '#6366f1',
+                 color: dark ? '#0f172a' : '#ffffff',
+                 padding: '4px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 'bold',
+                 boxShadow: dark ? '0 0 10px rgba(129,140,248,0.5)' : '0 0 10px rgba(99,102,241,0.4)',
+                 fontFamily: 'monospace'
+               }}
+          >
+            press to catch me if you can
+            <div style={{
+              position: 'absolute', top: '-4px', left: '50%', transform: 'translateX(-50%) rotate(45deg)',
+              width: '8px', height: '8px', background: dark ? '#818cf8' : '#6366f1'
+            }} />
+          </div>
+        )}
       </button>
 
-      {/* ——— Terminal window ——— */}
       {open && (
-        <div style={termStyle}>
-
-          {/* ── Title bar ── */}
+        <DraggableWindow
+          id="terminal"
+          title="vyp — terminal — AI assistant"
+          onClose={killTerminal}
+          isActive={activeWindowId === 'terminal'}
+          onFocus={focusTerminal}
+          isMobile={isMobile}
+          dark={dark}
+          zIndexOffset={0}
+        >
           <div
-            onPointerDown={onDragStart}
-            onDoubleClick={toggleMaximize}
+            onClick={focusTerminal}
             style={{
-              height: isMobile ? 36 : 40,
-              background: dark ? 'rgba(50,50,50,0.98)' : 'rgba(44,44,46,0.98)',
-              borderBottom: '1px solid rgba(255,255,255,0.08)',
-              display: 'flex',
-              alignItems: 'center',
-              padding: '0 16px',
-              position: 'relative',
-              userSelect: 'none',
-              touchAction: 'none',
-              cursor: isMax ? 'default' : draggingRef.current ? 'grabbing' : 'grab',
+              flex: 1, overflowY: 'auto', padding: isMobile ? '8px 10px' : '12px 16px',
+              fontFamily: 'monospace', fontSize: outputFontSize, lineHeight: 1.6,
+              color: '#e5e7eb', scrollbarWidth: 'thin', scrollbarColor: '#444 transparent', cursor: 'text',
+              display: 'flex', flexDirection: 'column'
             }}
           >
-            {/* Traffic light buttons */}
-            <div
-              style={{ display: 'flex', gap: 8, zIndex: 50, position: 'relative' }}
-              onMouseEnter={() => setHoverLights(true)}
-              onMouseLeave={() => setHoverLights(false)}
-            >
-              <button type="button" onClick={onRedClick} style={{ ...dotBtn, background: '#ff5f57' }} aria-label="Close">
-                {hoverLights && (
-                  <svg width="8" height="8" viewBox="0 0 14 14" fill="none" stroke="#4d0000" strokeWidth="2.5" strokeLinecap="round">
-                    <path d="M2 2l10 10M12 2L2 12" />
-                  </svg>
-                )}
-              </button>
-              <button type="button" onClick={onYellowClick} style={{ ...dotBtn, background: '#febc2e' }} aria-label="Minimize">
-                {hoverLights && (
-                  <svg width="8" height="8" viewBox="0 0 14 14" fill="none" stroke="#995700" strokeWidth="2.5" strokeLinecap="round">
-                    <path d="M2 7h10" />
-                  </svg>
-                )}
-              </button>
-              <button type="button" onClick={onGreenClick} style={{ ...dotBtn, background: '#28c840' }} aria-label="Maximize">
-                {hoverLights && (
-                  <svg width="8" height="8" viewBox="0 0 14 14" fill="none" stroke="#004d00" strokeWidth="2" strokeLinecap="round">
-                    <path d="M3 3h8v8H3z M3 3L11 11" />
-                  </svg>
-                )}
-              </button>
-            </div>
+            {lines.map((line, i) => {
+              const isError = line.startsWith('> ERROR:') || line.startsWith('> AI ERROR:');
+              const isPrompt = line.startsWith('vyp:\\');
+              const isNav = line.startsWith('> Navigating') || line.startsWith('> Closing') || line.startsWith('> Launching');
+              const isAITag = line === '[VYP]';
+              const isAIReply = line.startsWith('  ') && !isPrompt;
+              const isBorder = line.startsWith('┌') || line.startsWith('│') || line.startsWith('├') || line.startsWith('└');
+              const isHelp = HELP_TEXT.includes(line);
 
-            {/* Title */}
-            <div style={{
-              position: 'absolute', inset: 0,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              pointerEvents: 'none',
-            }}>
-              <span style={{
-                fontFamily: 'monospace', fontSize: isMobile ? 10 : 11,
-                color: 'rgba(255,255,255,0.45)', letterSpacing: '0.5px',
-              }}>
-                vyp — terminal — AI assistant
-              </span>
-            </div>
-          </div>
+              let color = '#9ca3af';
+              if (isError) color = '#f87171';
+              else if (isPrompt) color = '#34d399';
+              else if (isNav) color = '#60a5fa';
+              else if (isAITag) color = '#a78bfa';
+              else if (isAIReply) color = '#d1fae5';
+              else if (isBorder || isHelp) color = '#6ee7b7';
 
-          {/* ── Terminal body ── */}
-          {!isMin && (
-            <div
-              ref={scrollAreaRef}
-              onClick={focusInput}
-              style={{
-                flex: 1,
-                overflowY: 'auto',
-                padding: isMobile ? '8px 10px' : '12px 16px',
-                fontFamily: 'monospace',
-                fontSize: outputFontSize,
-                lineHeight: 1.6,
-                color: '#e5e7eb',
-                scrollbarWidth: 'thin',
-                scrollbarColor: '#444 transparent',
-                cursor: 'text',
-              }}
-            >
-              {/* Output lines */}
-              {lines.map((line, i) => {
-                const isError = line.startsWith('> ERROR:') || line.startsWith('> AI ERROR:');
-                const isPrompt = line.startsWith('vyp:\\');
-                const isNav = line.startsWith('> Navigating') || line.startsWith('> Closing');
-                const isAITag = line === '[VYP]';
-                const isAIReply = line.startsWith('  ') && !isPrompt;
-                const isBorder = line.startsWith('┌') || line.startsWith('│') || line.startsWith('├') || line.startsWith('└');
-                const isHelp = HELP_TEXT.includes(line);
-
-                let color = '#9ca3af';
-                if (isError) color = '#f87171';
-                else if (isPrompt) color = '#34d399';
-                else if (isNav) color = '#60a5fa';
-                else if (isAITag) color = '#a78bfa';
-                else if (isAIReply) color = '#d1fae5';
-                else if (isBorder || isHelp) color = '#6ee7b7';
-
-                return (
-                  <p key={i} style={{ whiteSpace: 'pre-wrap', margin: 0, color }}>
-                    {isAITag ? '▸ VYP assistant' : line}
-                  </p>
-                );
-              })}
-
-              {/* AI "thinking" indicator */}
-              {isThinking && (
-                <p style={{ margin: 0, color: '#a78bfa', fontSize: outputFontSize }} className="animate-pulse">
-                  ▸ VYP is thinking…
+              return (
+                <p key={i} style={{ whiteSpace: 'pre-wrap', margin: 0, color }}>
+                  {isAITag ? '▸ VYP assistant' : line}
                 </p>
-              )}
+              );
+            })}
 
-              {/* Inline command prompt */}
-              {bootDone && !isThinking && (
+            {isThinking && (
+              <p style={{ margin: 0, color: '#a78bfa', fontSize: outputFontSize }} className="animate-pulse">
+                ▸ VYP is thinking…
+              </p>
+            )}
+
+            {bootDone && !isThinking && !appsMode && (
+              <div style={{ display: 'flex', flexDirection: 'column', marginTop: 8 }}>
                 <div style={{ display: 'flex', alignItems: 'center', margin: 0 }}>
-                  <span style={{ color: '#34d399', flexShrink: 0, userSelect: 'none' }}>
-                    vyp:\{activeSection}&gt;&nbsp;
-                  </span>
+                  <span style={{ color: '#34d399', flexShrink: 0, userSelect: 'none' }}>vyp:\{activeSection}&gt;&nbsp;</span>
                   <input
-                    ref={inputRef}
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
+                    ref={inputRef} value={input}
+                    onChange={handleInputChange}
                     onKeyDown={handleKey}
                     placeholder={input === '' ? 'type /help or ask me anything…' : ''}
                     style={{
-                      flex: 1,
-                      background: 'transparent',
-                      border: 'none',
-                      outline: 'none',
-                      boxShadow: 'none',
-                      WebkitAppearance: 'none',
-                      appearance: 'none',
-                      color: '#f9fafb',
-                      fontFamily: 'inherit',
-                      fontSize: 'inherit',
-                      lineHeight: 'inherit',
-                      caretColor: '#34d399',
-                      padding: 0,
-                      margin: 0,
-                      minWidth: 0,
+                      flex: 1, background: 'transparent', border: 'none', outline: 'none', boxShadow: 'none',
+                      color: '#f9fafb', fontFamily: 'inherit', fontSize: 'inherit',
+                      lineHeight: 'inherit', caretColor: '#34d399', padding: 0, margin: 0, minWidth: 0,
                     }}
-                    className="vyp-input"
-                    spellCheck={false}
-                    autoComplete="off"
+                    className="vyp-input focus:outline-none focus:ring-0 focus:border-transparent" 
+                    spellCheck={false} autoComplete="off"
                   />
                 </div>
-              )}
+                
+                {suggestions.length > 0 && !hideSuggestions && (
+                  <div style={{
+                    marginTop: '8px', padding: '6px',
+                    background: dark ? 'rgba(30,30,30,0.5)' : 'rgba(255,255,255,0.5)',
+                    border: `1px solid ${dark ? '#444' : '#ddd'}`, borderRadius: '6px',
+                    display: 'flex', flexDirection: 'column', gap: '2px',
+                    alignSelf: 'flex-start', minWidth: '250px'
+                  }}>
+                    {suggestions.map((s, idx) => (
+                      <div key={s} 
+                        style={{
+                          padding: '4px 12px', fontSize: '13px', fontFamily: 'monospace',
+                          color: idx === suggestionIndex ? '#34d399' : (dark ? '#e5e7eb' : '#374151'),
+                          background: idx === suggestionIndex ? 'rgba(52, 211, 153, 0.15)' : 'transparent',
+                          borderRadius: '4px', cursor: 'pointer'
+                        }}
+                        onClick={() => executeCommand(s)}
+                      >
+                        {s}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
-              {/* Booting indicator */}
-              {booting && (
-                <p style={{ margin: 0, color: '#065f46', fontSize: 10 }} className="animate-pulse">
-                  booting…
-                </p>
-              )}
+            {appsMode && (
+              <div style={{ marginTop: '8px', color: '#e5e7eb', border: `1px solid ${dark ? '#333' : '#555'}`, padding: '8px', borderRadius: '4px' }}>
+                <p style={{ margin: '0 0 8px 0', color: '#34d399', fontWeight: 'bold' }}>App Launcher (↑/↓ to navigate, Enter to select, Esc to exit)</p>
+                <div style={{ display: 'flex', flexDirection: 'column', outline: 'none' }} tabIndex={0} onKeyDown={handleKey} ref={(el) => { if(el) el.focus(); }}>
+                  {projects.map((proj, idx) => (
+                    <div 
+                      key={proj.id} 
+                      style={{
+                        padding: '4px 8px',
+                        cursor: 'pointer',
+                        background: idx === appSelectedIndex ? 'rgba(52, 211, 153, 0.2)' : 'transparent',
+                        color: idx === appSelectedIndex ? '#34d399' : 'inherit',
+                        borderLeft: idx === appSelectedIndex ? '3px solid #34d399' : '3px solid transparent',
+                        display: 'flex',
+                        flexDirection: 'column'
+                      }}
+                      onClick={() => {
+                        setAppSelectedIndex(idx);
+                        openAppWindow(proj);
+                        setAppsMode(false);
+                      }}
+                    >
+                      <span style={{ fontWeight: idx === appSelectedIndex ? 'bold' : 'normal' }}>{proj.title}</span>
+                      <span style={{ fontSize: '0.85em', opacity: 0.7 }}>{proj.subtitle}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
-              <div ref={bottomRef} />
-            </div>
-          )}
+            {booting && (
+              <p style={{ margin: 0, color: '#065f46', fontSize: 10 }} className="animate-pulse">
+                booting…
+              </p>
+            )}
 
-          {/* ── Resize Handle ── */}
-          {!isMax && !isMin && !isMobile && (
-            <div
-              onPointerDown={onResizeStart}
-              style={{
-                position: 'absolute', bottom: 0, right: 0,
-                width: '18px', height: '18px',
-                cursor: 'nwse-resize', zIndex: 9999, touchAction: 'none',
-              }}
-            >
-              <svg
-                viewBox="0 0 10 10"
-                style={{ width: 10, height: 10, position: 'absolute', bottom: 4, right: 4, opacity: 0.4, color: '#e5e7eb' }}
-              >
-                <path d="M 8 10 L 10 8 M 5 10 L 10 5 M 2 10 L 10 2" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-              </svg>
-            </div>
-          )}
-        </div>
+            <div ref={bottomRef} />
+          </div>
+        </DraggableWindow>
       )}
+
+      {openAppWindows.map((app) => (
+        <DraggableWindow
+          key={app.id}
+          id={app.id}
+          title={app.title}
+          onClose={() => closeAppWindow(app.id)}
+          isActive={activeWindowId === app.id}
+          onFocus={() => setActiveWindowId(app.id)}
+          isMobile={isMobile}
+          dark={dark}
+          zIndexOffset={app.zIndex}
+        >
+          <ProjectAppIframe app={app} dark={dark} />
+        </DraggableWindow>
+      ))}
     </>
   );
 }

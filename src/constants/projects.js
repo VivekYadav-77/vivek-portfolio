@@ -2,7 +2,6 @@ import CodexEnvironment from '../Images/CodexEnvironment.png';
 import Shortly from '../Images/Shortly.png';
 import TheRoustingHouse from '../Images/TheRoustingHouse.png';
 import GitMastry from '../Images/Git_Foundry.png';
-import JavaFoundry from '../Images/DSAJAVA.png';
 
 export const projects = [
   {
@@ -11,6 +10,7 @@ export const projects = [
     description: 'Codex Environment is a comprehensive Data Structures and Algorithms (DSA) learning platform designed to provide an interactive and immersive educational experience. It features algorithm visualizations, an AI-powered practice arena with Socratic hints, and a multi-language code execution engine.',
     tags: ['React', 'Express', 'Node.js','MongoDB'],
     number: '001',
+    id: '001',
     color: 'primary',
     link: 'https://github.com/VivekYadav-77/Codex-Environment',
     liveLink: 'https://codex-environment.vercel.app/',
@@ -23,6 +23,7 @@ export const projects = [
     description: 'A production-inspired URL shortener built with Node.js, Express, MongoDB, Redis, and React, focused on security, performance, and fault-tolerant backend design.Unlike typical URL shorteners, this system is designed to continue functioning even if Redis (cache layer) is unavailable, ensuring reliability under real-world failure conditions.',
     tags: ['Redis', 'Node.js', 'Express','MongoDB','React','Redux'],
     number: '002',
+    id: '002',
     color: 'secondary',
     link: 'https://github.com/VivekYadav-77/URL-Shortener',
     liveLink: 'https://shortly-dev.vercel.app/',
@@ -35,6 +36,7 @@ export const projects = [
     description: 'A collaborative MERN stack project that simulates a real-world coffee shop, featuring menu browsing, order management, and a responsive user interface.',
     tags: ['React', 'Express', 'Node.js','MongoDB','Socket.io','Tailwind CSS'],
     number: '003',
+    id: '003',
     color: 'tertiary',
     link: 'https://github.com/VivekYadav-77/Coffee-Shop-Web-App',
     liveLink: 'https://the-roasting-house.vercel.app/',
@@ -47,22 +49,11 @@ export const projects = [
     description: 'Git Foundry is an interactive, single-page application (SPA) designed to take developers from version control beginners to Git masters.',
     tags: ['Html','CSS','JavaScript'],
     number: '004',
+    id: '004',
     color: 'secondary',
     link: 'https://github.com/VivekYadav-77/Git-Mastery-Spa',
     liveLink: ' https://vivekyadav-77.github.io/Git-Mastery-Spa/',
     image: GitMastry,
-    offset: true,
-  },
-  {
-    title: 'JAVA FOUNDARY',
-    subtitle: 'Intractive DSA Algorithms with Questions',
-    description: 'Multi-tenant marketplace engine with complex vendor onboarding workflows and automated billing reconciliation.',
-    tags: ['JAVA','DSA'],
-    number: '005',
-    color: 'tertiary',
-    link: 'https://github.com/VivekYadav-77/Java-Foundry',
-    liveLink: 'https://github.com/VivekYadav-77/Java-Foundry', 
-    image: JavaFoundry,
     offset: true,
   },
 ];

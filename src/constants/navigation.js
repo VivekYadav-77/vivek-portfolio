@@ -32,6 +32,7 @@ export const HELP_TEXT = [
   '│  /validation  → scroll to Certifications             │',
   '│  /contact     → scroll to Contact & Links            │',
   '├─ Terminal ─────────────────────────────────────────────┤',
+  '│  /apps        → open interactive app launcher        │',
   '│  /clear       → clear terminal output                │',
   '│  /c           → close terminal window                │',
   '│  /help        → show this help                       │',

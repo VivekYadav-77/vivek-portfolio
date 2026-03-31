@@ -19,5 +19,7 @@ export const CONFIG = {
   },
 };
 
+export const DESKTOP_W = 1080;
+export const DESKTOP_H = 656;
 export const MINI_W = 680;
 export const MINI_H = 420;
