@@ -294,11 +294,12 @@ export default function HelpWidget({ isDark }) {
       const replyLines = reply.split('\n').filter(Boolean).map((l) => `  ${l}`);
       setLines((p) => [...p, `[VYP]`, ...replyLines]);
     } catch (err) {
-      setLines((p) => [
-        ...p,
-        `> AI ERROR: ${err.message}`,
-        '> Check your Gemini API key in CONFIG.',
-      ]);
+      const msg =
+  err.message === 'SERVICE_BUSY'
+    ? 'This service is in high demand'
+    : 'Something went wrong. Try again.';
+
+setLines((p) => [...p, `> ${msg}`]);
     } finally {
       setIsThinking(false);
       setTimeout(() => {

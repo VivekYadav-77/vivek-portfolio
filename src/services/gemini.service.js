@@ -105,9 +105,8 @@ export async function askGemini(userMessage, conversationHistory) {
   });
 
   if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err?.error?.message || `HTTP ${res.status}`);
-  }
+  throw new Error('SERVICE_BUSY');
+}
 
   const data = await res.json();
   return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || 'No response.';
