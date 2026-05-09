@@ -17,7 +17,7 @@
 
 ## 🙋‍♂️ About Me
 
-Hi, I'm **Vivek Yadav**, a dedicated Full Stack Developer based in Lucknow, Uttar Pradesh, India. I specialize in engineering highly interactive, scalable, and responsive web applications using the MERN stack (MongoDB, Express, React, Node.js). I thrive on exploring emerging technologies and resolving complex architectural challenges with clean, efficient code. 
+Hi, I'm **Vivek Yadav**, a dedicated Full Stack Developer. I specialize in engineering highly interactive, scalable, and responsive web applications using the MERN stack (MongoDB, Express, React, Node.js). I thrive on exploring emerging technologies and resolving complex architectural challenges with clean, efficient code. 
 
 - 📧 **Email**: [shivamyadav9462@gmail.com](mailto:shivamyadav9462@gmail.com)
 - 💼 **LinkedIn**: [linkedin.com/in/vivekyadav94](https://www.linkedin.com/in/vivekyadav94/)
