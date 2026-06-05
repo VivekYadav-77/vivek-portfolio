@@ -10,11 +10,7 @@ export default async function ProjectsPage() {
   // Sort by order ascending
   const projects = await Project.find().sort({ order: 1 }).lean();
   
-  // Serialize ObjectIds to strings
-  const serializedProjects = projects.map(p => ({
-    ...p,
-    _id: p._id.toString(),
-  }));
+  const serializedProjects = JSON.parse(JSON.stringify(projects));
 
   return <ProjectManager initialData={serializedProjects as any} />;
 }
