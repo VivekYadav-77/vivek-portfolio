@@ -75,20 +75,20 @@ export type CertificateInput = z.infer<typeof certificateSchema>;
 
 // ── Tech Stack Schema ────────────────────────────────────────────────────
 
-export const techStackSchema = z.object({
-  name: requiredString.max(50, 'Name must be 50 characters or fewer'),
-  category: z.enum(
-    ['language', 'frontend', 'backend', 'database', 'devops', 'tool', 'other'],
-    { message: 'Invalid category' }
-  ),
+const techItemSchema = z.object({
+  name: requiredString.max(60, 'Technology name must be 60 characters or fewer'),
   icon: optionalString,
-  proficiency: z
-    .number()
-    .int()
-    .min(1, 'Proficiency must be at least 1')
-    .max(100, 'Proficiency must be at most 100')
-    .optional(),
-  sortOrder,
+});
+
+export const techStackSchema = z.object({
+  category: z.enum(
+    ['Frontend/UI', 'Backend/DSA', 'Data Store', 'Real-Time', 'DevOps/Infra'],
+    { message: 'Invalid category. Must be one of: Frontend/UI, Backend/DSA, Data Store, Real-Time, DevOps/Infra' }
+  ),
+  icon: requiredString.max(60, 'Icon must be 60 characters or fewer'),
+  items: z.array(techItemSchema).min(1, 'At least one technology item is required'),
+  order: sortOrder,
+  isVisible: z.boolean().default(true),
 });
 
 export type TechStackInput = z.infer<typeof techStackSchema>;
