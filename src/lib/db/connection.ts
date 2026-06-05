@@ -13,12 +13,6 @@ declare global {
 
 const MONGODB_URI = process.env.MONGODB_URI;
 
-if (!MONGODB_URI) {
-  throw new Error(
-    'MONGODB_URI is not defined. Please add it to your environment variables.'
-  );
-}
-
 /** Mongoose connection options tuned for serverless environments. */
 const connectionOptions: mongoose.ConnectOptions = {
   bufferCommands: false, // Fail fast instead of buffering when disconnected
@@ -49,6 +43,12 @@ const connectionOptions: mongoose.ConnectOptions = {
  * ```
  */
 export async function connectDB(): Promise<typeof mongoose> {
+  if (!MONGODB_URI) {
+    throw new Error(
+      'MONGODB_URI is not defined. Please add it to your environment variables.'
+    );
+  }
+
   // If we already have a ready connection, return immediately
   if (mongoose.connection.readyState === 1) {
     return mongoose;
