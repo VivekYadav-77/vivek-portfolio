@@ -1,0 +1,70 @@
+import { ok, apiError, parseBody, withDB, isValidObjectId } from '@/lib/api-helpers';
+import { validateData, achievementSchema } from '@/lib/validations';
+import Achievement from '@/lib/db/models/Achievement';
+import type { NextRequest } from 'next/server';
+
+type RouteContext = { params: Promise<{ id: string }> };
+
+/**
+ * GET /api/admin/achievements/[id]
+ * Returns a single achievement by ID.
+ */
+export async function GET(request: NextRequest, { params }: RouteContext) {
+  return withDB(request, async () => {
+    const { id } = await params;
+    if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
+
+    const doc = await Achievement.findById(id).lean();
+    if (!doc) return apiError('Achievement not found.', 404);
+
+    return ok(doc);
+  });
+}
+
+/**
+ * PATCH /api/admin/achievements/[id]
+ * Partially updates an achievement.
+ */
+export async function PATCH(request: NextRequest, { params }: RouteContext) {
+  return withDB(request, async () => {
+    const { id } = await params;
+    if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
+
+    const body = await parseBody(request);
+    if (body === null) return apiError('Request body is required.', 400);
+
+    const result = validateData(achievementSchema.partial(), body);
+    if (!result.success) {
+      const fieldErrors = result.errors.reduce<Record<string, string[]>>((acc, issue) => {
+        const key = issue.path.join('.') || 'general';
+        (acc[key] ??= []).push(issue.message);
+        return acc;
+      }, {});
+      return apiError('Validation failed.', 400, fieldErrors);
+    }
+
+    const doc = await Achievement.findByIdAndUpdate(id, result.data, {
+      new: true,
+      runValidators: true,
+    }).lean();
+    if (!doc) return apiError('Achievement not found.', 404);
+
+    return ok(doc);
+  });
+}
+
+/**
+ * DELETE /api/admin/achievements/[id]
+ * Deletes an achievement.
+ */
+export async function DELETE(request: NextRequest, { params }: RouteContext) {
+  return withDB(request, async () => {
+    const { id } = await params;
+    if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
+
+    const doc = await Achievement.findByIdAndDelete(id).lean();
+    if (!doc) return apiError('Achievement not found.', 404);
+
+    return ok({ deleted: true });
+  });
+}

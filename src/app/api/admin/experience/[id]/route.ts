@@ -1,0 +1,70 @@
+import { ok, apiError, parseBody, withDB, isValidObjectId } from '@/lib/api-helpers';
+import { validateData, experienceSchema } from '@/lib/validations';
+import Experience from '@/lib/db/models/Experience';
+import type { NextRequest } from 'next/server';
+
+type RouteContext = { params: Promise<{ id: string }> };
+
+/**
+ * GET /api/admin/experience/[id]
+ * Returns a single experience entry by ID.
+ */
+export async function GET(request: NextRequest, { params }: RouteContext) {
+  return withDB(request, async () => {
+    const { id } = await params;
+    if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
+
+    const doc = await Experience.findById(id).lean();
+    if (!doc) return apiError('Experience entry not found.', 404);
+
+    return ok(doc);
+  });
+}
+
+/**
+ * PATCH /api/admin/experience/[id]
+ * Partially updates an experience entry.
+ */
+export async function PATCH(request: NextRequest, { params }: RouteContext) {
+  return withDB(request, async () => {
+    const { id } = await params;
+    if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
+
+    const body = await parseBody(request);
+    if (body === null) return apiError('Request body is required.', 400);
+
+    const result = validateData(experienceSchema.partial(), body);
+    if (!result.success) {
+      const fieldErrors = result.errors.reduce<Record<string, string[]>>((acc, issue) => {
+        const key = issue.path.join('.') || 'general';
+        (acc[key] ??= []).push(issue.message);
+        return acc;
+      }, {});
+      return apiError('Validation failed.', 400, fieldErrors);
+    }
+
+    const doc = await Experience.findByIdAndUpdate(id, result.data, {
+      new: true,
+      runValidators: true,
+    }).lean();
+    if (!doc) return apiError('Experience entry not found.', 404);
+
+    return ok(doc);
+  });
+}
+
+/**
+ * DELETE /api/admin/experience/[id]
+ * Deletes an experience entry.
+ */
+export async function DELETE(request: NextRequest, { params }: RouteContext) {
+  return withDB(request, async () => {
+    const { id } = await params;
+    if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
+
+    const doc = await Experience.findByIdAndDelete(id).lean();
+    if (!doc) return apiError('Experience entry not found.', 404);
+
+    return ok({ deleted: true });
+  });
+}

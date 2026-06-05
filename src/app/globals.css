@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Tailwind CSS v4 Theme Configuration
+   Migrated from tailwind.config.js (v3) — Design System Tokens
+   ============================================================ */
+
+@theme inline {
+  /* ---- Typography ---- */
+  --font-heading: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* ---- Color Palette (Dark mode defaults) ---- */
+  --color-background: var(--clr-background);
+  --color-surface: var(--clr-surface);
+  --color-surface-container-lowest: var(--clr-surface-container-lowest);
+  --color-surface-container-low: var(--clr-surface-container-low);
+  --color-surface-container: var(--clr-surface-container);
+  --color-surface-container-high: var(--clr-surface-container-high);
+  --color-surface-container-highest: var(--clr-surface-container-highest);
+
+  --color-on-surface: var(--clr-on-surface);
+  --color-on-surface-variant: var(--clr-on-surface-variant);
+  --color-outline: var(--clr-outline);
+
+  --color-primary: var(--clr-primary);
+  --color-primary-container: var(--clr-primary-container);
+  --color-secondary: var(--clr-secondary);
+  --color-tertiary: var(--clr-tertiary);
+  --color-accent: var(--clr-accent);
+  --color-gold: var(--clr-gold);
+
+  /* ---- Border Radius ---- */
+  --radius-card: 1rem;
+  --radius-btn: 0.5rem;
+  --radius-chip: 9999px;
+
+  /* ---- Box Shadows ---- */
+  --shadow-card-elevated: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 8px 40px rgba(0, 0, 0, 0.35);
+  --shadow-hero-glow: 0 0 80px rgba(99, 102, 241, 0.15);
+  --shadow-terminal: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+  /* ---- Animations (Keyframes) ---- */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-slide-up: slide-up 0.6s ease-out forwards;
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-cursor-blink: cursor-blink 1s step-end infinite;
+  --animate-scroll-down: scroll-down 2s ease-in-out infinite;
+  --animate-scan-line: scan-line 8s linear infinite;
+  --animate-card-glow: card-glow 3s ease-in-out infinite;
+  --animate-blob-morph: blob-morph 8s ease-in-out infinite;
+  --animate-help-float: helpFloat 12s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-shimmer: shimmer 3s infinite;
+  --animate-dash: dash 1s linear infinite;
+}
+
+/* ============================================================
+   CSS Custom Properties — Dark Mode (Default)
+   ============================================================ */
+:root {
+  --clr-background: #050505;
+  --clr-surface: #131313;
+  --clr-surface-container-lowest: #0a0a0a;
+  --clr-surface-container-low: #1a1a1a;
+  --clr-surface-container: #1e1e1e;
+  --clr-surface-container-high: #252525;
+  --clr-surface-container-highest: #2e2e2e;
+
+  --clr-on-surface: #e5e5e5;
+  --clr-on-surface-variant: #a3a3a3;
+  --clr-outline: #404040;
+
+  --clr-primary: #818cf8;
+  --clr-primary-container: #3730a3;
+  --clr-secondary: #22d3ee;
+  --clr-tertiary: #fb923c;
+  --clr-accent: #c084fc;
+  --clr-gold: #fbbf24;
+}
+
+/* ============================================================
+   Light Mode Overrides
+   ============================================================ */
+html.light {
+  --clr-background: #f8fafc;
+  --clr-surface: #ffffff;
+  --clr-surface-container-lowest: #ffffff;
+  --clr-surface-container-low: #f1f5f9;
+  --clr-surface-container: #e2e8f0;
+  --clr-surface-container-high: #e2e8f0;
+  --clr-surface-container-highest: #cbd5e1;
+
+  --clr-on-surface: #0f172a;
+  --clr-on-surface-variant: #64748b;
+  --clr-outline: #cbd5e1;
+
+  --clr-primary: #4f46e5;
+  --clr-primary-container: #c7d2fe;
+  --clr-secondary: #0369a1;
+  --clr-tertiary: #c2410c;
+  --clr-accent: #7c3aed;
+  --clr-gold: #d97706;
+}
+
+/* ============================================================
+   Keyframe Definitions
+   ============================================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes scroll-down {
+  0% { transform: translateY(0); opacity: 1; }
+  75% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes card-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(99, 102, 241, 0.1); }
+  50% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.2); }
+}
+
+@keyframes blob-morph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -16; }
+}
+
+@keyframes helpFloat {
+  0%   { transform: translate(0px, 0px) rotate(0deg); }
+  10%  { transform: translate(30px, -40px) rotate(5deg); }
+  20%  { transform: translate(-20px, 20px) rotate(-3deg); }
+  30%  { transform: translate(50px, 30px) rotate(7deg); }
+  40%  { transform: translate(-40px, -20px) rotate(-5deg); }
+  50%  { transform: translate(20px, 50px) rotate(3deg); }
+  60%  { transform: translate(-30px, -50px) rotate(-7deg); }
+  70%  { transform: translate(40px, 10px) rotate(4deg); }
+  80%  { transform: translate(-10px, 40px) rotate(-2deg); }
+  90%  { transform: translate(30px, -30px) rotate(6deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+/* ============================================================
+   Base Styles
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--clr-background);
+  color: var(--clr-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   Custom Component Styles
+   ============================================================ */
+
+/* Title Bar Buttons (macOS-style window) */
+.title-bar-btn {
+  cursor: pointer !important;
+  pointer-events: all !important;
+  position: relative;
+  z-index: 10;
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Terminal Input Placeholders */
+.vyp-input::placeholder { color: rgba(255, 255, 255); opacity: 1; }
+html.light .vyp-input::placeholder { color: rgba(255, 255, 255); opacity: 1; }
+
+/* Marquee */
+.marquee-container {
+  mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-content {
+  display: inline-block;
+  animation: marquee 30s linear infinite;
+}
+
+/* Isometric Cards */
+.isometric-card {
+  transform: perspective(1000px) rotateX(15deg) rotateY(-15deg);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.isometric-card:hover {
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+}
+
+/* Scanline Effect */
+.scanline {
+  background: linear-gradient(to bottom, transparent 50%, rgba(37, 99, 235, 0.05) 51%);
+  background-size: 100% 4px;
+}
+
+/* Portrait Mask */
+.portrait-mask {
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+/* Glass Overlay */
+.glass-overlay {
+  background: rgba(19, 19, 19, 0.8);
+  backdrop-filter: blur(8px);
+}
+html.light .glass-overlay {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Topology SVG Line */
+.topology-line {
+  stroke-dasharray: 8;
+  animation: dash 1s linear infinite;
+}
+
+/* Shimmer Background */
+.shimmer-bg {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Cursor Blink */
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Help Widget Float */
+.help-float {
+  animation: helpFloat 12s ease-in-out infinite;
+}
+
+/* ============================================================
+   Light Mode — Component Overrides
+   ============================================================ */
+html.light nav {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(12px);
+}
+
+html.light .shadow-inner {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+html.light .shadow-2xl {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+html.light input,
+html.light textarea {
+  color: #0f172a;
+}
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: rgba(0, 0, 0, 0.3);
+}
+
+html.light body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html.light aside {
+  background-color: rgba(241, 245, 249, 0.7) !important;
+}
