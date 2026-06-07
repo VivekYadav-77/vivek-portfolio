@@ -47,37 +47,37 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 font-mono text-sm max-w-4xl animate-[pop-in_0.4s_ease-out_forwards]">
+    <form onSubmit={handleSubmit} className="space-y-8 admin-body-md max-w-4xl animate-[pop-in_0.4s_ease-out_forwards]">
       {/* OWNER SECTION */}
       <div className="admin-card p-6">
-        <h3 className="text-xl font-heading font-black uppercase tracking-widest mb-6">Owner Info</h3>
+        <h3 className="admin-heading-md mb-6">Owner Info</h3>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block mb-1 text-xs font-bold">NAME</label>
+            <label className="admin-label-bold block mb-1">NAME</label>
             <input required className="admin-input" value={formData.owner?.name || ""} onChange={e => handleOwnerChange("name", e.target.value)} />
           </div>
           <div>
-            <label className="block mb-1 text-xs font-bold">ROLE</label>
+            <label className="admin-label-bold block mb-1">ROLE</label>
             <input required className="admin-input" value={formData.owner?.role || ""} onChange={e => handleOwnerChange("role", e.target.value)} />
           </div>
           <div>
-            <label className="block mb-1 text-xs font-bold">EMAIL</label>
+            <label className="admin-label-bold block mb-1">EMAIL</label>
             <input required type="email" className="admin-input" value={formData.owner?.email || ""} onChange={e => handleOwnerChange("email", e.target.value)} />
           </div>
           <div>
-            <label className="block mb-1 text-xs font-bold">LOCATION</label>
+            <label className="admin-label-bold block mb-1">LOCATION</label>
             <input className="admin-input" value={formData.owner?.location || ""} onChange={e => handleOwnerChange("location", e.target.value)} />
           </div>
           <div>
-            <label className="block mb-1 text-xs font-bold">GITHUB URL</label>
+            <label className="admin-label-bold block mb-1">GITHUB URL</label>
             <input className="admin-input" value={formData.owner?.github || ""} onChange={e => handleOwnerChange("github", e.target.value)} />
           </div>
           <div>
-            <label className="block mb-1 text-xs font-bold">LINKEDIN URL</label>
+            <label className="admin-label-bold block mb-1">LINKEDIN URL</label>
             <input className="admin-input" value={formData.owner?.linkedin || ""} onChange={e => handleOwnerChange("linkedin", e.target.value)} />
           </div>
           <div className="col-span-2">
-            <label className="block mb-1 text-xs font-bold">AVATAR UPLOAD (Cloudinary)</label>
+            <label className="admin-label-bold block mb-1">AVATAR UPLOAD (Cloudinary)</label>
             <div className="flex items-center gap-4">
               <div className="flex-1">
                 <CloudinaryUpload folder="general" onUploadSuccess={(url) => handleOwnerChange("avatarUrl", url)} />
@@ -94,10 +94,10 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
 
       {/* AI & RESUME SECTION */}
       <div className="admin-card p-6">
-        <h3 className="text-xl font-heading font-black uppercase tracking-widest mb-6">AI & Resume Config</h3>
+        <h3 className="admin-heading-md mb-6">AI & Resume Config</h3>
         <div className="space-y-4">
           <div>
-            <label className="block mb-1 text-xs font-bold">AI SYSTEM PROMPT CONTEXT (Teach the bot about yourself)</label>
+            <label className="admin-label-bold block mb-1">AI SYSTEM PROMPT CONTEXT (Teach the bot about yourself)</label>
             <textarea 
               rows={8}
               className="admin-input" 
@@ -106,7 +106,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
             />
           </div>
           <div>
-            <label className="block mb-1 text-xs font-bold">RESUME PDF UPLOAD (Cloudinary)</label>
+            <label className="admin-label-bold block mb-1">RESUME PDF UPLOAD (Cloudinary)</label>
             <div className="flex items-center gap-4">
               <div className="flex-1">
                 <CloudinaryUpload folder="general" type="pdf" buttonText="UPLOAD PDF RESUME" onUploadSuccess={(url) => setFormData({ ...formData, resumeUrl: url })} />
@@ -122,7 +122,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
       </div>
 
       <div className="flex justify-end pt-4 border-t-2 admin-border pb-20">
-        <button type="submit" disabled={isLoading} className="admin-btn admin-btn-primary text-lg px-8 py-3 disabled:opacity-50">
+        <button type="submit" disabled={isLoading} className="admin-btn admin-btn-mint btn-hard-push text-lg px-8 py-3 disabled:opacity-50">
           <span className="material-symbols-outlined text-[24px]">save</span>
           {isLoading ? "SAVING CONFIG..." : "Commit Configuration"}
         </button>

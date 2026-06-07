@@ -14,10 +14,10 @@ export default function LogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="admin-btn admin-btn-danger w-full justify-center"
+      className="admin-btn admin-btn-pink w-full justify-center btn-hard-push"
     >
       <span className="material-symbols-outlined text-[18px]">logout</span>
-      Logout
+      DISCONNECT
     </button>
   );
 }
