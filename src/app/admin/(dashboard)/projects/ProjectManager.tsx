@@ -1,49 +1,49 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { IProjectDoc, IProject } from "@/types";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
 
 export default function ProjectManager({ initialData }: { initialData: IProjectDoc[] }) {
   const [projects, setProjects] = useState<IProjectDoc[]>(initialData);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [formData, setFormData] = useState<Partial<IProject>>({});
+  const [editingId, setEditingId] = useState<string>("new");
+  const [formData, setFormData] = useState<Partial<IProject>>({
+    title: "", subtitle: "", description: "", tags: [], number: "001",
+    color: "primary", githubUrl: "", liveUrl: "", imageUrl: "",
+    offset: false, isVisible: true, order: 0
+  });
   const [isLoading, setIsLoading] = useState(false);
 
-  const resetForm = () => {
-    setEditingId(null);
-    setFormData({});
+  useEffect(() => {
+    // Keep form order updated with project length if we are making a new project
+    if (editingId === "new" && formData.order === 0 && projects.length > 0) {
+      setFormData(prev => ({ ...prev, order: projects.length }));
+    }
+  }, [projects.length, editingId, formData.order]);
+
+  const initializeNewProject = () => {
+    setEditingId("new");
+    setFormData({
+      title: "", subtitle: "", description: "", tags: [], number: "001",
+      color: "primary", githubUrl: "", liveUrl: "", imageUrl: "",
+      offset: false, isVisible: true, order: projects.length
+    });
   };
 
   const handleEdit = (project: IProjectDoc) => {
     setEditingId(project._id);
     setFormData({ ...project });
-  };
-
-  const handleAdd = () => {
-    setEditingId("new");
-    setFormData({
-      title: "",
-      subtitle: "",
-      description: "",
-      tags: [],
-      number: "001",
-      color: "primary",
-      githubUrl: "",
-      liveUrl: "",
-      imageUrl: "",
-      offset: false,
-      isVisible: true,
-      order: projects.length
-    });
+    // scroll to top for easy editing
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this project?")) return;
+    if (!confirm("Are you sure you want to delete this archive?")) return;
     try {
       const res = await fetch(`/api/admin/projects/${id}`, { method: "DELETE" });
       if (res.ok) {
         setProjects(projects.filter(p => p._id !== id));
+        if (editingId === id) initializeNewProject();
       } else {
         alert("Delete failed");
       }
@@ -74,7 +74,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
         } else {
           setProjects(projects.map(p => p._id === editingId ? json.data : p));
         }
-        resetForm();
+        initializeNewProject();
       } else {
         alert("Failed to save project: " + json.error);
       }
@@ -85,180 +85,182 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
     }
   };
 
-  if (editingId) {
-    return (
-      <div className="admin-card p-6 animate-[pop-in_0.4s_ease-out_forwards]">
-        <h3 className="admin-heading-md mb-6">
-          {editingId === "new" ? "Add New Project" : "Edit Project"}
-        </h3>
-        <form onSubmit={handleSubmit} className="space-y-4 admin-body-md text-[var(--color-admin-text)]">
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="admin-label-bold block mb-1">TITLE</label>
-              <input 
-                required 
-                className="admin-input w-full" 
-                value={formData.title || ""} 
-                onChange={e => setFormData({ ...formData, title: e.target.value })} 
-              />
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--spacing-admin-gutter)]">
+      {/* Bionic Blueprint Form (Add/Edit Project) */}
+      <section className="col-span-1 lg:col-span-4 flex flex-col gap-[var(--spacing-admin-gutter)]">
+        <div className="admin-card p-6 md:p-8 bg-[var(--color-admin-surface)]/80 backdrop-blur-md relative overflow-visible">
+          <div className="absolute -top-4 -left-4 bg-[var(--color-admin-tertiary)] border-2 border-[var(--color-admin-border)] px-4 py-1 admin-label-bold text-white -rotate-3 z-10 neo-shadow-xs">
+            {editingId === "new" ? "BLUEPRINT_V4" : "EDIT_MODE"}
+          </div>
+          <h3 className="admin-heading-md mb-6 uppercase border-b-2 border-[var(--color-admin-border)] pb-2 flex items-center gap-2 mt-2">
+            <span className="material-symbols-outlined">{editingId === "new" ? "add_circle" : "edit"}</span>
+            {editingId === "new" ? "INITIALIZE NODE" : "MODIFY NODE"}
+          </h3>
+          
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <div className="flex flex-col gap-1.5">
+              <label className="admin-label-bold uppercase text-xs">Node Designation (Title)</label>
+              <input required className="admin-input focus:border-[var(--color-admin-mint)]" placeholder="ENTER PROJECT NAME" value={formData.title || ""} onChange={e => setFormData({ ...formData, title: e.target.value })} />
             </div>
-            <div>
-              <label className="admin-label-bold block mb-1">SUBTITLE</label>
-              <input 
-                required 
-                className="admin-input w-full" 
-                value={formData.subtitle || ""} 
-                onChange={e => setFormData({ ...formData, subtitle: e.target.value })} 
-              />
+            
+            <div className="flex flex-col gap-1.5">
+              <label className="admin-label-bold uppercase text-xs">Subtitle Prefix</label>
+              <input required className="admin-input focus:border-[var(--color-admin-pink)]" placeholder="E.g. Web App, AI Tool" value={formData.subtitle || ""} onChange={e => setFormData({ ...formData, subtitle: e.target.value })} />
             </div>
-            <div className="col-span-2">
-              <label className="admin-label-bold block mb-1">DESCRIPTION</label>
-              <textarea 
-                required 
-                rows={4}
-                className="admin-input w-full" 
-                value={formData.description || ""} 
-                onChange={e => setFormData({ ...formData, description: e.target.value })} 
-              />
+
+            <div className="flex flex-col gap-1.5">
+              <label className="admin-label-bold uppercase text-xs">Tech Matrix (Tags, comma separated)</label>
+              <input className="admin-input focus:border-[var(--color-admin-yellow)]" placeholder="REACT, THREEJS, BIONIC..." value={formData.tags?.join(", ") || ""} onChange={e => setFormData({ ...formData, tags: e.target.value.split(",").map(t => t.trim()).filter(Boolean) })} />
             </div>
-            <div>
-              <label className="admin-label-bold block mb-1">TAGS (comma separated)</label>
-              <input 
-                className="admin-input w-full" 
-                value={formData.tags?.join(", ") || ""} 
-                onChange={e => setFormData({ ...formData, tags: e.target.value.split(",").map(t => t.trim()).filter(Boolean) })} 
-              />
+
+            <div className="flex flex-col gap-1.5">
+              <label className="admin-label-bold uppercase text-xs">Operational Brief (Description)</label>
+              <textarea required rows={4} className="admin-input focus:border-[var(--color-admin-tertiary)]" placeholder="DESCRIBE NODE FUNCTIONALITY..." value={formData.description || ""} onChange={e => setFormData({ ...formData, description: e.target.value })} />
             </div>
-            <div>
-              <label className="admin-label-bold block mb-1">COLOR THEME</label>
-              <select 
-                className="admin-input w-full" 
-                value={formData.color || "primary"} 
-                onChange={e => setFormData({ ...formData, color: e.target.value as any })}
-              >
-                <option value="primary">PRIMARY (Blue)</option>
-                <option value="secondary">SECONDARY (Cyan)</option>
-                <option value="tertiary">TERTIARY (Orange/Pink)</option>
-                <option value="error">ERROR (Red)</option>
-              </select>
+            
+            <div className="grid grid-cols-2 gap-4">
+               <div className="flex flex-col gap-1.5">
+                 <label className="admin-label-bold uppercase text-xs">GitHub Link</label>
+                 <input className="admin-input" placeholder="URL..." value={formData.githubUrl || ""} onChange={e => setFormData({ ...formData, githubUrl: e.target.value })} />
+               </div>
+               <div className="flex flex-col gap-1.5">
+                 <label className="admin-label-bold uppercase text-xs">Live Link</label>
+                 <input className="admin-input" placeholder="URL..." value={formData.liveUrl || ""} onChange={e => setFormData({ ...formData, liveUrl: e.target.value })} />
+               </div>
             </div>
-            <div>
-              <label className="admin-label-bold block mb-1">GITHUB URL</label>
-              <input 
-                className="admin-input w-full" 
-                value={formData.githubUrl || ""} 
-                onChange={e => setFormData({ ...formData, githubUrl: e.target.value })} 
-              />
+            
+            <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label className="admin-label-bold uppercase text-xs">Order</label>
+                <input type="number" required className="admin-input" value={formData.order ?? 0} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="admin-label-bold uppercase text-xs">Theme Color</label>
+                <select className="admin-input" value={formData.color || "primary"} onChange={e => setFormData({ ...formData, color: e.target.value as any })}>
+                  <option value="primary">Mint</option>
+                  <option value="secondary">Yellow</option>
+                  <option value="tertiary">Pink</option>
+                  <option value="error">Red</option>
+                </select>
+              </div>
             </div>
-            <div>
-              <label className="admin-label-bold block mb-1">LIVE URL</label>
-              <input 
-                className="admin-input w-full" 
-                value={formData.liveUrl || ""} 
-                onChange={e => setFormData({ ...formData, liveUrl: e.target.value })} 
-              />
+            
+            <div className="flex gap-6 mt-2">
+               <label className="flex items-center gap-2 cursor-pointer group">
+                 <input type="checkbox" className="admin-checkbox" checked={formData.isVisible ?? true} onChange={e => setFormData({ ...formData, isVisible: e.target.checked })} />
+                 <span className="admin-label-bold text-sm group-hover:text-[var(--color-admin-mint)] transition-colors">VISIBLE</span>
+               </label>
+               <label className="flex items-center gap-2 cursor-pointer group">
+                 <input type="checkbox" className="admin-checkbox" checked={formData.offset ?? false} onChange={e => setFormData({ ...formData, offset: e.target.checked })} />
+                 <span className="admin-label-bold text-sm group-hover:text-[var(--color-admin-mint)] transition-colors">OFFSET LAYOUT</span>
+               </label>
             </div>
-            <div>
-              <label className="admin-label-bold block mb-1">ORDER (Sort Number)</label>
-              <input 
-                type="number"
-                required
-                className="admin-input w-full" 
-                value={formData.order ?? 0} 
-                onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} 
-              />
-            </div>
-            <div className="flex items-center gap-4">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input 
-                  type="checkbox" 
-                  className="admin-checkbox"
-                  checked={formData.isVisible ?? true} 
-                  onChange={e => setFormData({ ...formData, isVisible: e.target.checked })} 
-                />
-                <span className="admin-label-bold">IS VISIBLE</span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input 
-                  type="checkbox" 
-                  className="admin-checkbox"
-                  checked={formData.offset ?? false} 
-                  onChange={e => setFormData({ ...formData, offset: e.target.checked })} 
-                />
-                <span className="admin-label-bold">OFFSET LAYOUT</span>
-              </label>
-            </div>
-            <div className="col-span-2">
-              <label className="admin-label-bold block mb-1">IMAGE UPLOAD (Cloudinary)</label>
-              <div className="flex items-center gap-4">
-                <div className="flex-1">
-                  <CloudinaryUpload 
-                    folder="projects" 
-                    onUploadSuccess={(url) => setFormData({ ...formData, imageUrl: url })} 
-                  />
+
+            <div className="flex flex-col gap-1.5 mt-2">
+              <label className="admin-label-bold uppercase text-xs border-b-2 border-black pb-1 mb-2">Thumbnail Uplink</label>
+              <div className="flex flex-col gap-4">
+                <div className="w-full">
+                  <CloudinaryUpload folder="projects" onUploadSuccess={(url) => setFormData({ ...formData, imageUrl: url })} />
                 </div>
                 {formData.imageUrl && (
-                  <div className="admin-icon-frame w-32 h-20 overflow-hidden">
+                  <div className="admin-card p-1 bg-white h-24 overflow-hidden relative group">
                     <img src={formData.imageUrl} className="w-full h-full object-cover" alt="Preview" />
+                    <button type="button" onClick={() => setFormData({...formData, imageUrl: ""})} className="absolute top-1 right-1 bg-black text-white p-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="material-symbols-outlined text-[16px] block">close</span>
+                    </button>
                   </div>
                 )}
               </div>
             </div>
-          </div>
-          
-            <div className="flex justify-end gap-4 mt-8 pt-4 admin-border border-t-2 border-l-0 border-r-0 border-b-0">
-            <button type="button" onClick={resetForm} className="admin-btn btn-hard-push flex items-center gap-2">
-              <span className="material-symbols-outlined text-[18px]">close</span> Cancel
-            </button>
-            <button type="submit" disabled={isLoading} className="admin-btn admin-btn-mint btn-hard-push flex items-center gap-2 disabled:opacity-50">
-              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SAVING..." : "Save Project"}
-            </button>
-          </div>
-        </form>
-      </div>
-    );
-  }
-
-  return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="admin-heading-lg">PROJECTS</h2>
-        <button onClick={handleAdd} className="admin-btn admin-btn-mint btn-hard-push flex items-center gap-2 text-sm">
-          <span className="material-symbols-outlined text-[18px]">add</span> Add New
-        </button>
-      </div>
-
-      <div className="space-y-4">
-        {projects.map((project, i) => (
-          <div key={project._id} className="admin-card p-4 flex justify-between items-center sway-animation animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]" style={{ animationDelay: `${i * 0.06}s`, opacity: 0 }}>
-            <div className="flex items-center gap-4">
-              {project.imageUrl && (
-                <div className="admin-icon-frame w-16 h-10 overflow-hidden">
-                  <img src={project.imageUrl} className="w-full h-full object-cover" alt="" />
-                </div>
-              )}
-              <div>
-                <h3 className="admin-heading-md text-[var(--color-admin-text)]">{project.title}</h3>
-                <p className="admin-label-bold text-[var(--color-admin-muted)] mt-1 flex items-center gap-2">
-                  <span className={`admin-badge sticker-rotate-left ${project.isVisible ? 'admin-badge-mint' : 'admin-badge-yellow'}`}>{project.isVisible ? "VISIBLE" : "HIDDEN"}</span> <span className="admin-body-md">ORDER: {project.order}</span>
-                </p>
+            
+            <div className="flex gap-4 mt-6">
+              <button type="submit" disabled={isLoading} className="flex-1 admin-btn admin-btn-mint btn-hard-push font-headline-md uppercase disabled:opacity-50 tracking-wide text-lg">
+                {isLoading ? "SAVING..." : "SAVE NODE"}
+              </button>
+              <button type="button" onClick={initializeNewProject} className="admin-btn btn-hard-push font-label-bold uppercase px-6">
+                RESET
+              </button>
+            </div>
+          </form>
+        </div>
+        
+        {/* System Connectivity Decor */}
+        <div className="border-2 border-[var(--color-admin-border)] h-48 relative overflow-hidden bg-white neo-shadow flex items-center justify-center p-4 hidden lg:flex">
+           <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+           <div className="text-center z-10 relative sway-animation">
+             <span className="material-symbols-outlined text-4xl mb-2 text-[var(--color-admin-mint)] drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">hub</span>
+             <p className="admin-label-bold text-xs bg-black text-[var(--color-admin-mint)] px-3 py-1 border-2 border-[var(--color-admin-mint)]">SYSTEM_HEALTH: OPTIMAL<br/>CONNECTIVITY_STRENGTH: 98%</p>
+           </div>
+        </div>
+      </section>
+      
+      {/* Project Nodes Grid */}
+      <section className="col-span-1 lg:col-span-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--spacing-admin-gutter)]">
+           {projects.map((project, i) => (
+              <div key={project._id} className="admin-card bg-white flex flex-col hover:-translate-y-2 transition-transform duration-300 sway-animation" style={{ animationDelay: `${i * 0.1}s` }}>
+                 <div className="h-48 border-b-2 border-[var(--color-admin-border)] relative overflow-hidden bg-[var(--color-admin-surface-container)] flex items-center justify-center group">
+                    {project.imageUrl ? (
+                      <img src={project.imageUrl} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt={project.title} />
+                    ) : (
+                      <span className="material-symbols-outlined text-6xl opacity-20">biotech</span>
+                    )}
+                    <div className={`absolute top-4 right-4 border-2 border-black px-3 py-1 admin-label-bold text-xs shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] ${project.isVisible ? 'bg-[var(--color-admin-mint)] rotate-2 text-black' : 'bg-[var(--color-admin-yellow)] -rotate-2 text-black'}`}>
+                      {project.isVisible ? "DEPLOYED" : "OFFLINE"}
+                    </div>
+                 </div>
+                 
+                 <div className="p-6 flex flex-col gap-4 flex-grow">
+                   <div className="flex justify-between items-start gap-2">
+                     <h4 className="admin-heading-md uppercase tracking-tight line-clamp-1" title={project.title}>{project.title}</h4>
+                     <span className={`material-symbols-outlined shrink-0 text-[var(--color-admin-${project.color === 'primary' ? 'mint' : project.color === 'secondary' ? 'yellow' : project.color === 'tertiary' ? 'pink' : project.color || 'mint'})]`}>memory</span>
+                   </div>
+                   
+                   <div className="flex flex-wrap gap-2">
+                     {project.tags?.slice(0, 4).map((tag, tIdx) => (
+                       <span key={tIdx} className={`bg-[var(--color-admin-surface)] border-2 border-black px-2 py-1 text-[10px] admin-label-bold uppercase cursor-default hover:bg-[var(--color-admin-mint)] transition-colors ${tIdx % 2 === 0 ? 'rotate-1' : '-rotate-1'}`}>
+                         #{tag}
+                       </span>
+                     ))}
+                     {project.tags && project.tags.length > 4 && (
+                       <span className="bg-black text-white border-2 border-black px-2 py-1 text-[10px] admin-label-bold uppercase cursor-default">
+                         +{project.tags.length - 4}
+                       </span>
+                     )}
+                   </div>
+                   
+                   <p className="admin-body-md text-sm opacity-80 line-clamp-3">
+                     {project.description}
+                   </p>
+                   
+                   <div className="mt-auto grid grid-cols-2 gap-4 border-t-2 border-[var(--color-admin-border)] pt-4">
+                     <div className="flex flex-col">
+                       <span className="text-[10px] uppercase admin-label-bold opacity-50">Sort Order</span>
+                       <span className="admin-heading-md">{project.order}</span>
+                     </div>
+                     <div className="flex flex-col">
+                       <span className="text-[10px] uppercase admin-label-bold opacity-50">GitHub</span>
+                       <span className={`admin-heading-md ${project.githubUrl ? 'text-[var(--color-admin-mint)]' : 'text-[var(--color-admin-pink)]'}`}>{project.githubUrl ? 'SYNCED' : 'N/A'}</span>
+                     </div>
+                   </div>
+                   
+                   <div className="flex gap-2 mt-4">
+                     <button onClick={() => handleEdit(project)} className="flex-1 border-2 border-black p-2 admin-label-bold uppercase hover:bg-black hover:text-white transition-colors text-xs text-center">EDIT ARCHIVE</button>
+                     <button onClick={() => handleDelete(project._id)} className="bg-[var(--color-admin-surface)] border-2 border-black p-2 admin-label-bold uppercase hover:bg-[var(--color-admin-pink)] hover:text-white transition-colors text-xs text-center group" title="Delete Archive"><span className="material-symbols-outlined text-[16px] group-hover:scale-110 transition-transform block">delete</span></button>
+                   </div>
+                 </div>
               </div>
-            </div>
-            <div className="flex items-center gap-3 text-sm">
-              <button onClick={() => handleEdit(project)} className="admin-btn btn-hard-push flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px]">edit</span> Edit
-              </button>
-              <button onClick={() => handleDelete(project._id)} className="admin-btn admin-btn-pink btn-hard-push flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px]">delete</span> Delete
-              </button>
-            </div>
-          </div>
-        ))}
-
-        {projects.length === 0 && (
-          <p className="text-[var(--color-admin-muted)] text-center py-8 admin-border border-dashed admin-body-md">NO PROJECTS FOUND.</p>
-        )}
-      </div>
+           ))}
+           
+           {projects.length === 0 && (
+             <div className="col-span-full py-16 text-center border-2 border-dashed border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)] admin-body-md opacity-60">
+               <span className="material-symbols-outlined text-4xl block mb-2 opacity-50">folder_off</span>
+               NO PROJECTS FOUND. INITIALIZE A NODE.
+             </div>
+           )}
+        </div>
+      </section>
     </div>
   );
 }

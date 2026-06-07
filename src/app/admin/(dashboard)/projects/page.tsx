@@ -14,8 +14,21 @@ export default async function ProjectsPage() {
 
   return (
     <div className="animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]">
-      <h1 className="admin-heading-display">Projects</h1>
-      <p className="admin-body-lg text-[var(--color-admin-muted)] mt-2 mb-8">Manage your portfolio projects and case studies.</p>
+      {/* Header Section */}
+      <div className="mb-12 relative">
+        <h2 className="admin-heading-display uppercase glitch-hover inline-block cursor-default" data-text="PROJECT ARCHIVES">
+          PROJECT ARCHIVES
+        </h2>
+        <p className="admin-body-lg text-[var(--color-admin-muted)] mt-2">
+          Central Node for Repository Management & Portfolio Syncing
+        </p>
+        <img 
+          src="/images/admin/cyborg-bird.png" 
+          alt="Cyborg Bird Guardian" 
+          className="absolute -right-12 -top-12 w-32 hidden xl:block pointer-events-none opacity-80 sway-animation" 
+        />
+      </div>
+
       <ProjectManager initialData={serializedProjects as any} />
     </div>
   );
