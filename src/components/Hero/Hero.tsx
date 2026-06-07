@@ -26,7 +26,7 @@ export default function Hero({ owner }: HeroProps) {
         
         {/* Left Side: Name and Terminal */}
         <div className="flex-1">
-          <h1 className="font-headline font-black text-[12vw] leading-[0.85] tracking-tighter text-on-surface mb-8 select-none relative z-20 uppercase">
+          <h1 className="font-headline font-black text-[clamp(4rem,10vw,10rem)] leading-[0.85] tracking-tighter text-on-surface mb-8 select-none relative z-20 uppercase">
             {owner.name.split(' ')[0]} <br />{owner.name.split(' ').slice(1).join(' ')}
           </h1>
           <div className="w-full max-w-2xl bg-surface-container-lowest border border-outline/20 p-6 shadow-2xl relative overflow-hidden backdrop-blur-md">

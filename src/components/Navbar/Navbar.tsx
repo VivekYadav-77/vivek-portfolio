@@ -77,12 +77,12 @@ export default function Navbar({ navLinks }: NavbarProps) {
         bg-surface-container/50 border border-outline/20 shadow-2xl
       `}
     >
-      <div className="text-2xl font-black text-primary tracking-tighter font-headline">
-        <a href="#" className="text-2xl font-black tracking-tighter font-mono group flex items-center min-w-[180px]">
-          <span className="text-on-surface-variant mr-2 group-hover:text-primary transition-colors">~/</span>
+      <div className="text-xl sm:text-2xl font-black text-primary tracking-tighter font-headline">
+        <a href="#" className="text-xl sm:text-2xl font-black tracking-tighter font-mono group flex items-center min-w-[140px] sm:min-w-[180px]">
+          <span className="text-on-surface-variant mr-1 sm:mr-2 group-hover:text-primary transition-colors">~/</span>
           <span className="text-on-surface">{firstPart}</span>
           <span className="text-primary">{secondPart}</span>
-          <span className="w-2.5 h-6 bg-primary ml-1 animate-pulse"></span>
+          <span className="w-2 sm:w-2.5 h-5 sm:h-6 bg-primary ml-1 animate-pulse"></span>
         </a>
       </div>
 

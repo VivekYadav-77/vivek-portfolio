@@ -34,7 +34,7 @@ export default function Stack({ techStacks }: StackProps) {
         <div className="relative min-h-[600px] flex items-center justify-center">
           {/* Animated SVG Background Lines */}
           <svg 
-            className="absolute inset-0 w-full h-full pointer-events-none opacity-60 dark:opacity-20" 
+            className="absolute inset-0 w-full h-full pointer-events-none opacity-60 dark:opacity-20 hidden md:block" 
             preserveAspectRatio="xMidYMid slice" 
             viewBox="0 0 1000 600"
           >
