@@ -8,6 +8,7 @@ import {
   Achievement,
 } from "@/lib/db/models";
 import ClientDecorations from "./ClientDecorations";
+import ScrambleText from "@/components/ScrambleText/ScrambleText";
 
 export const dynamic = "force-dynamic";
 
@@ -62,7 +63,9 @@ export default async function AdminDashboard() {
           CRITICAL SYSTEMS
         </div>
 
-        <h2 className="admin-heading-xl mb-4 glitch-hover inline-block">Primary Ecosystem</h2>
+        <h2 className="admin-heading-xl mb-4 glitch-hover inline-block">
+          <ScrambleText text="Primary Ecosystem" />
+        </h2>
         <p className="admin-body-lg max-w-md text-[var(--color-admin-muted)]">
           Core bionic monitoring system. All nodes operational. Managing {counts.reduce((a, b) => a + b, 0)} data entries across {counts.length} subsystems.
         </p>
@@ -79,7 +82,7 @@ export default async function AdminDashboard() {
           <a
             key={stat.name}
             href={stat.link}
-            className={`admin-card group overflow-hidden relative flex flex-col sway-animation ${stat.glowClass} animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]`}
+            className={`admin-card group overflow-hidden relative flex flex-col sway-animation ${stat.glowClass} animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards] ${index % 3 === 0 ? "digital-moss" : ""}`}
             style={{ animationDelay: `${index * 0.1}s`, opacity: 0, animationDuration: `${4 + index * 0.3}s` }}
           >
             {index % 2 === 0 && <div className="tape-accent top-[-5px] left-[20px] rotate-[2deg] opacity-50"></div>}
@@ -112,8 +115,10 @@ export default async function AdminDashboard() {
       </div>
 
       {/* ── System Connectivity Card — full width ──────── */}
-      <div id="connectivity-section" className="admin-card p-8 mt-8 relative overflow-hidden min-h-[450px] sway-animation" style={{ animationDuration: "8s", animationDelay: "-2s" }}>
-        <h3 className="admin-heading-lg mb-8 glitch-hover inline-block relative z-10">System Connectivity</h3>
+      <div id="connectivity-section" className="admin-card digital-moss p-8 mt-8 relative overflow-hidden min-h-[450px] sway-animation" style={{ animationDuration: "8s", animationDelay: "-2s" }}>
+        <h3 className="admin-heading-lg mb-8 glitch-hover inline-block relative z-10">
+          <ScrambleText text="System Connectivity" />
+        </h3>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 z-10 relative">
           {[

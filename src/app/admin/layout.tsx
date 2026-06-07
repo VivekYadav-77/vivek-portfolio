@@ -7,6 +7,8 @@ export default function AdminLayout({
 }) {
   return (
     <div className="min-h-screen admin-bg" style={{ cursor: "crosshair" }}>
+      <div className="scanlines"></div>
+      <div className="cyber-grid"></div>
       <div className="relative z-10">{children}</div>
     </div>
   );
