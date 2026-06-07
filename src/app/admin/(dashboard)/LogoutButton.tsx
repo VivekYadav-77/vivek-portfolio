@@ -14,9 +14,10 @@ export default function LogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="w-full text-left py-2 px-4 hover:bg-green-500 hover:text-black text-red-500 transition-colors"
+      className="admin-btn admin-btn-danger w-full justify-center"
     >
-      [LOGOUT]
+      <span className="material-symbols-outlined text-[18px]">logout</span>
+      Logout
     </button>
   );
 }

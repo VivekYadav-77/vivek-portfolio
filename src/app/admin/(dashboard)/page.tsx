@@ -10,6 +10,15 @@ import {
 
 export const dynamic = "force-dynamic";
 
+const ACCENT_COLORS = [
+  "bg-[#FFE156]", // yellow
+  "bg-[#FF6B9D]", // pink
+  "bg-[#7DF9FF]", // cyan
+  "bg-[#B8FF57]", // lime
+  "bg-[#FFE156]", // yellow
+  "bg-[#FF6B9D]", // pink
+];
+
 export default async function AdminDashboard() {
   await connectDB();
 
@@ -30,51 +39,44 @@ export default async function AdminDashboard() {
   ]);
 
   const stats = [
-    { name: "PROJECTS", count: projectsCount, link: "/admin/projects" },
-    { name: "CERTIFICATES", count: certificatesCount, link: "/admin/certificates" },
-    { name: "TECH STACK", count: techStackCount, link: "/admin/techstack" },
-    { name: "EDUCATION", count: educationCount, link: "/admin/education" },
-    { name: "EXPERIENCE", count: experienceCount, link: "/admin/experience" },
-    { name: "ACHIEVEMENTS", count: achievementsCount, link: "/admin/achievements" },
+    { name: "Projects", count: projectsCount, link: "/admin/projects" },
+    { name: "Certificates", count: certificatesCount, link: "/admin/certificates" },
+    { name: "Tech Stack", count: techStackCount, link: "/admin/techstack" },
+    { name: "Education", count: educationCount, link: "/admin/education" },
+    { name: "Experience", count: experienceCount, link: "/admin/experience" },
+    { name: "Achievements", count: achievementsCount, link: "/admin/achievements" },
   ];
 
   return (
     <div>
-      <div className="mb-12 border-b-4 border-green-500 pb-4">
-        <h1 className="text-3xl drop-shadow-[0_0_5px_rgba(34,197,94,0.8)]">SYSTEM STATUS</h1>
-        <p className="text-green-700 mt-2">ALL SYSTEMS NOMINAL.</p>
+      <div className="mb-10 animate-[pop-in_0.4s_ease-out_forwards]">
+        <h1 className="text-4xl font-heading font-black">Dashboard</h1>
+        <p className="text-[var(--color-admin-muted)] mt-2 font-mono text-sm">Overview of all content</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {stats.map((stat) => (
+        {stats.map((stat, index) => (
           <a
             key={stat.name}
             href={stat.link}
-            className="block border-2 border-green-500 p-6 hover:bg-green-500 hover:text-black transition-colors group relative"
+            className="admin-card group animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards] flex flex-col justify-between overflow-hidden relative"
+            style={{ animationDelay: `${index * 0.1}s`, opacity: 0 }}
           >
-            {/* Decorator squares in corners */}
-            <div className="absolute top-0 left-0 w-2 h-2 bg-green-500 group-hover:bg-black"></div>
-            <div className="absolute top-0 right-0 w-2 h-2 bg-green-500 group-hover:bg-black"></div>
-            <div className="absolute bottom-0 left-0 w-2 h-2 bg-green-500 group-hover:bg-black"></div>
-            <div className="absolute bottom-0 right-0 w-2 h-2 bg-green-500 group-hover:bg-black"></div>
+            {/* Background Pattern for depth */}
+            <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(var(--color-admin-border) 2px, transparent 2px)', backgroundSize: '16px 16px' }}></div>
+            
+            <div className={`relative z-10 ${ACCENT_COLORS[index]} border-b-2 border-[var(--color-admin-border)] px-6 py-4 flex justify-between items-center`}>
+              <h3 className="text-sm font-mono font-bold text-black uppercase">{stat.name}</h3>
+              <span className="material-symbols-outlined text-black opacity-80 group-hover:scale-125 transition-transform">arrow_outward</span>
+            </div>
 
-            <h3 className="text-xl mb-4 group-hover:text-black">{stat.name}</h3>
-            <p className="text-4xl text-right drop-shadow-[0_0_8px_rgba(34,197,94,0.8)] group-hover:text-black group-hover:drop-shadow-none">
-              {stat.count.toString().padStart(2, "0")}
-            </p>
+            <div className="px-6 py-8 relative z-10 flex justify-end">
+              <p className="text-6xl font-heading font-black tracking-tighter">
+                {stat.count.toString().padStart(2, "0")}
+              </p>
+            </div>
           </a>
         ))}
-      </div>
-
-      <div className="mt-16 border-2 border-green-500 p-6">
-        <h2 className="text-xl mb-4">SYSTEM LOG</h2>
-        <div className="text-xs text-green-700 space-y-2">
-          <p>&gt; BOOT SEQUENCE INITIATED...</p>
-          <p>&gt; CONNECTING TO MONGODB ATLAS... OK</p>
-          <p>&gt; LOADING SECURE API ROUTES... OK</p>
-          <p>&gt; INITIALIZING CLOUDINARY SDK... OK</p>
-          <p className="text-green-500 animate-pulse">&gt; WAITING FOR USER INPUT...</p>
-        </div>
       </div>
     </div>
   );

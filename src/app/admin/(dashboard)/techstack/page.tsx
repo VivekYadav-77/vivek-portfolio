@@ -11,10 +11,9 @@ export default async function AdminSkillsPage() {
   const serialized = JSON.parse(JSON.stringify(techStacks));
 
   return (
-    <div>
-      <h1 className="text-4xl text-green-500 mb-8 font-black uppercase tracking-widest drop-shadow-[0_0_10px_rgba(34,197,94,0.8)] border-b-2 border-green-500/50 pb-4">
-        &gt; TECH_STACK_CTRL
-      </h1>
+    <div className="animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]">
+      <h1 className="text-4xl font-heading font-black">Tech Stack</h1>
+      <p className="text-[var(--color-admin-muted)] mt-2 font-mono text-sm mb-8">Manage your skills and technologies.</p>
       <TechStackManager initialData={serialized} />
     </div>
   );

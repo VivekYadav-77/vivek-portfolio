@@ -87,52 +87,52 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
 
   if (editingId) {
     return (
-      <div className="border border-green-500 p-6 bg-black">
-        <h3 className="text-xl text-green-500 mb-6 font-bold uppercase tracking-widest">
-          {editingId === "new" ? "[ADD NEW PROJECT]" : "[EDIT PROJECT]"}
+      <div className="admin-card p-6 animate-[pop-in_0.4s_ease-out_forwards]">
+        <h3 className="text-xl mb-6 font-heading font-black uppercase tracking-widest text-[var(--color-admin-text)]">
+          {editingId === "new" ? "Add New Project" : "Edit Project"}
         </h3>
-        <form onSubmit={handleSubmit} className="space-y-4 text-green-500 font-mono text-sm">
+        <form onSubmit={handleSubmit} className="space-y-4 font-mono text-sm text-[var(--color-admin-text)]">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block mb-1 text-xs">TITLE</label>
+              <label className="block mb-1 text-xs font-bold">TITLE</label>
               <input 
                 required 
-                className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                className="admin-input w-full" 
                 value={formData.title || ""} 
                 onChange={e => setFormData({ ...formData, title: e.target.value })} 
               />
             </div>
             <div>
-              <label className="block mb-1 text-xs">SUBTITLE</label>
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">SUBTITLE</label>
               <input 
                 required 
-                className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                className="admin-input w-full" 
                 value={formData.subtitle || ""} 
                 onChange={e => setFormData({ ...formData, subtitle: e.target.value })} 
               />
             </div>
             <div className="col-span-2">
-              <label className="block mb-1 text-xs">DESCRIPTION</label>
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">DESCRIPTION</label>
               <textarea 
                 required 
                 rows={4}
-                className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                className="admin-input w-full" 
                 value={formData.description || ""} 
                 onChange={e => setFormData({ ...formData, description: e.target.value })} 
               />
             </div>
             <div>
-              <label className="block mb-1 text-xs">TAGS (comma separated)</label>
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">TAGS (comma separated)</label>
               <input 
-                className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                className="admin-input w-full" 
                 value={formData.tags?.join(", ") || ""} 
                 onChange={e => setFormData({ ...formData, tags: e.target.value.split(",").map(t => t.trim()).filter(Boolean) })} 
               />
             </div>
             <div>
-              <label className="block mb-1 text-xs">COLOR THEME</label>
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">COLOR THEME</label>
               <select 
-                className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                className="admin-input w-full" 
                 value={formData.color || "primary"} 
                 onChange={e => setFormData({ ...formData, color: e.target.value as any })}
               >
@@ -143,27 +143,27 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
               </select>
             </div>
             <div>
-              <label className="block mb-1 text-xs">GITHUB URL</label>
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">GITHUB URL</label>
               <input 
-                className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                className="admin-input w-full" 
                 value={formData.githubUrl || ""} 
                 onChange={e => setFormData({ ...formData, githubUrl: e.target.value })} 
               />
             </div>
             <div>
-              <label className="block mb-1 text-xs">LIVE URL</label>
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">LIVE URL</label>
               <input 
-                className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                className="admin-input w-full" 
                 value={formData.liveUrl || ""} 
                 onChange={e => setFormData({ ...formData, liveUrl: e.target.value })} 
               />
             </div>
             <div>
-              <label className="block mb-1 text-xs">ORDER (Sort Number)</label>
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">ORDER (Sort Number)</label>
               <input 
                 type="number"
                 required
-                className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                className="admin-input w-full" 
                 value={formData.order ?? 0} 
                 onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} 
               />
@@ -175,7 +175,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                   checked={formData.isVisible ?? true} 
                   onChange={e => setFormData({ ...formData, isVisible: e.target.checked })} 
                 />
-                <span className="text-xs">IS VISIBLE</span>
+                <span className="text-xs font-bold">IS VISIBLE</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input 
@@ -183,11 +183,11 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                   checked={formData.offset ?? false} 
                   onChange={e => setFormData({ ...formData, offset: e.target.checked })} 
                 />
-                <span className="text-xs">OFFSET LAYOUT</span>
+                <span className="text-xs font-bold">OFFSET LAYOUT</span>
               </label>
             </div>
             <div className="col-span-2">
-              <label className="block mb-1 text-xs">IMAGE UPLOAD (Cloudinary)</label>
+              <label className="block mb-1 text-xs font-bold">IMAGE UPLOAD (Cloudinary)</label>
               <div className="flex items-center gap-4">
                 <div className="flex-1">
                   <CloudinaryUpload 
@@ -196,7 +196,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                   />
                 </div>
                 {formData.imageUrl && (
-                  <div className="w-32 h-20 border border-green-500/50 overflow-hidden">
+                  <div className="w-32 h-20 border-2 border-black dark:border-white/20 overflow-hidden">
                     <img src={formData.imageUrl} className="w-full h-full object-cover" alt="Preview" />
                   </div>
                 )}
@@ -204,12 +204,12 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
             </div>
           </div>
           
-          <div className="flex justify-end gap-4 mt-8 pt-4 border-t border-green-500/30">
-            <button type="button" onClick={resetForm} className="px-4 py-2 hover:bg-green-500/10 transition-colors">
-              [CANCEL]
+            <div className="flex justify-end gap-4 mt-8 pt-4 admin-border border-t-2 border-l-0 border-r-0 border-b-0">
+            <button type="button" onClick={resetForm} className="admin-btn flex items-center gap-2">
+              <span className="material-symbols-outlined text-[18px]">close</span> Cancel
             </button>
-            <button type="submit" disabled={isLoading} className="bg-green-500 text-black px-6 py-2 hover:bg-green-400 font-bold transition-colors disabled:opacity-50">
-              {isLoading ? "SAVING..." : "[SAVE PROJECT]"}
+            <button type="submit" disabled={isLoading} className="admin-btn admin-btn-primary flex items-center gap-2 disabled:opacity-50">
+              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SAVING..." : "Save Project"}
             </button>
           </div>
         </form>
@@ -220,35 +220,39 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl text-green-500 drop-shadow-[0_0_5px_rgba(34,197,94,0.8)]">PROJECTS</h2>
-        <button onClick={handleAdd} className="bg-green-500 text-black px-4 py-2 hover:bg-green-400 font-bold text-sm">
-          [+ ADD NEW]
+        <h2 className="text-2xl font-heading font-black text-[var(--color-admin-text)]">PROJECTS</h2>
+        <button onClick={handleAdd} className="admin-btn admin-btn-primary flex items-center gap-2 text-sm">
+          <span className="material-symbols-outlined text-[18px]">add</span> Add New
         </button>
       </div>
 
       <div className="space-y-4">
         {projects.map((project) => (
-          <div key={project._id} className="border border-green-500/50 p-4 flex justify-between items-center bg-black hover:border-green-500 transition-colors">
+          <div key={project._id} className="admin-card p-4 flex justify-between items-center hover:-translate-y-0.5 transition-all">
             <div className="flex items-center gap-4">
               {project.imageUrl && (
-                <img src={project.imageUrl} className="w-16 h-10 object-cover grayscale opacity-80" alt="" />
+                <img src={project.imageUrl} className="w-16 h-10 object-cover admin-border" alt="" />
               )}
               <div>
-                <h3 className="text-lg text-green-400">{project.title}</h3>
-                <p className="text-xs text-green-600">
-                  {project.isVisible ? "VISIBLE" : "HIDDEN"} | ORDER: {project.order}
+                <h3 className="text-lg font-heading font-bold text-[var(--color-admin-text)]">{project.title}</h3>
+                <p className="text-xs text-[var(--color-admin-muted)] font-mono mt-1 flex items-center gap-2">
+                  <span className={`admin-badge ${project.isVisible ? 'admin-badge-lime' : 'admin-badge-cyan'}`}>{project.isVisible ? "VISIBLE" : "HIDDEN"}</span> | ORDER: {project.order}
                 </p>
               </div>
             </div>
-            <div className="space-x-4 text-sm font-mono">
-              <button onClick={() => handleEdit(project)} className="text-green-500 hover:text-green-300 transition-colors">[EDIT]</button>
-              <button onClick={() => handleDelete(project._id)} className="text-red-500 hover:text-red-400 transition-colors">[DELETE]</button>
+            <div className="flex items-center gap-3 text-sm font-mono">
+              <button onClick={() => handleEdit(project)} className="admin-btn flex items-center gap-2">
+                <span className="material-symbols-outlined text-[18px]">edit</span> Edit
+              </button>
+              <button onClick={() => handleDelete(project._id)} className="admin-btn admin-btn-danger flex items-center gap-2">
+                <span className="material-symbols-outlined text-[18px]">delete</span> Delete
+              </button>
             </div>
           </div>
         ))}
 
         {projects.length === 0 && (
-          <p className="text-green-700 text-center py-8 border border-dashed border-green-700/50">NO PROJECTS FOUND.</p>
+          <p className="text-[var(--color-admin-muted)] text-center py-8 admin-border border-dashed font-mono">NO PROJECTS FOUND.</p>
         )}
       </div>
     </div>

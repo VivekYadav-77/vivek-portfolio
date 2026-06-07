@@ -3,9 +3,6 @@ import bcrypt from 'bcryptjs';
 
 // ── Constants ────────────────────────────────────────────────────────────
 
-const JWT_SECRET = process.env.JWT_SECRET;
-const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH;
-
 /** Token issuer claim — identifies where the token came from. */
 const TOKEN_ISSUER = 'vivek-portfolio';
 
@@ -41,7 +38,8 @@ export interface DecodedToken extends JwtPayload {
  * ```
  */
 export function signToken(payload: object): string {
-  if (!JWT_SECRET) {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
     throw new Error(
       'JWT_SECRET is not defined. Please add it to your environment variables.'
     );
@@ -53,7 +51,7 @@ export function signToken(payload: object): string {
     subject: TOKEN_SUBJECT,
   };
 
-  return jwt.sign(payload, JWT_SECRET, options);
+  return jwt.sign(payload, secret, options);
 }
 
 /**
@@ -72,13 +70,14 @@ export function signToken(payload: object): string {
  * ```
  */
 export function verifyToken(token: string): DecodedToken | null {
-  if (!JWT_SECRET) {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
     console.error('[Auth] JWT_SECRET is not defined');
     return null;
   }
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET, {
+    const decoded = jwt.verify(token, secret, {
       issuer: TOKEN_ISSUER,
       subject: TOKEN_SUBJECT,
     });
@@ -113,14 +112,15 @@ export function verifyToken(token: string): DecodedToken | null {
  * ```
  */
 export async function verifyPassword(plainText: string): Promise<boolean> {
-  if (!ADMIN_PASSWORD_HASH) {
+  const hash = process.env.ADMIN_PASSWORD_HASH;
+  if (!hash) {
     throw new Error(
       'ADMIN_PASSWORD_HASH is not defined. Please add it to your environment variables.'
     );
   }
 
   try {
-    return await bcrypt.compare(plainText, ADMIN_PASSWORD_HASH);
+    return await bcrypt.compare(plainText, hash);
   } catch (error) {
     const message =
       error instanceof Error ? error.message : 'Password comparison failed';

@@ -93,17 +93,17 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
 
   if (editingId) {
     return (
-      <div className="border border-green-500 p-6 bg-black">
-        <h3 className="text-xl text-green-500 mb-6 font-bold uppercase tracking-widest">
-          {editingId === "new" ? "[ADD NEW STACK]" : "[EDIT STACK]"}
+      <div className="admin-card p-6 animate-[pop-in_0.4s_ease-out_forwards]">
+        <h3 className="text-xl mb-6 font-heading font-black uppercase tracking-widest text-[var(--color-admin-text)]">
+          {editingId === "new" ? "Add New Stack" : "Edit Stack"}
         </h3>
-        <form onSubmit={handleSubmit} className="space-y-4 text-green-500 font-mono text-sm">
+        <form onSubmit={handleSubmit} className="space-y-4 font-mono text-sm text-[var(--color-admin-text)]">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block mb-1 text-xs">CATEGORY</label>
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">CATEGORY</label>
               <select 
                 required 
-                className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                className="admin-input w-full" 
                 value={formData.category || "Frontend/UI"} 
                 onChange={e => setFormData({ ...formData, category: e.target.value as any })}
               >
@@ -115,21 +115,21 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
               </select>
             </div>
             <div>
-              <label className="block mb-1 text-xs">MATERIAL ICON</label>
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">MATERIAL ICON</label>
               <input 
                 required 
-                className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                className="admin-input w-full" 
                 value={formData.icon || ""} 
                 placeholder="e.g. web, database, cloud"
                 onChange={e => setFormData({ ...formData, icon: e.target.value })} 
               />
             </div>
             <div>
-              <label className="block mb-1 text-xs">ORDER (Sort Number)</label>
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">ORDER (Sort Number)</label>
               <input 
                 type="number"
                 required
-                className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                className="admin-input w-full" 
                 value={formData.order ?? 0} 
                 onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} 
               />
@@ -141,16 +141,16 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
                   checked={formData.isVisible ?? true} 
                   onChange={e => setFormData({ ...formData, isVisible: e.target.checked })} 
                 />
-                <span className="text-xs">IS VISIBLE</span>
+                <span className="text-xs font-bold">IS VISIBLE</span>
               </label>
             </div>
           </div>
 
-          <div className="mt-8 pt-4 border-t border-green-500/30">
+          <div className="mt-8 pt-4 admin-border border-t-2 border-l-0 border-r-0 border-b-0">
             <div className="flex justify-between items-center mb-4">
-              <label className="block text-xs font-bold">TECHNOLOGY ITEMS</label>
-              <button type="button" onClick={handleAddItem} className="text-xs border border-green-500/50 px-2 py-1 hover:bg-green-500/20">
-                [+ ADD ITEM]
+              <label className="block text-xs font-bold text-[var(--color-admin-text)]">TECHNOLOGY ITEMS</label>
+              <button type="button" onClick={handleAddItem} className="admin-btn text-xs py-1 px-3">
+                + Add Item
               </button>
             </div>
             
@@ -158,29 +158,29 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
               <div key={index} className="flex gap-2 mb-2 items-center">
                 <input 
                   placeholder="Name (e.g. REACT)"
-                  className="flex-1 bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                  className="admin-input flex-1" 
                   value={item.name} 
                   onChange={e => handleItemChange(index, "name", e.target.value)} 
                 />
                 <input 
                   placeholder="Icon (optional)"
-                  className="flex-1 bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" 
+                  className="admin-input flex-1" 
                   value={item.icon || ""} 
                   onChange={e => handleItemChange(index, "icon", e.target.value)} 
                 />
-                <button type="button" onClick={() => handleRemoveItem(index)} className="text-red-500 px-2 py-2 border border-red-500/50 hover:bg-red-500/20">
-                  X
+                <button type="button" onClick={() => handleRemoveItem(index)} className="admin-btn admin-btn-danger px-3 py-2 flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[18px]">close</span>
                 </button>
               </div>
             ))}
           </div>
           
-          <div className="flex justify-end gap-4 mt-8 pt-4 border-t border-green-500/30">
-            <button type="button" onClick={resetForm} className="px-4 py-2 hover:bg-green-500/10 transition-colors">
-              [CANCEL]
+          <div className="flex justify-end gap-4 mt-8 pt-4 admin-border border-t-2 border-l-0 border-r-0 border-b-0">
+            <button type="button" onClick={resetForm} className="admin-btn flex items-center gap-2">
+              <span className="material-symbols-outlined text-[18px]">close</span> Cancel
             </button>
-            <button type="submit" disabled={isLoading} className="bg-green-500 text-black px-6 py-2 hover:bg-green-400 font-bold transition-colors disabled:opacity-50">
-              {isLoading ? "SAVING..." : "[SAVE STACK]"}
+            <button type="submit" disabled={isLoading} className="admin-btn admin-btn-primary flex items-center gap-2 disabled:opacity-50">
+              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SAVING..." : "Save Stack"}
             </button>
           </div>
         </form>
@@ -191,33 +191,37 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl text-green-500 drop-shadow-[0_0_5px_rgba(34,197,94,0.8)]">TECH STACKS</h2>
-        <button onClick={handleAdd} className="bg-green-500 text-black px-4 py-2 hover:bg-green-400 font-bold text-sm">
-          [+ ADD NEW]
+        <h2 className="text-2xl font-heading font-black text-[var(--color-admin-text)]">TECH STACKS</h2>
+        <button onClick={handleAdd} className="admin-btn admin-btn-primary flex items-center gap-2 text-sm">
+          <span className="material-symbols-outlined text-[18px]">add</span> Add New
         </button>
       </div>
 
       <div className="space-y-4">
         {stacks.map((stack) => (
-          <div key={stack._id} className="border border-green-500/50 p-4 flex justify-between items-center bg-black hover:border-green-500 transition-colors">
+          <div key={stack._id} className="admin-card p-4 flex justify-between items-center hover:-translate-y-0.5 transition-all">
             <div className="flex items-center gap-4">
-              <span className="material-symbols-outlined text-green-400 text-3xl">{stack.icon}</span>
+              <span className="material-symbols-outlined text-[var(--color-admin-text)] text-3xl">{stack.icon}</span>
               <div>
-                <h3 className="text-lg text-green-400 uppercase font-bold">{stack.category}</h3>
-                <p className="text-xs text-green-600">
-                  {stack.items?.length || 0} ITEMS | {stack.isVisible ? "VISIBLE" : "HIDDEN"} | ORDER: {stack.order}
+                <h3 className="text-lg uppercase font-heading font-bold text-[var(--color-admin-text)]">{stack.category}</h3>
+                <p className="text-xs text-[var(--color-admin-muted)] font-mono mt-1 flex items-center gap-2">
+                  {stack.items?.length || 0} ITEMS | <span className={`admin-badge ${stack.isVisible ? 'admin-badge-lime' : 'admin-badge-cyan'}`}>{stack.isVisible ? "VISIBLE" : "HIDDEN"}</span> | ORDER: {stack.order}
                 </p>
               </div>
             </div>
-            <div className="space-x-4 text-sm font-mono">
-              <button onClick={() => handleEdit(stack)} className="text-green-500 hover:text-green-300 transition-colors">[EDIT]</button>
-              <button onClick={() => handleDelete(stack._id)} className="text-red-500 hover:text-red-400 transition-colors">[DELETE]</button>
+            <div className="flex items-center gap-3 text-sm font-mono">
+              <button onClick={() => handleEdit(stack)} className="admin-btn flex items-center gap-2">
+                <span className="material-symbols-outlined text-[18px]">edit</span> Edit
+              </button>
+              <button onClick={() => handleDelete(stack._id)} className="admin-btn admin-btn-danger flex items-center gap-2">
+                <span className="material-symbols-outlined text-[18px]">delete</span> Delete
+              </button>
             </div>
           </div>
         ))}
 
         {stacks.length === 0 && (
-          <p className="text-green-700 text-center py-8 border border-dashed border-green-700/50">NO STACKS FOUND.</p>
+          <p className="text-[var(--color-admin-muted)] text-center py-8 admin-border border-dashed font-mono">NO STACKS FOUND.</p>
         )}
       </div>
     </div>

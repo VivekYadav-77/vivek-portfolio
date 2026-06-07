@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Premium Admin Neo-Brutalism Design Tokens
+   ============================================================ */
+
+@theme inline {
+  /* Admin Dark Mode Colors */
+  --color-admin-bg: #EAEAEA;
+  --color-admin-surface: #FFFFFF;
+  --color-admin-border: #000000;
+  --color-admin-text: #000000;
+  --color-admin-muted: #555555;
+  
+  --color-admin-yellow: #FFE156;
+  --color-admin-pink: #FF6B9D;
+  --color-admin-cyan: #7DF9FF;
+  --color-admin-lime: #B8FF57;
+
+  /* Custom Box Shadows for Neo-Brutalism */
+  --shadow-admin-hard: 4px 4px 0px 0px var(--color-admin-border);
+  --shadow-admin-hard-hover: 6px 6px 0px 0px var(--color-admin-border);
+  --shadow-admin-hard-active: 0px 0px 0px 0px var(--color-admin-border);
+  --shadow-admin-floating: 8px 8px 0px 0px var(--color-admin-border);
+
+  /* Micro-Animations */
+  --animate-slide-up-stagger: slide-up-stagger 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-pop-in: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+html.dark {
+  --color-admin-bg: #0C0C0C;
+  --color-admin-surface: #141414;
+  --color-admin-border: rgba(255,255,255,0.25);
+  --color-admin-text: #FFFFFF;
+  --color-admin-muted: rgba(255,255,255,0.6);
+  
+  /* Slightly more muted accent colors for dark mode to reduce eye strain, but still vibrant */
+  --color-admin-yellow: #E6CA4D;
+  --color-admin-pink: #E6608D;
+  --color-admin-cyan: #70E0E6;
+  --color-admin-lime: #A5E64E;
+}
+
+/* ============================================================
+   Admin Utility Classes
+   ============================================================ */
+
+/* Container and Structure */
+.admin-bg { background-color: var(--color-admin-bg); color: var(--color-admin-text); }
+.admin-surface { background-color: var(--color-admin-surface); }
+.admin-border { border: 2px solid var(--color-admin-border); }
+.admin-border-thick { border: 3px solid var(--color-admin-border); }
+
+/* Neo-Brutalist Card */
+.admin-card {
+  background-color: var(--color-admin-surface);
+  border: 2px solid var(--color-admin-border);
+  box-shadow: var(--shadow-admin-hard);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 0;
+}
+.admin-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-admin-hard-hover);
+}
+
+/* Neo-Brutalist Button */
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  background-color: var(--color-admin-surface);
+  color: var(--color-admin-text);
+  border: 2px solid var(--color-admin-border);
+  box-shadow: var(--shadow-admin-hard);
+  transition: all 0.15s ease-out;
+  cursor: pointer;
+  border-radius: 0;
+}
+.admin-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-admin-hard-hover);
+}
+.admin-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-admin-hard-active);
+}
+.admin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+/* Button Color Variants */
+.admin-btn-primary { background-color: var(--color-admin-yellow); color: #000; border-color: #000; box-shadow: 4px 4px 0px 0px #000; }
+.admin-btn-danger { background-color: var(--color-admin-pink); color: #000; border-color: #000; box-shadow: 4px 4px 0px 0px #000; }
+.admin-btn-primary:hover:not(:disabled) { box-shadow: 6px 6px 0px 0px #000; }
+.admin-btn-danger:hover:not(:disabled) { box-shadow: 6px 6px 0px 0px #000; }
+.admin-btn-primary:active:not(:disabled) { box-shadow: 0px 0px 0px 0px #000; }
+.admin-btn-danger:active:not(:disabled) { box-shadow: 0px 0px 0px 0px #000; }
+
+/* Input Fields */
+.admin-input {
+  width: 100%;
+  font-family: var(--font-mono);
+  background-color: var(--color-admin-bg);
+  color: var(--color-admin-text);
+  border: 2px solid var(--color-admin-border);
+  padding: 0.75rem 1rem;
+  outline: none;
+  border-radius: 0;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.admin-input:focus {
+  background-color: var(--color-admin-surface);
+  box-shadow: 4px 4px 0px 0px var(--color-admin-cyan);
+  border-color: var(--color-admin-border);
+}
+/* Ensure dark mode input focus shadow is still bright */
+html.dark .admin-input:focus {
+  box-shadow: 4px 4px 0px 0px var(--color-admin-cyan);
+}
+
+/* Badges */
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.125rem 0.5rem;
+  border: 1.5px solid var(--color-admin-border);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: var(--color-admin-surface);
+}
+.admin-badge-lime { background-color: var(--color-admin-lime); color: #000; border-color: #000; }
+.admin-badge-cyan { background-color: var(--color-admin-cyan); color: #000; border-color: #000; }
+
+/* ============================================================
+   Admin Keyframes
+   ============================================================ */
+@keyframes slide-up-stagger {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

@@ -38,43 +38,48 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="pixel-borders border-4 border-green-500 bg-black p-8 max-w-md w-full">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl mb-2 text-green-500 drop-shadow-[0_0_8px_rgba(34,197,94,0.8)]">SYSTEM LOGIN</h1>
-          <p className="text-xs text-green-700">UNAUTHORIZED ACCESS PROHIBITED</p>
+      <div className="admin-card max-w-md w-full animate-[pop-in_0.4s_ease-out_forwards]">
+        {/* Yellow accent header bar */}
+        <div className="bg-[var(--color-admin-yellow)] border-b-2 border-[var(--color-admin-border)] px-8 py-5">
+          <h1 className="text-2xl font-heading font-black text-black">Admin Login</h1>
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-6">
-          <div>
-            <label className="block text-xs mb-2">PASSWORD_</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-black border-2 border-green-500 text-green-500 p-3 focus:outline-none focus:border-green-400 font-retro text-sm"
-              placeholder="ENTER PASSKEY"
-              autoFocus
-            />
-          </div>
-
-          {error && (
-            <div className="text-red-500 text-xs animate-pulse">
-              [ERROR] {error}
+        <div className="p-8">
+          <form onSubmit={handleLogin} className="space-y-6">
+            <div>
+              <label className="block text-sm font-mono font-bold mb-2">Password</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="admin-input"
+                placeholder="Enter password"
+                autoFocus
+              />
             </div>
-          )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-green-500 text-black py-3 px-4 font-bold hover:bg-green-400 active:bg-green-600 transition-colors disabled:opacity-50 text-sm"
-          >
-            {loading ? "AUTHENTICATING..." : "ENTER"}
-          </button>
-        </form>
+            {error && (
+              <div className="bg-[var(--color-admin-pink)] text-black text-sm font-mono font-bold px-4 py-3 border-2 border-black flex items-center gap-2">
+                <span className="material-symbols-outlined">error</span>
+                {error}
+              </div>
+            )}
 
-        <div className="mt-8 text-center text-[10px] text-green-800">
-          <p>SECURE TERMINAL V1.0</p>
-          <p>© 2026 VIVEK YADAV</p>
+            <button
+              type="submit"
+              disabled={loading}
+              className="admin-btn admin-btn-primary w-full text-base py-3"
+            >
+              {loading ? "Authenticating..." : "Login"}
+              <span className="material-symbols-outlined text-[18px]">
+                {loading ? "hourglass_empty" : "login"}
+              </span>
+            </button>
+          </form>
+
+          <div className="mt-8 text-center text-xs text-[var(--color-admin-muted)] font-mono">
+            <p>© 2026 Vivek Yadav</p>
+          </div>
         </div>
       </div>
     </div>

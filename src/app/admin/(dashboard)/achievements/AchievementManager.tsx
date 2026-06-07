@@ -79,39 +79,42 @@ export default function AchievementManager({ initialData }: { initialData: IAchi
 
   if (editingId) {
     return (
-      <div className="border border-green-500 p-6 bg-black">
-        <h3 className="text-xl text-green-500 mb-6 font-bold uppercase tracking-widest">
-          {editingId === "new" ? "[ADD NEW ACHIEVEMENT]" : "[EDIT ACHIEVEMENT]"}
+      <div className="admin-card p-6 animate-[pop-in_0.4s_ease-out_forwards]">
+        <h3 className="text-xl font-heading font-black uppercase tracking-widest mb-6">
+          {editingId === "new" ? "Add New Achievement" : "Edit Achievement"}
         </h3>
-        <form onSubmit={handleSubmit} className="space-y-4 text-green-500 font-mono text-sm">
+        <form onSubmit={handleSubmit} className="space-y-4 font-mono text-sm">
           <div className="grid grid-cols-2 gap-4">
             <div className="col-span-2">
-              <label className="block mb-1 text-xs">DESCRIPTION / TEXT</label>
-              <textarea rows={3} required className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" value={formData.text || ""} onChange={e => setFormData({ ...formData, text: e.target.value })} />
+              <label className="block mb-1 text-xs font-bold">DESCRIPTION / TEXT</label>
+              <textarea rows={3} required className="admin-input" value={formData.text || ""} onChange={e => setFormData({ ...formData, text: e.target.value })} />
             </div>
             <div>
-              <label className="block mb-1 text-xs">YEAR</label>
-              <input required className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" value={formData.year || ""} onChange={e => setFormData({ ...formData, year: e.target.value })} />
+              <label className="block mb-1 text-xs font-bold">YEAR</label>
+              <input required className="admin-input" value={formData.year || ""} onChange={e => setFormData({ ...formData, year: e.target.value })} />
             </div>
             <div>
-              <label className="block mb-1 text-xs">MATERIAL ICON</label>
-              <input className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" value={formData.icon || "emoji_events"} onChange={e => setFormData({ ...formData, icon: e.target.value })} />
+              <label className="block mb-1 text-xs font-bold">MATERIAL ICON</label>
+              <input className="admin-input" value={formData.icon || "emoji_events"} onChange={e => setFormData({ ...formData, icon: e.target.value })} />
             </div>
             <div>
-              <label className="block mb-1 text-xs">ORDER (Sort Number)</label>
-              <input type="number" required className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" value={formData.order ?? 0} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
+              <label className="block mb-1 text-xs font-bold">ORDER (Sort Number)</label>
+              <input type="number" required className="admin-input" value={formData.order ?? 0} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
             </div>
             <div className="flex items-center gap-4">
               <label className="flex items-center gap-2 cursor-pointer mt-5">
                 <input type="checkbox" checked={formData.isVisible ?? true} onChange={e => setFormData({ ...formData, isVisible: e.target.checked })} />
-                <span className="text-xs">IS VISIBLE</span>
+                <span className="text-xs font-bold">IS VISIBLE</span>
               </label>
             </div>
           </div>
           
-          <div className="flex justify-end gap-4 mt-8 pt-4 border-t border-green-500/30">
-            <button type="button" onClick={resetForm} className="px-4 py-2 hover:bg-green-500/10 transition-colors">[CANCEL]</button>
-            <button type="submit" disabled={isLoading} className="bg-green-500 text-black px-6 py-2 hover:bg-green-400 font-bold transition-colors disabled:opacity-50">{isLoading ? "SAVING..." : "[SAVE]"}</button>
+          <div className="flex justify-end gap-4 mt-8 pt-4 border-t-2 admin-border">
+            <button type="button" onClick={resetForm} className="admin-btn">Cancel</button>
+            <button type="submit" disabled={isLoading} className="admin-btn admin-btn-primary disabled:opacity-50">
+              <span className="material-symbols-outlined text-[18px]">save</span>
+              {isLoading ? "SAVING..." : "Save"}
+            </button>
           </div>
         </form>
       </div>
@@ -121,29 +124,43 @@ export default function AchievementManager({ initialData }: { initialData: IAchi
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl text-green-500 drop-shadow-[0_0_5px_rgba(34,197,94,0.8)]">ACHIEVEMENTS</h2>
-        <button onClick={handleAdd} className="bg-green-500 text-black px-4 py-2 hover:bg-green-400 font-bold text-sm">[+ ADD NEW]</button>
+        <h2 className="text-2xl font-heading font-black">ACHIEVEMENTS</h2>
+        <button onClick={handleAdd} className="admin-btn admin-btn-primary text-sm">
+          <span className="material-symbols-outlined text-[18px]">add</span>
+          Add New
+        </button>
       </div>
 
       <div className="space-y-4">
         {data.map((item) => (
-          <div key={item._id} className="border border-green-500/50 p-4 flex justify-between items-center bg-black hover:border-green-500 transition-colors">
+          <div key={item._id} className="admin-card p-4 flex justify-between items-center hover:-translate-y-0.5 transition-all">
             <div className="flex items-center gap-4">
-              <span className="material-symbols-outlined text-green-400 text-3xl">{item.icon}</span>
+              <span className="material-symbols-outlined text-3xl">{item.icon}</span>
               <div>
-                <h3 className="text-lg text-green-400">{item.text}</h3>
-                <p className="text-xs text-green-600">{item.year} | ORDER: {item.order}</p>
+                <h3 className="text-lg font-heading font-bold">{item.text}</h3>
+                <p className="text-xs text-[var(--color-admin-muted)] font-mono mt-1">
+                  {item.year} | ORDER: {item.order}
+                  <span className={`ml-3 admin-badge ${item.isVisible ? "admin-badge-lime" : "admin-badge-cyan"}`}>
+                    {item.isVisible ? "Visible" : "Hidden"}
+                  </span>
+                </p>
               </div>
             </div>
-            <div className="space-x-4 text-sm font-mono">
-              <button onClick={() => handleEdit(item)} className="text-green-500 hover:text-green-300 transition-colors">[EDIT]</button>
-              <button onClick={() => handleDelete(item._id)} className="text-red-500 hover:text-red-400 transition-colors">[DELETE]</button>
+            <div className="flex gap-3 text-sm font-mono">
+              <button onClick={() => handleEdit(item)} className="admin-btn">
+                <span className="material-symbols-outlined text-[18px]">edit</span>
+                Edit
+              </button>
+              <button onClick={() => handleDelete(item._id)} className="admin-btn admin-btn-danger">
+                <span className="material-symbols-outlined text-[18px]">delete</span>
+                Delete
+              </button>
             </div>
           </div>
         ))}
 
         {data.length === 0 && (
-          <p className="text-green-700 text-center py-8 border border-dashed border-green-700/50">NO ACHIEVEMENTS FOUND.</p>
+          <p className="text-[var(--color-admin-muted)] text-center py-8 border-2 border-dashed admin-border font-mono">NO ACHIEVEMENTS FOUND.</p>
         )}
       </div>
     </div>

@@ -61,6 +61,8 @@
   --animate-dash: dash 1s linear infinite;
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ============================================================
    CSS Custom Properties — Dark Mode (Default)
    ============================================================ */

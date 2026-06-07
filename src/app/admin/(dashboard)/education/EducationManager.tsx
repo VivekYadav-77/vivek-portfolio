@@ -82,51 +82,55 @@ export default function EducationManager({ initialData }: { initialData: IEducat
 
   if (editingId) {
     return (
-      <div className="border border-green-500 p-6 bg-black">
-        <h3 className="text-xl text-green-500 mb-6 font-bold uppercase tracking-widest">
-          {editingId === "new" ? "[ADD NEW EDUCATION]" : "[EDIT EDUCATION]"}
+      <div className="admin-card p-6 animate-[pop-in_0.4s_ease-out_forwards]">
+        <h3 className="text-xl mb-6 font-heading font-black uppercase tracking-widest text-[var(--color-admin-text)]">
+          {editingId === "new" ? "Add New Education" : "Edit Education"}
         </h3>
-        <form onSubmit={handleSubmit} className="space-y-4 text-green-500 font-mono text-sm">
+        <form onSubmit={handleSubmit} className="space-y-4 font-mono text-sm text-[var(--color-admin-text)]">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block mb-1 text-xs">DEGREE</label>
-              <input required className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" value={formData.degree || ""} onChange={e => setFormData({ ...formData, degree: e.target.value })} />
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">DEGREE</label>
+              <input required className="admin-input w-full" value={formData.degree || ""} onChange={e => setFormData({ ...formData, degree: e.target.value })} />
             </div>
             <div>
-              <label className="block mb-1 text-xs">INSTITUTION</label>
-              <input required className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" value={formData.institution || ""} onChange={e => setFormData({ ...formData, institution: e.target.value })} />
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">INSTITUTION</label>
+              <input required className="admin-input w-full" value={formData.institution || ""} onChange={e => setFormData({ ...formData, institution: e.target.value })} />
             </div>
             <div>
-              <label className="block mb-1 text-xs">DURATION</label>
-              <input required className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" value={formData.duration || ""} onChange={e => setFormData({ ...formData, duration: e.target.value })} />
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">DURATION</label>
+              <input required className="admin-input w-full" value={formData.duration || ""} onChange={e => setFormData({ ...formData, duration: e.target.value })} />
             </div>
             <div>
-              <label className="block mb-1 text-xs">GRADE / CGPA</label>
-              <input required className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" value={formData.grade || ""} onChange={e => setFormData({ ...formData, grade: e.target.value })} />
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">GRADE / CGPA</label>
+              <input required className="admin-input w-full" value={formData.grade || ""} onChange={e => setFormData({ ...formData, grade: e.target.value })} />
             </div>
             <div className="col-span-2">
-              <label className="block mb-1 text-xs">COURSEWORK (comma separated)</label>
-              <textarea rows={3} className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" value={formData.coursework?.join(", ") || ""} onChange={e => setFormData({ ...formData, coursework: e.target.value.split(",").map(t => t.trim()).filter(Boolean) })} />
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">COURSEWORK (comma separated)</label>
+              <textarea rows={3} className="admin-input w-full" value={formData.coursework?.join(", ") || ""} onChange={e => setFormData({ ...formData, coursework: e.target.value.split(",").map(t => t.trim()).filter(Boolean) })} />
             </div>
             <div>
-              <label className="block mb-1 text-xs">MATERIAL ICON</label>
-              <input className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" value={formData.icon || "school"} onChange={e => setFormData({ ...formData, icon: e.target.value })} />
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">MATERIAL ICON</label>
+              <input className="admin-input w-full" value={formData.icon || "school"} onChange={e => setFormData({ ...formData, icon: e.target.value })} />
             </div>
             <div>
-              <label className="block mb-1 text-xs">ORDER (Sort Number)</label>
-              <input type="number" required className="w-full bg-black border border-green-500/50 p-2 outline-none focus:border-green-400" value={formData.order ?? 0} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
+              <label className="block mb-1 text-xs font-bold text-[var(--color-admin-text)]">ORDER (Sort Number)</label>
+              <input type="number" required className="admin-input w-full" value={formData.order ?? 0} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
             </div>
             <div className="flex items-center gap-4">
               <label className="flex items-center gap-2 cursor-pointer mt-5">
                 <input type="checkbox" checked={formData.isVisible ?? true} onChange={e => setFormData({ ...formData, isVisible: e.target.checked })} />
-                <span className="text-xs">IS VISIBLE</span>
+                <span className="text-xs font-bold">IS VISIBLE</span>
               </label>
             </div>
           </div>
           
-          <div className="flex justify-end gap-4 mt-8 pt-4 border-t border-green-500/30">
-            <button type="button" onClick={resetForm} className="px-4 py-2 hover:bg-green-500/10 transition-colors">[CANCEL]</button>
-            <button type="submit" disabled={isLoading} className="bg-green-500 text-black px-6 py-2 hover:bg-green-400 font-bold transition-colors disabled:opacity-50">{isLoading ? "SAVING..." : "[SAVE]"}</button>
+          <div className="flex justify-end gap-4 mt-8 pt-4 admin-border border-t-2 border-l-0 border-r-0 border-b-0">
+            <button type="button" onClick={resetForm} className="admin-btn flex items-center gap-2">
+              <span className="material-symbols-outlined text-[18px]">close</span> Cancel
+            </button>
+            <button type="submit" disabled={isLoading} className="admin-btn admin-btn-primary flex items-center gap-2 disabled:opacity-50">
+              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SAVING..." : "Save"}
+            </button>
           </div>
         </form>
       </div>
@@ -136,29 +140,37 @@ export default function EducationManager({ initialData }: { initialData: IEducat
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl text-green-500 drop-shadow-[0_0_5px_rgba(34,197,94,0.8)]">EDUCATION</h2>
-        <button onClick={handleAdd} className="bg-green-500 text-black px-4 py-2 hover:bg-green-400 font-bold text-sm">[+ ADD NEW]</button>
+        <h2 className="text-2xl font-heading font-black text-[var(--color-admin-text)]">EDUCATION</h2>
+        <button onClick={handleAdd} className="admin-btn admin-btn-primary flex items-center gap-2 text-sm">
+          <span className="material-symbols-outlined text-[18px]">add</span> Add New
+        </button>
       </div>
 
       <div className="space-y-4">
         {data.map((item) => (
-          <div key={item._id} className="border border-green-500/50 p-4 flex justify-between items-center bg-black hover:border-green-500 transition-colors">
+          <div key={item._id} className="admin-card p-4 flex justify-between items-center hover:-translate-y-0.5 transition-all">
             <div className="flex items-center gap-4">
-              <span className="material-symbols-outlined text-green-400 text-3xl">{item.icon}</span>
+              <span className="material-symbols-outlined text-[var(--color-admin-text)] text-3xl">{item.icon}</span>
               <div>
-                <h3 className="text-lg text-green-400">{item.degree}</h3>
-                <p className="text-xs text-green-600">{item.institution} | {item.duration} | ORDER: {item.order}</p>
+                <h3 className="text-lg font-heading font-bold text-[var(--color-admin-text)]">{item.degree}</h3>
+                <p className="text-xs text-[var(--color-admin-muted)] font-mono mt-1 flex items-center gap-2">
+                  {item.institution} | {item.duration} | <span className={`admin-badge ${item.isVisible ? 'admin-badge-lime' : 'admin-badge-cyan'}`}>{item.isVisible ? "VISIBLE" : "HIDDEN"}</span> | ORDER: {item.order}
+                </p>
               </div>
             </div>
-            <div className="space-x-4 text-sm font-mono">
-              <button onClick={() => handleEdit(item)} className="text-green-500 hover:text-green-300 transition-colors">[EDIT]</button>
-              <button onClick={() => handleDelete(item._id)} className="text-red-500 hover:text-red-400 transition-colors">[DELETE]</button>
+            <div className="flex items-center gap-3 text-sm font-mono">
+              <button onClick={() => handleEdit(item)} className="admin-btn flex items-center gap-2">
+                <span className="material-symbols-outlined text-[18px]">edit</span> Edit
+              </button>
+              <button onClick={() => handleDelete(item._id)} className="admin-btn admin-btn-danger flex items-center gap-2">
+                <span className="material-symbols-outlined text-[18px]">delete</span> Delete
+              </button>
             </div>
           </div>
         ))}
 
         {data.length === 0 && (
-          <p className="text-green-700 text-center py-8 border border-dashed border-green-700/50">NO EDUCATION ENTRIES.</p>
+          <p className="text-[var(--color-admin-muted)] text-center py-8 admin-border border-dashed font-mono">NO EDUCATION ENTRIES.</p>
         )}
       </div>
     </div>
