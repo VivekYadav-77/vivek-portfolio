@@ -145,6 +145,16 @@ html.dark {
   50%      { box-shadow: 0 0 12px 4px var(--color-admin-mint); }
 }
 
+/* Glitch Animation */
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
 
 /* ============================================================
    ANIMATION UTILITY CLASSES
@@ -166,11 +176,17 @@ html.dark {
 
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .sway-animation, .float-animation, .tree-draw-effect {
+  .sway-animation, .float-animation, .tree-draw-effect, .glitch-hover:hover {
     animation: none !important;
     transform: none !important;
     opacity: 1 !important;
   }
+}
+
+/* Glitch Hover */
+.glitch-hover:hover {
+  animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+  text-shadow: 2px 0 var(--color-admin-pink), -2px 0 var(--color-admin-mint);
 }
 
 
@@ -188,8 +204,13 @@ html.dark {
 
 .admin-bg {
   background-color: var(--color-admin-bg);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
   color: var(--color-admin-text);
   font-family: 'JetBrains Mono', monospace;
+}
+
+html.dark .admin-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
 }
 
 .admin-surface { background-color: var(--color-admin-surface); }
@@ -218,6 +239,45 @@ html.dark {
 .admin-card:hover {
   transform: translate(2px, 2px);
   box-shadow: var(--shadow-admin-neo-sm);
+}
+
+/* Card Lift and Glow Variations */
+.card-glow-mint:hover {
+  box-shadow: 10px 10px 0px 0px var(--color-admin-border), 0 0 20px rgba(0, 255, 194, 0.4);
+  transform: translate(-4px, -4px);
+}
+.card-glow-pink:hover {
+  box-shadow: 10px 10px 0px 0px var(--color-admin-border), 0 0 20px rgba(255, 16, 240, 0.4);
+  transform: translate(-4px, -4px);
+}
+.card-glow-yellow:hover {
+  box-shadow: 10px 10px 0px 0px var(--color-admin-border), 0 0 20px rgba(255, 240, 0, 0.4);
+  transform: translate(-4px, -4px);
+}
+
+html.dark .card-glow-mint:hover {
+  box-shadow: 10px 10px 0px 0px #000, 0 0 20px rgba(0, 255, 194, 0.6);
+}
+html.dark .card-glow-pink:hover {
+  box-shadow: 10px 10px 0px 0px #000, 0 0 20px rgba(255, 48, 240, 0.6);
+}
+html.dark .card-glow-yellow:hover {
+  box-shadow: 10px 10px 0px 0px #000, 0 0 20px rgba(255, 240, 0, 0.6);
+}
+
+/* Tape Accent Decoration */
+.tape-accent {
+  position: absolute;
+  width: 40px;
+  height: 15px;
+  background: rgba(0,0,0,0.1);
+  border: 1px solid rgba(0,0,0,0.2);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+}
+html.dark .tape-accent {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
 }
 
 

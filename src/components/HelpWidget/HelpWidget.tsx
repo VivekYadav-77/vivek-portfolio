@@ -65,6 +65,9 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
   
   const SECTION_IDS = navLinks.map((r: any) => r.sectionId);
 
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   const [dark, setDark] = useState(() => isDark ?? (typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : true));
   useEffect(() => {
     if (isDark !== undefined) { setDark(isDark); return; }
@@ -442,6 +445,8 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
     color: dark ? '#0f172a' : '#ffffff',
     transition: 'top 4s ease-in-out, left 4s ease-in-out, background-color 0.3s, box-shadow 0.3s',
   };
+
+  if (!mounted) return null;
 
   return (
     <>

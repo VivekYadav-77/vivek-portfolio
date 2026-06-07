@@ -7,16 +7,17 @@ import {
   Experience,
   Achievement,
 } from "@/lib/db/models";
+import ClientDecorations from "./ClientDecorations";
 
 export const dynamic = "force-dynamic";
 
 const STAT_META = [
-  { name: "Projects",     icon: "precision_manufacturing", link: "/admin/projects",      sticker: "BIONICS",   stickerColor: "bg-[var(--color-admin-mint)]" },
-  { name: "Certificates", icon: "workspace_premium",       link: "/admin/certificates",  sticker: "VERIFIED",  stickerColor: "bg-[var(--color-admin-yellow)]" },
-  { name: "Tech Stack",   icon: "psychology",              link: "/admin/techstack",      sticker: "ORCHARD",   stickerColor: "bg-[var(--color-admin-pink)]" },
-  { name: "Education",    icon: "school",                  link: "/admin/education",      sticker: "GROWTH",    stickerColor: "bg-[var(--color-admin-mint)]" },
-  { name: "Experience",   icon: "timeline",                link: "/admin/experience",     sticker: "TIMELINE",  stickerColor: "bg-[var(--color-admin-yellow)]" },
-  { name: "Achievements", icon: "emoji_events",            link: "/admin/achievements",   sticker: "TROPHIES",  stickerColor: "bg-[var(--color-admin-pink)]" },
+  { name: "Projects",     icon: "precision_manufacturing", link: "/admin/projects",      sticker: "BIONICS",   stickerColor: "bg-[var(--color-admin-mint)]", glowClass: "card-glow-mint" },
+  { name: "Certificates", icon: "workspace_premium",       link: "/admin/certificates",  sticker: "VERIFIED",  stickerColor: "bg-[var(--color-admin-yellow)]", glowClass: "card-glow-yellow" },
+  { name: "Tech Stack",   icon: "psychology",              link: "/admin/techstack",      sticker: "ORCHARD",   stickerColor: "bg-[var(--color-admin-pink)]", glowClass: "card-glow-pink" },
+  { name: "Education",    icon: "school",                  link: "/admin/education",      sticker: "GROWTH",    stickerColor: "bg-[var(--color-admin-mint)]", glowClass: "card-glow-mint" },
+  { name: "Experience",   icon: "timeline",                link: "/admin/experience",     sticker: "TIMELINE",  stickerColor: "bg-[var(--color-admin-yellow)]", glowClass: "card-glow-yellow" },
+  { name: "Achievements", icon: "emoji_events",            link: "/admin/achievements",   sticker: "TROPHIES",  stickerColor: "bg-[var(--color-admin-pink)]", glowClass: "card-glow-pink" },
 ];
 
 export default async function AdminDashboard() {
@@ -42,13 +43,18 @@ export default async function AdminDashboard() {
 
   return (
     <div className="relative">
+      <ClientDecorations />
+
       {/* ── Hero Card — spans 2 cols with cyborg bird ──── */}
       <div className="admin-card p-8 mb-8 relative overflow-hidden sway-animation animate-[pop-in_0.4s_ease-out_forwards]" style={{ animationDuration: "6s" }}>
+        <div className="tape-accent top-[-5px] right-[40px] rotate-[-5deg]"></div>
+        <div className="tape-accent bottom-[10px] left-[-15px] rotate-[85deg]"></div>
         {/* Cyborg Bird — floating decoration */}
         <img
           src="/images/admin/cyborg-bird.png"
           alt="Cyborg Bird"
-          className="absolute -top-10 -right-6 w-44 h-44 rotate-12 drop-shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:scale-110 transition-transform cursor-pointer float-animation z-10"
+          className="absolute -top-10 -right-6 w-44 h-44 rotate-12 drop-shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:scale-110 transition-transform cursor-pointer float-animation parallax-sticker z-10"
+          data-speed="0.05"
         />
 
         {/* Sticker label */}
@@ -56,7 +62,7 @@ export default async function AdminDashboard() {
           CRITICAL SYSTEMS
         </div>
 
-        <h2 className="admin-heading-xl mb-4">Primary Ecosystem</h2>
+        <h2 className="admin-heading-xl mb-4 glitch-hover inline-block">Primary Ecosystem</h2>
         <p className="admin-body-lg max-w-md text-[var(--color-admin-muted)]">
           Core bionic monitoring system. All nodes operational. Managing {counts.reduce((a, b) => a + b, 0)} data entries across {counts.length} subsystems.
         </p>
@@ -73,12 +79,13 @@ export default async function AdminDashboard() {
           <a
             key={stat.name}
             href={stat.link}
-            className="admin-card group overflow-hidden relative flex flex-col sway-animation animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]"
+            className={`admin-card group overflow-hidden relative flex flex-col sway-animation ${stat.glowClass} animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]`}
             style={{ animationDelay: `${index * 0.1}s`, opacity: 0, animationDuration: `${4 + index * 0.3}s` }}
           >
+            {index % 2 === 0 && <div className="tape-accent top-[-5px] left-[20px] rotate-[2deg] opacity-50"></div>}
             {/* Card Header with icon + sticker */}
             <div className="flex justify-between items-start p-5">
-              <div className="admin-icon-frame">
+              <div className="admin-icon-frame parallax-sticker" data-speed={index % 2 === 0 ? "0.03" : "-0.02"}>
                 <span className="material-symbols-outlined text-[28px]">{stat.icon}</span>
               </div>
               <div className={`sticker-rotate-right ${stat.stickerColor} text-black px-3 py-1 border-2 border-black admin-label-bold text-[0.65rem]`}>
@@ -105,8 +112,8 @@ export default async function AdminDashboard() {
       </div>
 
       {/* ── System Connectivity Card — full width ──────── */}
-      <div className="admin-card p-8 mt-8 relative overflow-hidden min-h-[300px] sway-animation" style={{ animationDuration: "8s", animationDelay: "-2s" }}>
-        <h3 className="admin-heading-lg mb-8">System Connectivity</h3>
+      <div id="connectivity-section" className="admin-card p-8 mt-8 relative overflow-hidden min-h-[450px] sway-animation" style={{ animationDuration: "8s", animationDelay: "-2s" }}>
+        <h3 className="admin-heading-lg mb-8 glitch-hover inline-block relative z-10">System Connectivity</h3>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 z-10 relative">
           {[
@@ -120,6 +127,13 @@ export default async function AdminDashboard() {
               <span className={`admin-heading-md ${node.color}`}>{node.value}</span>
             </div>
           ))}
+        </div>
+
+        {/* Hanging Frames Mock */}
+        <div className="absolute bottom-20 left-10 flex gap-12 pointer-events-none z-10">
+          <div className="w-16 h-20 border-2 border-black bg-white sway-animation" style={{ animationDelay: "-0.7s", animationDuration: "3s" }}></div>
+          <div className="w-20 h-16 border-2 border-black bg-[var(--color-admin-pink)] sway-animation" style={{ animationDelay: "-1.5s", animationDuration: "3.5s" }}></div>
+          <div className="w-12 h-12 border-2 border-black bg-[var(--color-admin-yellow)] sway-animation" style={{ animationDelay: "-2.2s", animationDuration: "2.8s" }}></div>
         </div>
 
         {/* Digital Tree — bottom-right decoration */}
