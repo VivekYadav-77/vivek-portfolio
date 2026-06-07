@@ -83,84 +83,88 @@ export default function CertManager({ initialData }: { initialData: ICertificate
 
   if (editingId) {
     return (
-      <div className="admin-card p-6 animate-[pop-in_0.4s_ease-out_forwards]">
-        <h3 className="admin-heading-md mb-6">
-          {editingId === "new" ? "Add New Certificate" : "Edit Certificate"}
+      <div className="bg-[var(--color-admin-surface)] admin-border p-8 neo-shadow animate-[pop-in_0.4s_ease-out_forwards]">
+        <h3 className="admin-heading-lg mb-6 uppercase text-[var(--color-admin-text)]">
+          {editingId === "new" ? "Initiate New Credential" : "Edit Credential Metadata"}
         </h3>
-        <form onSubmit={handleSubmit} className="space-y-4 admin-body-md text-[var(--color-admin-text)]">
-          <div className="grid grid-cols-2 gap-4">
+        <form onSubmit={handleSubmit} className="space-y-6 admin-body-md text-[var(--color-admin-text)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="admin-label-bold block mb-1">TITLE</label>
+              <label className="admin-label-bold block mb-2 uppercase opacity-80">Title</label>
               <input 
                 required 
-                className="admin-input w-full" 
+                className="admin-input neo-shadow-xs" 
                 value={formData.title || ""} 
                 onChange={e => setFormData({ ...formData, title: e.target.value })} 
+                placeholder="e.g. AWS Cloud Bionic Solutions"
               />
             </div>
             <div>
-              <label className="admin-label-bold block mb-1">ISSUER</label>
+              <label className="admin-label-bold block mb-2 uppercase opacity-80">Issuer</label>
               <input 
                 required 
-                className="admin-input w-full" 
+                className="admin-input neo-shadow-xs" 
                 value={formData.issuer || ""} 
                 onChange={e => setFormData({ ...formData, issuer: e.target.value })} 
+                placeholder="e.g. Amazon Web Services"
               />
             </div>
             <div>
-              <label className="admin-label-bold block mb-1">DATE (e.g. Sep 2024)</label>
+              <label className="admin-label-bold block mb-2 uppercase opacity-80">Date</label>
               <input 
                 required 
-                className="admin-input w-full" 
+                className="admin-input neo-shadow-xs" 
                 value={formData.date || ""} 
                 onChange={e => setFormData({ ...formData, date: e.target.value })} 
+                placeholder="e.g. Jan 2026"
               />
             </div>
             <div>
-              <label className="admin-label-bold block mb-1">VERIFY URL</label>
+              <label className="admin-label-bold block mb-2 uppercase opacity-80">Verify URL</label>
               <input 
-                className="admin-input w-full" 
+                className="admin-input neo-shadow-xs" 
                 value={formData.verifyUrl || ""} 
                 onChange={e => setFormData({ ...formData, verifyUrl: e.target.value })} 
+                placeholder="https://..."
               />
             </div>
             <div>
-              <label className="admin-label-bold block mb-1">COLOR THEME</label>
+              <label className="admin-label-bold block mb-2 uppercase opacity-80">Color Theme</label>
               <select 
-                className="admin-input w-full" 
+                className="admin-input neo-shadow-xs" 
                 value={formData.color || "primary"} 
                 onChange={e => setFormData({ ...formData, color: e.target.value as any })}
               >
-                <option value="primary">PRIMARY (Blue)</option>
-                <option value="secondary">SECONDARY (Cyan)</option>
-                <option value="tertiary">TERTIARY (Orange/Pink)</option>
+                <option value="primary">PRIMARY (Blue/Mint)</option>
+                <option value="secondary">SECONDARY (Cyan/Pink)</option>
+                <option value="tertiary">TERTIARY (Orange/Yellow)</option>
                 <option value="error">ERROR (Red)</option>
               </select>
             </div>
             <div>
-              <label className="admin-label-bold block mb-1">ORDER (Sort Number)</label>
+              <label className="admin-label-bold block mb-2 uppercase opacity-80">Order (Sort Number)</label>
               <input 
                 type="number"
                 required
-                className="admin-input w-full" 
+                className="admin-input neo-shadow-xs" 
                 value={formData.order ?? 0} 
                 onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} 
               />
             </div>
-            <div className="flex items-center gap-4">
-              <label className="flex items-center gap-2 cursor-pointer mt-5">
+            <div className="flex items-center gap-4 pt-4">
+              <label className="flex items-center gap-3 cursor-pointer">
                 <input 
                   type="checkbox" 
                   className="admin-checkbox"
                   checked={formData.isVisible ?? true} 
                   onChange={e => setFormData({ ...formData, isVisible: e.target.checked })} 
                 />
-                <span className="admin-label-bold">IS VISIBLE</span>
+                <span className="admin-label-bold uppercase">Is Visible</span>
               </label>
             </div>
-            <div className="col-span-2">
-              <label className="admin-label-bold block mb-1">IMAGE UPLOAD (Cloudinary)</label>
-              <div className="flex items-center gap-4">
+            <div className="col-span-1 md:col-span-2">
+              <label className="admin-label-bold block mb-2 uppercase opacity-80">Image Upload (Cloudinary)</label>
+              <div className="flex items-center gap-6 p-4 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)] border-dashed">
                 <div className="flex-1">
                   <CloudinaryUpload 
                     folder="certificates" 
@@ -168,7 +172,7 @@ export default function CertManager({ initialData }: { initialData: ICertificate
                   />
                 </div>
                 {formData.imageUrl && (
-                  <div className="admin-icon-frame w-32 h-24 overflow-hidden flex justify-center">
+                  <div className="admin-icon-frame w-32 h-24 overflow-hidden flex justify-center bg-white neo-shadow-xs">
                     <img src={formData.imageUrl} className="h-full object-contain" alt="Preview" />
                   </div>
                 )}
@@ -176,12 +180,12 @@ export default function CertManager({ initialData }: { initialData: ICertificate
             </div>
           </div>
           
-          <div className="flex justify-end gap-4 mt-8 pt-4 admin-border border-t-2 border-l-0 border-r-0 border-b-0">
-            <button type="button" onClick={resetForm} className="admin-btn btn-hard-push flex items-center gap-2">
+          <div className="flex justify-end gap-4 mt-8 pt-6 border-t-4 border-[var(--color-admin-border)]">
+            <button type="button" onClick={resetForm} className="bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] px-6 py-3 font-label-bold uppercase hover:bg-[var(--color-admin-surface-dim)] transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-xs active:translate-x-1 active:translate-y-1 active:shadow-none">
               <span className="material-symbols-outlined text-[18px]">close</span> Cancel
             </button>
-            <button type="submit" disabled={isLoading} className="admin-btn admin-btn-mint btn-hard-push flex items-center gap-2 disabled:opacity-50">
-              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SAVING..." : "Save Certificate"}
+            <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] text-black px-6 py-3 font-label-bold uppercase hover:bg-[#00e1ab] transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-sm active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-50">
+              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SYNCING..." : "Save Credential"}
             </button>
           </div>
         </form>
@@ -189,46 +193,145 @@ export default function CertManager({ initialData }: { initialData: ICertificate
     );
   }
 
+  const featuredCert = certs.length > 0 ? certs[0] : null;
+  const standardCerts = certs.length > 1 ? certs.slice(1) : [];
+
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="admin-heading-lg">CERTIFICATES</h2>
-        <button onClick={handleAdd} className="admin-btn admin-btn-mint btn-hard-push flex items-center gap-2 text-sm">
-          <span className="material-symbols-outlined text-[18px]">add</span> Add New
-        </button>
-      </div>
-
-      <div className="space-y-4">
-        {certs.map((cert, i) => (
-          <div key={cert._id} className="admin-card p-4 flex justify-between items-center sway-animation animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]" style={{ animationDelay: `${i * 0.06}s`, opacity: 0 }}>
-            <div className="flex items-center gap-4">
-              {cert.imageUrl && (
-                <div className="admin-icon-frame w-16 h-12 overflow-hidden flex justify-center items-center">
-                  <img src={cert.imageUrl} className="h-full object-contain" alt="" />
-                </div>
-              )}
-              <div>
-                <h3 className="admin-heading-md text-[var(--color-admin-text)]">{cert.title}</h3>
-                <p className="admin-label-bold text-[var(--color-admin-muted)] mt-1 flex items-center gap-2 flex-wrap">
-                  <span className="admin-body-md">{cert.issuer} | {cert.date}</span> <span className={`admin-badge sticker-rotate-left ${cert.isVisible ? 'admin-badge-mint' : 'admin-badge-yellow'}`}>{cert.isVisible ? "VISIBLE" : "HIDDEN"}</span> <span className="admin-body-md">ORDER: {cert.order}</span>
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 text-sm">
-              <button onClick={() => handleEdit(cert)} className="admin-btn btn-hard-push flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px]">edit</span> Edit
-              </button>
-              <button onClick={() => handleDelete(cert._id)} className="admin-btn admin-btn-pink btn-hard-push flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px]">delete</span> Delete
-              </button>
-            </div>
+    <div className="animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]">
+      
+      {/* Metrics Row */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow flex flex-col justify-between">
+          <div>
+            <span className="admin-label-bold uppercase opacity-60">Global Rank</span>
+            <h3 className="admin-heading-xl text-[var(--color-admin-text)]">#042</h3>
           </div>
-        ))}
+          <div className="mt-4 h-4 bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] overflow-hidden">
+            <div className="h-full bg-[var(--color-admin-primary-container)] w-[72%] border-r-2 border-[var(--color-admin-border)]"></div>
+          </div>
+        </div>
+        <div className="bg-[var(--color-admin-tertiary-container)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow flex flex-col justify-between">
+          <div>
+            <span className="admin-label-bold uppercase opacity-60 text-[var(--color-admin-on-tertiary-container)]">Skill Points</span>
+            <h3 className="admin-heading-xl text-[var(--color-admin-on-tertiary-container)]">12,840</h3>
+          </div>
+          <div className="mt-4 flex gap-1">
+            <div className="w-full h-2 bg-[var(--color-admin-border)]"></div>
+            <div className="w-full h-2 bg-[var(--color-admin-border)]"></div>
+            <div className="w-full h-2 bg-[var(--color-admin-border)] opacity-20"></div>
+          </div>
+        </div>
+        <div className="bg-[var(--color-admin-secondary-container)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow flex flex-col justify-between text-white">
+          <div>
+            <span className="admin-label-bold uppercase opacity-80 text-white">Total Verifications</span>
+            <h3 className="admin-heading-xl text-white">{certs.length}</h3>
+          </div>
+          <div className="mt-4 flex items-center gap-2 text-white">
+            <span className="material-symbols-outlined text-3xl animate-pulse">check_circle</span>
+            <span className="admin-label-bold">ALL SYSTEMS NOMINAL</span>
+          </div>
+        </div>
+      </section>
 
-        {certs.length === 0 && (
-          <p className="text-[var(--color-admin-muted)] text-center py-8 admin-border border-dashed admin-body-md">NO CERTIFICATES FOUND.</p>
-        )}
-      </div>
+      {/* Credentials Grid */}
+      {certs.length > 0 && (
+        <section className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-12">
+          
+          {/* Featured Credential */}
+          {featuredCert && (
+            <div className="bg-[var(--color-admin-primary-container)] border-4 border-[var(--color-admin-border)] p-8 neo-shadow relative overflow-hidden group float-animation h-fit">
+              <div className="relative z-10">
+                <div className="flex justify-between items-start mb-8">
+                  <div className="bg-[var(--color-admin-text)] text-[var(--color-admin-mint)] px-4 py-2 admin-label-bold uppercase">Featured Node</div>
+                  <div className="bg-[var(--color-admin-surface)] border-2 border-[var(--color-admin-border)] text-[var(--color-admin-text)] px-3 py-1 admin-label-bold text-sm sticker-rotate-right">TOP TIER</div>
+                </div>
+                <h4 className="admin-heading-lg mb-2 uppercase text-[var(--color-admin-on-primary-container)]">{featuredCert.title}</h4>
+                <p className="admin-body-md text-[var(--color-admin-on-primary-container)] opacity-80 mb-6">Issued by: {featuredCert.issuer} • {featuredCert.date}</p>
+                <div className="flex items-center gap-3 mb-8">
+                  <span className="bg-[var(--color-admin-surface)] border-2 border-[var(--color-admin-border)] text-[var(--color-admin-text)] px-4 py-2 admin-label-bold flex items-center gap-2 animate-[pulse-glow_2s_infinite_alternate]">
+                    <span className="w-3 h-3 rounded-full bg-[var(--color-admin-primary)]"></span>
+                    VERIFICATION: {featuredCert.isVisible ? "STABLE" : "HIDDEN"}
+                  </span>
+                </div>
+                <div className="flex gap-4 flex-wrap">
+                  <button onClick={() => handleEdit(featuredCert)} className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-6 py-3 admin-label-bold uppercase hover:bg-[var(--color-admin-primary)] transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)]">
+                    Review Metadata <span className="material-symbols-outlined">edit</span>
+                  </button>
+                  <button onClick={() => handleDelete(featuredCert._id)} className="bg-[var(--color-admin-surface)] text-[var(--color-admin-error)] p-3 border-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-error-container)] transition-all flex items-center justify-center">
+                    <span className="material-symbols-outlined">delete</span>
+                  </button>
+                  {featuredCert.verifyUrl && (
+                     <a href={featuredCert.verifyUrl} target="_blank" rel="noopener noreferrer" className="bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] p-3 border-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-surface-dim)] transition-all flex items-center justify-center">
+                       <span className="material-symbols-outlined">open_in_new</span>
+                     </a>
+                  )}
+                </div>
+              </div>
+              <img 
+                src="/neo_brutalism_sticker_icon_a_cyborg_bird._a_mix_of_organic_bird_shapes_and.png" 
+                alt="Cyborg Bird Sticker" 
+                className="absolute -right-8 -bottom-8 w-48 h-48 opacity-90 group-hover:scale-110 transition-transform pointer-events-none drop-shadow-xl" 
+                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+              />
+            </div>
+          )}
+
+          {/* Standard Grid Items */}
+          <div className="grid grid-cols-1 gap-6">
+            {standardCerts.map((cert) => (
+              <div key={cert._id} className="bg-[var(--color-admin-surface)]/70 backdrop-blur-md border-4 border-[var(--color-admin-border)] p-6 neo-shadow flex flex-col md:flex-row gap-6 items-center group">
+                <div className="w-24 h-24 bg-[var(--color-admin-surface)] border-2 border-[var(--color-admin-border)] flex items-center justify-center shrink-0">
+                  {cert.imageUrl ? (
+                     <img src={cert.imageUrl} alt={cert.title} className="w-full h-full object-contain p-2" />
+                  ) : (
+                     <span className="material-symbols-outlined text-5xl text-[var(--color-admin-text)]">cloud_done</span>
+                  )}
+                </div>
+                <div className="flex-grow w-full">
+                  <div className="flex justify-between items-start mb-2">
+                    <h5 className="admin-heading-md uppercase text-[var(--color-admin-text)] line-clamp-1 pr-2">{cert.title}</h5>
+                    <span className={`text-[10px] px-2 py-1 admin-label-bold uppercase sticker-rotate-left shrink-0 ${cert.isVisible ? 'bg-[var(--color-admin-secondary)] text-[var(--color-admin-on-secondary)]' : 'bg-[var(--color-admin-tertiary)] text-black'}`}>
+                      {cert.isVisible ? "VERIFIED" : "HIDDEN"}
+                    </span>
+                  </div>
+                  <p className="admin-body-md opacity-70 mb-4 text-sm text-[var(--color-admin-text)]">Issued by: {cert.issuer} • {cert.date}</p>
+                  <div className="flex justify-between items-center">
+                    <button onClick={() => handleEdit(cert)} className="text-[var(--color-admin-text)] admin-label-bold underline decoration-4 decoration-[var(--color-admin-primary-container)] underline-offset-4 hover:decoration-[var(--color-admin-primary)] transition-all uppercase text-sm">
+                      Review Metadata
+                    </button>
+                    <div className="flex gap-2 text-[var(--color-admin-text)]">
+                      {cert.verifyUrl && (
+                        <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" className="cursor-pointer hover:text-[var(--color-admin-primary)] transition-colors">
+                          <span className="material-symbols-outlined">open_in_new</span>
+                        </a>
+                      )}
+                      <span onClick={() => handleDelete(cert._id)} className="material-symbols-outlined cursor-pointer hover:text-[var(--color-admin-error)] transition-colors">delete</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* New Node Upload */}
+      <section className="mb-24">
+        <div className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] border-4 border-[var(--color-admin-mint)] p-8 neo-shadow flex flex-col md:flex-row items-center justify-between gap-8 group">
+          <div className="max-w-xl">
+            <h4 className="admin-heading-lg mb-2 uppercase text-[var(--color-admin-mint)]">Initiate New Credential Upload</h4>
+            <p className="admin-body-md opacity-70">Synchronize your local achievement nodes with the global bionic registry. High-fidelity scan required.</p>
+          </div>
+          <div className="flex flex-col gap-4 w-full md:w-auto">
+            <button onClick={handleAdd} className="bg-[var(--color-admin-mint)] text-black px-8 py-4 admin-label-bold uppercase flex items-center justify-center gap-3 border-4 border-transparent hover:bg-white hover:border-[var(--color-admin-text)] hover:text-[var(--color-admin-text)] transition-all active:translate-x-1 active:translate-y-1 active:shadow-none">
+              <span className="material-symbols-outlined">upload_file</span>
+              Select Node Data
+            </button>
+            <span className="text-xs admin-label-bold text-center opacity-50 uppercase text-[var(--color-admin-surface)]">Supports manual sync form</span>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }

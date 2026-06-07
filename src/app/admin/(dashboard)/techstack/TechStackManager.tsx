@@ -34,7 +34,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this tech stack category?")) return;
+    if (!confirm("Are you sure you want to delete this infrastructure node?")) return;
     try {
       const res = await fetch(`/api/admin/techstack/${id}`, { method: "DELETE" });
       if (res.ok) {
@@ -43,7 +43,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
         alert("Delete failed");
       }
     } catch (e) {
-      alert("Error deleting stack");
+      alert("Error deleting node");
     }
   };
 
@@ -85,7 +85,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
         alert("Failed to save: " + json.error);
       }
     } catch (err) {
-      alert("Error saving tech stack");
+      alert("Error saving tech stack node");
     } finally {
       setIsLoading(false);
     }
@@ -93,95 +93,96 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
 
   if (editingId) {
     return (
-      <div className="admin-card p-6 animate-[pop-in_0.4s_ease-out_forwards]">
-        <h3 className="admin-heading-md mb-6">
-          {editingId === "new" ? "Add New Stack" : "Edit Stack"}
+      <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 neo-shadow animate-[pop-in_0.4s_ease-out_forwards] mb-12">
+        <h3 className="admin-heading-lg mb-6 uppercase text-[var(--color-admin-text)]">
+          {editingId === "new" ? "Initialize New Node" : "Edit Node Metadata"}
         </h3>
-        <form onSubmit={handleSubmit} className="space-y-4 admin-body-md text-[var(--color-admin-text)]">
-          <div className="grid grid-cols-2 gap-4">
+        <form onSubmit={handleSubmit} className="space-y-6 admin-body-md text-[var(--color-admin-text)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="admin-label-bold block mb-1 text-[var(--color-admin-text)]">CATEGORY</label>
-              <select 
-                required 
-                className="admin-input w-full" 
-                value={formData.category || "Frontend/UI"} 
-                onChange={e => setFormData({ ...formData, category: e.target.value as any })}
-              >
-                <option value="Frontend/UI">Frontend/UI</option>
-                <option value="Backend/DSA">Backend/DSA</option>
-                <option value="Data Store">Data Store</option>
-                <option value="Real-Time">Real-Time</option>
-                <option value="DevOps/Infra">DevOps/Infra</option>
-              </select>
-            </div>
-            <div>
-              <label className="admin-label-bold block mb-1 text-[var(--color-admin-text)]">MATERIAL ICON</label>
+              <label className="admin-label-bold block mb-2 uppercase opacity-80 text-[var(--color-admin-text)]">Category</label>
               <input 
                 required 
-                className="admin-input w-full" 
+                className="admin-input neo-shadow-xs" 
+                value={formData.category || ""} 
+                onChange={e => setFormData({ ...formData, category: e.target.value })} 
+                placeholder="e.g. Frontend/UI"
+              />
+            </div>
+            <div>
+              <label className="admin-label-bold block mb-2 uppercase opacity-80 text-[var(--color-admin-text)]">Material Icon</label>
+              <input 
+                required 
+                className="admin-input neo-shadow-xs" 
                 value={formData.icon || ""} 
                 placeholder="e.g. web, database, cloud"
                 onChange={e => setFormData({ ...formData, icon: e.target.value })} 
               />
             </div>
             <div>
-              <label className="admin-label-bold block mb-1 text-[var(--color-admin-text)]">ORDER (Sort Number)</label>
+              <label className="admin-label-bold block mb-2 uppercase opacity-80 text-[var(--color-admin-text)]">Order (Sort Number)</label>
               <input 
                 type="number"
                 required
-                className="admin-input w-full" 
+                className="admin-input neo-shadow-xs" 
                 value={formData.order ?? 0} 
                 onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} 
               />
             </div>
-            <div className="flex items-center gap-4">
-              <label className="flex items-center gap-2 cursor-pointer mt-5">
+            <div className="flex items-center gap-4 pt-4">
+              <label className="flex items-center gap-3 cursor-pointer">
                 <input 
                   type="checkbox" 
                   className="admin-checkbox"
                   checked={formData.isVisible ?? true} 
                   onChange={e => setFormData({ ...formData, isVisible: e.target.checked })} 
                 />
-                <span className="admin-label-bold">IS VISIBLE</span>
+                <span className="admin-label-bold uppercase">Is Visible</span>
               </label>
             </div>
           </div>
 
-          <div className="mt-8 pt-4 admin-border border-t-2 border-l-0 border-r-0 border-b-0">
-            <div className="flex justify-between items-center mb-4">
-              <label className="admin-label-bold block text-[var(--color-admin-text)]">TECHNOLOGY ITEMS</label>
-              <button type="button" onClick={handleAddItem} className="admin-btn btn-hard-push text-xs py-1 px-3 flex items-center gap-1">
-                <span className="material-symbols-outlined text-[16px]">add</span> Add Item
+          <div className="mt-8 pt-6 border-t-4 border-[var(--color-admin-border)] border-dashed">
+            <div className="flex justify-between items-center mb-6">
+              <label className="admin-label-bold block uppercase opacity-80 text-[var(--color-admin-text)]">Technology Synapses (Items)</label>
+              <button type="button" onClick={handleAddItem} className="bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] px-4 py-2 admin-label-bold uppercase flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-xs hover:bg-[var(--color-admin-primary-container)] hover:text-black transition-colors active:translate-x-1 active:translate-y-1 active:shadow-none">
+                <span className="material-symbols-outlined text-[18px]">add</span> Add Item
               </button>
             </div>
             
-            {itemsList.map((item, index) => (
-              <div key={index} className="flex gap-2 mb-2 items-center">
-                <input 
-                  placeholder="Name (e.g. REACT)"
-                  className="admin-input flex-1" 
-                  value={item.name} 
-                  onChange={e => handleItemChange(index, "name", e.target.value)} 
-                />
-                <input 
-                  placeholder="Icon (optional)"
-                  className="admin-input flex-1" 
-                  value={item.icon || ""} 
-                  onChange={e => handleItemChange(index, "icon", e.target.value)} 
-                />
-                <button type="button" onClick={() => handleRemoveItem(index)} className="admin-btn admin-btn-pink btn-hard-push px-3 py-2 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-[18px]">close</span>
-                </button>
-              </div>
-            ))}
+            <div className="space-y-3">
+              {itemsList.map((item, index) => (
+                <div key={index} className="flex flex-col sm:flex-row gap-3 items-center bg-[var(--color-admin-surface-container)] p-3 border-2 border-[var(--color-admin-border)]">
+                  <span className="admin-label-bold opacity-50 px-2">#{index + 1}</span>
+                  <input 
+                    placeholder="Name (e.g. React)"
+                    className="admin-input flex-1 neo-shadow-xs" 
+                    value={item.name} 
+                    onChange={e => handleItemChange(index, "name", e.target.value)} 
+                  />
+                  <input 
+                    placeholder="Icon URL / Class (optional)"
+                    className="admin-input flex-1 neo-shadow-xs" 
+                    value={item.icon || ""} 
+                    onChange={e => handleItemChange(index, "icon", e.target.value)} 
+                  />
+                  <button type="button" onClick={() => handleRemoveItem(index)} className="bg-[var(--color-admin-pink)] text-black p-3 border-2 border-[var(--color-admin-border)] neo-shadow-xs hover:bg-red-500 transition-colors flex items-center justify-center active:translate-x-1 active:translate-y-1 active:shadow-none">
+                    <span className="material-symbols-outlined text-[18px]">delete</span>
+                  </button>
+                </div>
+              ))}
+              {itemsList.length === 0 && (
+                <p className="admin-body-md text-center opacity-50 py-4 italic border-2 border-[var(--color-admin-border)] border-dashed">No synapses added yet.</p>
+              )}
+            </div>
           </div>
           
-          <div className="flex justify-end gap-4 mt-8 pt-4 admin-border border-t-2 border-l-0 border-r-0 border-b-0">
-            <button type="button" onClick={resetForm} className="admin-btn btn-hard-push flex items-center gap-2">
+          <div className="flex justify-end gap-4 mt-8 pt-6 border-t-4 border-[var(--color-admin-border)]">
+            <button type="button" onClick={resetForm} className="bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] px-6 py-3 admin-label-bold uppercase hover:bg-[var(--color-admin-surface-dim)] transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-xs active:translate-x-1 active:translate-y-1 active:shadow-none">
               <span className="material-symbols-outlined text-[18px]">close</span> Cancel
             </button>
-            <button type="submit" disabled={isLoading} className="admin-btn admin-btn-mint btn-hard-push flex items-center gap-2 disabled:opacity-50">
-              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SAVING..." : "Save Stack"}
+            <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] text-black px-6 py-3 admin-label-bold uppercase hover:bg-[#00e1ab] transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-sm active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-50">
+              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SYNCING..." : "Save Node"}
             </button>
           </div>
         </form>
@@ -189,46 +190,176 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
     );
   }
 
-  return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="admin-heading-lg">TECH STACKS</h2>
-        <button onClick={handleAdd} className="admin-btn admin-btn-mint btn-hard-push flex items-center gap-2 text-sm">
-          <span className="material-symbols-outlined text-[18px]">add</span> Add New
-        </button>
-      </div>
+  // Pre-defined color mapping for cards to match template rotation (Primary, Secondary, Tertiary)
+  const nodeColors = [
+    { bg: "bg-[var(--color-admin-primary-container)]", text: "text-[var(--color-admin-on-primary-container)]", dot: "bg-[var(--color-admin-primary)]", badgeText: "text-black" },
+    { bg: "bg-[var(--color-admin-secondary-container)]", text: "text-white", dot: "bg-[var(--color-admin-secondary)]", badgeText: "text-white" },
+    { bg: "bg-[var(--color-admin-tertiary-container)]", text: "text-[var(--color-admin-on-tertiary-container)]", dot: "bg-[var(--color-admin-tertiary)]", badgeText: "text-black" }
+  ];
 
-      <div className="space-y-4">
-        {stacks.map((stack, i) => (
-          <div key={stack._id} className="admin-card sway-animation p-4 flex justify-between items-center animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]" style={{ animationDelay: `${i * 0.06}s`, opacity: 0 }}>
-            <div className="flex items-center gap-4">
-              <div className="admin-icon-frame">
-                <span className="material-symbols-outlined text-[var(--color-admin-text)] text-2xl">{stack.icon}</span>
+  return (
+    <div className="animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards] space-y-12">
+      
+      {/* Neural Capacity Header */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 neo-shadow relative overflow-hidden">
+          <div className="relative z-10">
+            <h2 className="admin-heading-xl uppercase mb-6 text-[var(--color-admin-text)]">Neural Capacity</h2>
+            <div className="space-y-6">
+              <div>
+                <div className="flex justify-between mb-2 admin-label-bold uppercase text-[var(--color-admin-text)]">
+                  <span>Frontend Synapse</span>
+                  <span>94%</span>
+                </div>
+                <div className="h-8 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] overflow-hidden relative">
+                  <div className="h-full bg-[var(--color-admin-primary-container)] w-[94%] border-r-4 border-[var(--color-admin-border)] relative">
+                    <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)", backgroundSize: "200% 100%", animation: "shimmer 2s infinite linear" }}></div>
+                  </div>
+                </div>
               </div>
               <div>
-                <h3 className="admin-heading-md text-[var(--color-admin-text)]">{stack.category}</h3>
-                <p className="admin-body-md text-[var(--color-admin-muted)] mt-1 flex items-center gap-2">
-                  <span className="admin-badge admin-badge-yellow sticker-rotate-left">{stack.items?.length || 0} ITEMS</span>
-                  <span className={`admin-badge sticker-rotate-right ${stack.isVisible ? 'admin-badge-mint' : 'admin-badge-yellow'}`}>{stack.isVisible ? "VISIBLE" : "HIDDEN"}</span>
-                  <span className="admin-label-bold">ORDER: {stack.order}</span>
-                </p>
+                <div className="flex justify-between mb-2 admin-label-bold uppercase text-[var(--color-admin-text)]">
+                  <span>Backend Core</span>
+                  <span>81%</span>
+                </div>
+                <div className="h-8 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] overflow-hidden relative">
+                  <div className="h-full bg-[var(--color-admin-secondary-container)] w-[81%] border-r-4 border-[var(--color-admin-border)] relative">
+                    <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)", backgroundSize: "200% 100%", animation: "shimmer 2s infinite linear", animationDelay: "-0.5s" }}></div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between mb-2 admin-label-bold uppercase text-[var(--color-admin-text)]">
+                  <span>AI/Data Cortex</span>
+                  <span>67%</span>
+                </div>
+                <div className="h-8 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] overflow-hidden relative">
+                  <div className="h-full bg-[var(--color-admin-tertiary-container)] w-[67%] border-r-4 border-[var(--color-admin-border)] relative">
+                    <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)", backgroundSize: "200% 100%", animation: "shimmer 2s infinite linear", animationDelay: "-1s" }}></div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="flex items-center gap-3 text-sm">
-              <button onClick={() => handleEdit(stack)} className="admin-btn admin-btn-yellow btn-hard-push flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px]">edit</span> Edit
-              </button>
-              <button onClick={() => handleDelete(stack._id)} className="admin-btn admin-btn-pink btn-hard-push flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px]">delete</span> Delete
-              </button>
-            </div>
           </div>
-        ))}
+          {/* Decorative Sticker overlap */}
+          <div className="absolute -right-4 -bottom-4 rotate-12 float-animation hidden lg:block">
+            <img alt="Energy Sticker" className="w-32 h-32 opacity-20" src="/neo_brutalism_sticker_icon_a_cyborg_bird._a_mix_of_organic_bird_shapes_and.png" />
+          </div>
+        </div>
 
-        {stacks.length === 0 && (
-          <p className="text-[var(--color-admin-muted)] text-center py-8 admin-border border-dashed admin-body-md">NO STACKS FOUND.</p>
-        )}
-      </div>
+        {/* Mascot System Monitor */}
+        <div className="bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-8 neo-shadow flex flex-col items-center justify-center text-center relative group overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-[5px] bg-[var(--color-admin-mint)] opacity-0 group-hover:opacity-80 transition-opacity pointer-events-none z-20" style={{ boxShadow: "0 0 15px var(--color-admin-mint)", animation: "scan-line 3s ease-in-out infinite" }}></div>
+          <img 
+            alt="Cyborg Bird Mascot" 
+            className="w-48 h-48 drop-shadow-[8px_8px_0px_rgba(0,0,0,1)] hover:scale-105 transition-transform duration-300 relative z-10" 
+            src="/neo_brutalism_sticker_icon_a_cyborg_bird._a_mix_of_organic_bird_shapes_and.png"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          />
+          <div className="mt-4 relative z-10">
+            <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-4 py-1 admin-label-bold uppercase sticker-rotate-left inline-block mb-2">SYSTEM_MONITOR</span>
+            <p className="admin-heading-md uppercase text-[var(--color-admin-text)]">ALL SYSTEMS OPTIMAL</p>
+          </div>
+          {/* Hover Effect: Glitch Background */}
+          <div className="absolute inset-0 bg-[var(--color-admin-primary-container)] opacity-0 group-hover:opacity-10 mix-blend-overlay transition-opacity pointer-events-none"></div>
+        </div>
+      </section>
+
+      {/* Infrastructure Nodes Grid */}
+      <section id="infrastructure-section">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b-4 border-[var(--color-admin-border)] pb-4 gap-4">
+          <h2 className="admin-heading-xl uppercase text-[var(--color-admin-text)]">Infrastructure Nodes</h2>
+          <button onClick={handleAdd} className="bg-[var(--color-admin-tertiary-container)] text-black border-4 border-[var(--color-admin-border)] neo-shadow-sm px-6 py-2 admin-heading-md uppercase hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95 flex items-center gap-2">
+            <span className="material-symbols-outlined">add_circle</span> Initialize Node
+          </button>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+          {stacks.map((stack, i) => {
+            const colorTheme = nodeColors[i % nodeColors.length];
+            const rotations = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3", "-rotate-2"];
+            const rotation = rotations[i % rotations.length];
+
+            return (
+              <div key={stack._id} className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] neo-shadow p-6 group transition-all hover:translate-x-[-2px] hover:translate-y-[2px] hover:shadow-[6px_6px_0px_0px_var(--color-admin-pink)] hover:border-[var(--color-admin-pink)] animate-[slide-up-stagger_0.6s_cubic-bezier(0.23,1,0.32,1)_forwards]" style={{ animationDelay: `${i * 0.1}s`, opacity: 0 }}>
+                <div className="flex justify-between items-start mb-6 gap-2">
+                  <span className={`${colorTheme.bg} ${colorTheme.badgeText} border-2 border-[var(--color-admin-border)] px-3 py-1 admin-label-bold uppercase ${rotation}`}>
+                    #{stack.category.replace(/[^a-zA-Z0-9]/g, "").substring(0, 8)}
+                  </span>
+                  <span className="admin-label-bold text-[var(--color-admin-muted)] text-right">
+                    {stack.items?.length || 0} SYNAPSES
+                  </span>
+                </div>
+                
+                <h3 className="admin-heading-lg uppercase mb-2 group-hover:text-[var(--color-admin-secondary)] transition-colors text-[var(--color-admin-text)] flex items-center gap-3">
+                  <span className="material-symbols-outlined text-[32px] opacity-80">{stack.icon}</span>
+                  {stack.category} NODE
+                </h3>
+                
+                <p className="admin-body-md text-[var(--color-admin-muted)] mb-6 min-h-[48px] line-clamp-2">
+                  {stack.items && stack.items.length > 0 
+                    ? stack.items.map(item => item.name).join(" • ")
+                    : "No active synapses installed."}
+                </p>
+                
+                <div className="flex justify-between items-center pt-4 border-t-2 border-[var(--color-admin-border)] border-dashed">
+                  <div className="flex items-center gap-3">
+                    <button onClick={() => handleEdit(stack)} className="text-[var(--color-admin-text)] hover:text-[var(--color-admin-primary)] transition-colors" title="Edit Node Metadata">
+                      <span className="material-symbols-outlined">edit_square</span>
+                    </button>
+                    <button onClick={() => handleDelete(stack._id)} className="text-[var(--color-admin-text)] hover:text-[var(--color-admin-error)] transition-colors" title="Decommission Node">
+                      <span className="material-symbols-outlined">delete</span>
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className={`w-3 h-3 rounded-full ${stack.isVisible ? colorTheme.dot : 'bg-[var(--color-admin-muted)]'}`} style={{ animation: stack.isVisible ? "pulse-glow 2s infinite" : "none" }}></span>
+                    <span className={`admin-label-bold uppercase ${stack.isVisible ? 'text-[var(--color-admin-text)]' : 'text-[var(--color-admin-muted)]'}`}>
+                      {stack.isVisible ? "SYNC_OK" : "OFFLINE"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+          
+          {stacks.length === 0 && (
+            <div className="col-span-full py-12 text-center border-4 border-[var(--color-admin-border)] border-dashed">
+              <p className="admin-heading-md text-[var(--color-admin-muted)] uppercase">NO INFRASTRUCTURE NODES FOUND.</p>
+              <p className="admin-body-md text-[var(--color-admin-muted)] mt-2">Initialize a new node to begin synchronization.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Active Ecosystem Visualization Footer */}
+      <section className="relative bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 md:p-12 overflow-hidden neo-shadow group" id="ecosystem-viz">
+        <div className="relative z-10 max-w-2xl">
+          <h2 className="admin-heading-xl uppercase mb-4 text-[var(--color-admin-primary-container)]">Active Ecosystem</h2>
+          <p className="admin-body-lg mb-8 opacity-90">Infrastructure roots are currently synchronized with the Global Data Tree. Pulse frequency is holding steady at 432Hz.</p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <button className="bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] px-8 py-3 admin-heading-md uppercase border-4 border-[var(--color-admin-surface)] hover:bg-transparent hover:text-[var(--color-admin-surface)] transition-all">VIEW_ARCHIVE</button>
+            <button className="border-4 border-[var(--color-admin-surface)] text-[var(--color-admin-surface)] px-8 py-3 admin-heading-md uppercase hover:bg-[var(--color-admin-surface)] hover:text-[var(--color-admin-text)] transition-all">REMAP_ROOTS</button>
+          </div>
+        </div>
+        
+        {/* Digital Tree Visualization Overlay */}
+        <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 opacity-20 md:opacity-40 group-hover:opacity-80 transition-opacity pointer-events-none">
+          <img 
+            alt="Digital Tech Tree Illustration" 
+            className="w-full h-full object-contain object-right-bottom scale-110" 
+            src="/neo_brutalism_illustration_a_stylized_geometric_digital_tree_in_one_corner_of_a.png"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          />
+        </div>
+        
+        {/* Animated Sync Dots */}
+        <div className="absolute bottom-4 left-4 flex gap-1">
+          <div className="w-2 h-2 bg-[var(--color-admin-primary-container)] rounded-full animate-ping"></div>
+          <div className="w-2 h-2 bg-[var(--color-admin-primary-container)] rounded-full animate-ping" style={{ animationDelay: "0.3s" }}></div>
+          <div className="w-2 h-2 bg-[var(--color-admin-primary-container)] rounded-full animate-ping" style={{ animationDelay: "0.6s" }}></div>
+        </div>
+      </section>
+      
     </div>
   );
 }

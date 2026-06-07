@@ -12,8 +12,6 @@ export default async function AdminCertsPage() {
 
   return (
     <div className="animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]">
-      <h1 className="admin-heading-display">Certificates</h1>
-      <p className="admin-body-lg text-[var(--color-admin-muted)] mt-2 mb-8">Manage your certifications and achievements.</p>
       <CertManager initialData={serialized} />
     </div>
   );
