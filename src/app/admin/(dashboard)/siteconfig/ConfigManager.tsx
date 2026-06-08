@@ -47,85 +47,189 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 admin-body-md max-w-4xl animate-[pop-in_0.4s_ease-out_forwards]">
-      {/* OWNER SECTION */}
-      <div className="admin-card p-6">
-        <h3 className="admin-heading-md mb-6">Owner Info</h3>
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="admin-label-bold block mb-1">NAME</label>
-            <input required className="admin-input" value={formData.owner?.name || ""} onChange={e => handleOwnerChange("name", e.target.value)} />
+    <form onSubmit={handleSubmit} className="relative pb-8 animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]">
+      {/* Header Section */}
+      <div className="mb-12">
+        <h2 className="admin-heading-display uppercase leading-none glitch-hover inline-block">SYSTEM CORE CONFIGURATION</h2>
+        <p className="admin-body-lg mt-4 text-[var(--color-admin-muted)] max-w-2xl">Manage global bionic parameters and neural context to ensure the cyber-natural interface remains optimized.</p>
+      </div>
+
+      {/* Top Metrics Bar (Mock Data for immersion) */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:bg-[var(--color-admin-mint)] hover:text-black transition-colors group">
+          <div className="flex justify-between items-start mb-4">
+            <span className="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform">sensors</span>
+            <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-2 py-1 text-xs admin-label-bold uppercase">LIVE</span>
           </div>
-          <div>
-            <label className="admin-label-bold block mb-1">ROLE</label>
-            <input required className="admin-input" value={formData.owner?.role || ""} onChange={e => handleOwnerChange("role", e.target.value)} />
+          <h4 className="admin-label-bold text-sm uppercase mb-1">Core Uptime</h4>
+          <p className="admin-heading-md group-hover:scale-110 transition-transform origin-left">99.982%</p>
+          <div className="mt-4 h-2 bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)]">
+            <div className="h-full bg-[var(--color-admin-text)] w-[99%] group-hover:bg-black transition-colors"></div>
           </div>
-          <div>
-            <label className="admin-label-bold block mb-1">EMAIL</label>
-            <input required type="email" className="admin-input" value={formData.owner?.email || ""} onChange={e => handleOwnerChange("email", e.target.value)} />
+        </div>
+        <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:bg-[var(--color-admin-yellow)] hover:text-black transition-colors group">
+          <div className="flex justify-between items-start mb-4">
+            <span className="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform">sync_saved_locally</span>
+            <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-2 py-1 text-xs admin-label-bold uppercase">STABLE</span>
           </div>
-          <div>
-            <label className="admin-label-bold block mb-1">LOCATION</label>
-            <input className="admin-input" value={formData.owner?.location || ""} onChange={e => handleOwnerChange("location", e.target.value)} />
+          <h4 className="admin-label-bold text-sm uppercase mb-1">Global Sync Status</h4>
+          <p className="admin-heading-md group-hover:scale-110 transition-transform origin-left">SYNCHRONIZED</p>
+          <div className="mt-4 flex gap-1 group-hover:[&>div]:bg-black">
+            <div className="h-4 w-1 bg-[var(--color-admin-text)] animate-bounce" style={{ animationDelay: '-0.1s' }}></div>
+            <div className="h-4 w-1 bg-[var(--color-admin-text)] animate-bounce" style={{ animationDelay: '-0.3s' }}></div>
+            <div className="h-4 w-1 bg-[var(--color-admin-text)] animate-bounce" style={{ animationDelay: '-0.5s' }}></div>
           </div>
-          <div>
-            <label className="admin-label-bold block mb-1">GITHUB URL</label>
-            <input className="admin-input" value={formData.owner?.github || ""} onChange={e => handleOwnerChange("github", e.target.value)} />
+        </div>
+        <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:bg-[var(--color-admin-pink)] hover:text-white transition-colors group">
+          <div className="flex justify-between items-start mb-4">
+            <span className="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform">memory</span>
+            <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-2 py-1 text-xs admin-label-bold uppercase">LOAD_HIGH</span>
           </div>
-          <div>
-            <label className="admin-label-bold block mb-1">LINKEDIN URL</label>
-            <input className="admin-input" value={formData.owner?.linkedin || ""} onChange={e => handleOwnerChange("linkedin", e.target.value)} />
+          <h4 className="admin-label-bold text-sm uppercase mb-1">Neural Cache Usage</h4>
+          <p className="admin-heading-md group-hover:scale-110 transition-transform origin-left">14.2 TB / 20 TB</p>
+          <div className="mt-4 h-2 bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)]">
+            <div className="h-full bg-[var(--color-admin-text)] w-[71%] group-hover:bg-white transition-colors"></div>
           </div>
-          <div className="col-span-2">
-            <label className="admin-label-bold block mb-1">AVATAR UPLOAD (Cloudinary)</label>
-            <div className="flex items-center gap-4">
-              <div className="flex-1">
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 mb-20">
+        {/* Identity Node */}
+        <section className="bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative mt-8 lg:mt-0">
+          <div className="absolute -top-5 -left-4 bg-[var(--color-admin-yellow)] text-black border-4 border-[var(--color-admin-border)] px-4 py-1 admin-heading-md sticker-rotate-left z-10 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            IDENTITY_NODE
+          </div>
+          <div className="space-y-6 mt-6">
+            <div>
+              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Primary Entity Name</label>
+              <input required className="w-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-lg focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" type="text" value={formData.owner?.name || ""} onChange={e => handleOwnerChange("name", e.target.value)} />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Role Protocol</label>
+                <input required className="w-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-lg focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" type="text" value={formData.owner?.role || ""} onChange={e => handleOwnerChange("role", e.target.value)} />
+              </div>
+              <div>
+                <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Base Coordinates</label>
+                <input className="w-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-lg focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" type="text" value={formData.owner?.location || ""} onChange={e => handleOwnerChange("location", e.target.value)} />
+              </div>
+            </div>
+            <div>
+              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Comms Channel (Email)</label>
+              <input required className="w-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-lg focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" type="email" value={formData.owner?.email || ""} onChange={e => handleOwnerChange("email", e.target.value)} />
+            </div>
+          </div>
+        </section>
+
+        {/* Digital Presence Node */}
+        <section className="bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative mt-12 lg:mt-0">
+          <div className="absolute -top-5 -right-4 bg-[var(--color-admin-pink)] text-white border-4 border-[var(--color-admin-border)] px-4 py-1 admin-heading-md sticker-rotate-right z-10 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            PRESENCE_NODE
+          </div>
+          <div className="space-y-6 mt-6">
+            <div className="flex flex-col sm:flex-row items-center gap-6">
+              <div className="w-24 h-24 shrink-0 border-4 border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] p-1 relative shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group overflow-hidden">
+                {formData.owner?.avatarUrl ? (
+                  <img alt="Avatar Profile" className="w-full h-full object-cover group-hover:opacity-80 transition-opacity" src={formData.owner.avatarUrl} />
+                ) : (
+                  <div className="w-full h-full bg-[var(--color-admin-surface-container-high)] flex items-center justify-center">
+                    <span className="material-symbols-outlined text-4xl text-[var(--color-admin-muted)]">person</span>
+                  </div>
+                )}
+              </div>
+              <div className="flex-grow w-full">
+                <h4 className="admin-heading-md mb-2 text-[var(--color-admin-text)] uppercase">Avatar_Upload</h4>
                 <CloudinaryUpload folder="general" onUploadSuccess={(url) => handleOwnerChange("avatarUrl", url)} />
+                <p className="text-xs admin-label-bold text-[var(--color-admin-muted)] mt-2">ENCODING: PNG/JPG | 1024x1024</p>
               </div>
-              {formData.owner?.avatarUrl && (
-                <div className="w-20 h-20 border-2 admin-border overflow-hidden bg-white/10 flex justify-center">
-                  <img src={formData.owner.avatarUrl} className="h-full object-cover" alt="Preview" />
+            </div>
+
+            <div className="space-y-6">
+              <div className="flex flex-col md:flex-row items-start md:items-center gap-4 group">
+                <div className="flex-grow w-full md:w-auto">
+                  <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">GitHub Repository</label>
+                  <input className="w-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-lg focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" type="text" value={formData.owner?.github || ""} onChange={e => handleOwnerChange("github", e.target.value)} />
                 </div>
-              )}
+                <div className={`mt-2 md:mt-8 flex items-center gap-2 ${formData.owner?.github ? "bg-[var(--color-admin-mint)] text-black" : "bg-[var(--color-admin-surface-container-high)] text-[var(--color-admin-muted)]"} border-4 border-[var(--color-admin-border)] px-3 py-2 text-xs admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] whitespace-nowrap`}>
+                  <span className="material-symbols-outlined text-[16px]">{formData.owner?.github ? "verified" : "warning"}</span>
+                  {formData.owner?.github ? "ACTIVE" : "PENDING"}
+                </div>
+              </div>
+              <div className="flex flex-col md:flex-row items-start md:items-center gap-4 group">
+                <div className="flex-grow w-full md:w-auto">
+                  <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">LinkedIn Uplink</label>
+                  <input className="w-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-lg focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" placeholder="NOT_CONNECTED" type="text" value={formData.owner?.linkedin || ""} onChange={e => handleOwnerChange("linkedin", e.target.value)} />
+                </div>
+                <div className={`mt-2 md:mt-8 flex items-center gap-2 ${formData.owner?.linkedin ? "bg-[var(--color-admin-mint)] text-black" : "bg-[var(--color-admin-surface-container-high)] text-[var(--color-admin-muted)]"} border-4 border-[var(--color-admin-border)] px-3 py-2 text-xs admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] whitespace-nowrap`}>
+                  <span className="material-symbols-outlined text-[16px]">{formData.owner?.linkedin ? "verified" : "warning"}</span>
+                  {formData.owner?.linkedin ? "ACTIVE" : "PENDING"}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Neural Core Config Node */}
+        <section className="lg:col-span-2 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative mt-12 mb-8">
+          <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-6 py-1 admin-heading-md whitespace-nowrap z-10 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            NEURAL_CORE_CONFIG
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
+            <div className="lg:col-span-2">
+              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Neural Training Data (System Prompt)</label>
+              <textarea className="w-full h-64 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" placeholder="INSERT ARCHITECTURAL DIRECTIVES..." value={formData.aiResumeContext || ""} onChange={e => setFormData({ ...formData, aiResumeContext: e.target.value })}></textarea>
+            </div>
+            <div className="flex flex-col gap-6">
+              <div>
+                <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Cognitive Blueprint (PDF)</label>
+                <div className="border-4 border-dashed border-[var(--color-admin-border)] p-6 flex flex-col items-center justify-center bg-[var(--color-admin-surface-container-high)] hover:bg-[var(--color-admin-surface-container)] transition-colors min-h-40 group">
+                  <CloudinaryUpload folder="general" type="pdf" buttonText="UPLOAD SCHEMA.PDF" onUploadSuccess={(url) => setFormData({ ...formData, resumeUrl: url })} />
+                  <p className="text-[10px] uppercase text-[var(--color-admin-muted)] mt-4 text-center admin-label-bold">MAX_CAPACITY: 15MB</p>
+                </div>
+                {formData.resumeUrl && (
+                  <div className="mt-4 border-4 border-[var(--color-admin-border)] p-3 bg-[var(--color-admin-yellow)] text-black admin-label-bold uppercase text-xs flex justify-between items-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+                    <span className="truncate mr-2">Current Schema</span>
+                    <a href={formData.resumeUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-black/60 shrink-0">View PDF</a>
+                  </div>
+                )}
+              </div>
+              <div className="bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mt-auto">
+                <h5 className="admin-label-bold text-xs mb-2 text-[var(--color-admin-yellow)] uppercase">SYSTEM NOTES:</h5>
+                <p className="text-xs leading-relaxed italic text-[var(--color-admin-muted)]">Updating the neural training data will restart the AI context for all public-facing interfaces. Procedural generation might fluctuate during the sync phase.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* Footer / Commit Actions */}
+      <div className="flex flex-col md:flex-row items-center justify-between gap-8 border-t-4 border-[var(--color-admin-border)] pt-12 relative mb-8">
+        <div className="flex items-end gap-4">
+          <div className="w-32 h-32 relative">
+             <img alt="Digital Tree Mascot" className="w-full h-full object-contain filter drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]" src="/images/admin/digital-tree.png" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+          </div>
+          <div className="hidden md:block mb-4">
+            <p className="admin-label-bold text-[var(--color-admin-muted)] text-xs uppercase tracking-tighter mb-2">DATA STREAMING FROM ROOT_SYSTEM</p>
+            <div className="flex gap-1 mt-1">
+              <div className="w-2 h-2 bg-[var(--color-admin-mint)] animate-[bounce_1s_infinite]"></div>
+              <div className="w-2 h-2 bg-[var(--color-admin-mint)] opacity-50 animate-[bounce_1s_infinite]" style={{ animationDelay: '0.2s' }}></div>
+              <div className="w-2 h-2 bg-[var(--color-admin-mint)] opacity-20 animate-[bounce_1s_infinite]" style={{ animationDelay: '0.4s' }}></div>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* AI & RESUME SECTION */}
-      <div className="admin-card p-6">
-        <h3 className="admin-heading-md mb-6">AI & Resume Config</h3>
-        <div className="space-y-4">
-          <div>
-            <label className="admin-label-bold block mb-1">AI SYSTEM PROMPT CONTEXT (Teach the bot about yourself)</label>
-            <textarea 
-              rows={8}
-              className="admin-input" 
-              value={formData.aiResumeContext || ""} 
-              onChange={e => setFormData({ ...formData, aiResumeContext: e.target.value })} 
-            />
-          </div>
-          <div>
-            <label className="admin-label-bold block mb-1">RESUME PDF UPLOAD (Cloudinary)</label>
-            <div className="flex items-center gap-4">
-              <div className="flex-1">
-                <CloudinaryUpload folder="general" type="pdf" buttonText="UPLOAD PDF RESUME" onUploadSuccess={(url) => setFormData({ ...formData, resumeUrl: url })} />
-              </div>
-              {formData.resumeUrl && (
-                <div className="flex-1 text-xs break-all border-2 admin-border p-2 bg-[#FFE156]/20 text-black">
-                  CURRENT RESUME: <a href={formData.resumeUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-black/60 font-bold">View PDF</a>
-                </div>
-              )}
+        
+        <div className="flex flex-col sm:flex-row items-center gap-6 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] w-full md:w-auto relative z-20">
+          <div className="flex items-center gap-4">
+            <img alt="System Validator Bird" className="w-16 h-16 animate-[float-animation_3s_ease-in-out_infinite]" src="/images/admin/cyborg-bird.png" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+            <div>
+              <p className="admin-label-bold text-xs text-[var(--color-admin-muted)] uppercase">SYSTEM_VALIDATOR</p>
+              <p className="admin-body-md text-sm uppercase">Status: <span className="text-[var(--color-admin-mint)] font-bold">{isLoading ? "SYNCING..." : "READY_TO_SYNC"}</span></p>
             </div>
           </div>
+          <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-8 py-4 admin-heading-md uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95 disabled:opacity-50">
+            {isLoading ? "COMMITTING..." : "COMMIT CHANGES TO CORE"}
+          </button>
         </div>
-      </div>
-
-      <div className="flex justify-end pt-4 border-t-2 admin-border pb-20">
-        <button type="submit" disabled={isLoading} className="admin-btn admin-btn-mint btn-hard-push text-lg px-8 py-3 disabled:opacity-50">
-          <span className="material-symbols-outlined text-[24px]">save</span>
-          {isLoading ? "SAVING CONFIG..." : "Commit Configuration"}
-        </button>
       </div>
     </form>
   );
