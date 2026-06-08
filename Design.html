@@ -3,537 +3,539 @@
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>CYBER-NATURE | Project Archives</title>
+<title>BIO-ADMIN | Bionic Knowledge Base</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "surface-container": "#eeeeee",
-                    "inverse-surface": "#2f3131",
-                    "surface-dim": "#dadada",
-                    "on-primary-container": "#007255",
-                    "primary-fixed": "#36ffc4",
-                    "on-surface-variant": "#3a4a43",
-                    "on-error-container": "#93000a",
-                    "surface-tint": "#006c50",
-                    "on-secondary": "#ffffff",
-                    "on-tertiary-fixed-variant": "#4d4800",
-                    "on-tertiary-fixed": "#1f1c00",
-                    "on-secondary-fixed-variant": "#83007b",
-                    "surface": "#f9f9f9",
-                    "tertiary-fixed": "#f5e700",
-                    "surface-container-lowest": "#ffffff",
-                    "on-error": "#ffffff",
-                    "on-tertiary-container": "#6c6500",
-                    "secondary-fixed": "#ffd7f2",
-                    "on-primary-fixed": "#002116",
-                    "tertiary-fixed-dim": "#d7ca00",
-                    "secondary-container": "#d100c5",
-                    "on-secondary-fixed": "#390035",
-                    "inverse-primary": "#00e1ab",
-                    "tertiary-container": "#f4e500",
-                    "on-surface": "#1a1c1c",
-                    "surface-bright": "#f9f9f9",
-                    "primary-container": "#00ffc2",
-                    "primary": "#006c50",
-                    "on-background": "#1a1c1c",
-                    "secondary-fixed-dim": "#ffaced",
-                    "on-secondary-container": "#fffbff",
-                    "surface-container-high": "#e8e8e8",
-                    "surface-container-highest": "#e2e2e2",
-                    "tertiary": "#676000",
-                    "surface-container-low": "#f3f3f3",
-                    "on-primary": "#ffffff",
-                    "error-container": "#ffdad6",
-                    "secondary": "#a7009d",
-                    "error": "#ba1a1a",
-                    "inverse-on-surface": "#f1f1f1",
-                    "on-primary-fixed-variant": "#00513c",
-                    "outline-variant": "#b9cbc1",
-                    "surface-variant": "#e2e2e2",
-                    "outline": "#6a7b72",
-                    "on-tertiary": "#ffffff",
-                    "primary-fixed-dim": "#00e1ab",
-                    "background": "#f9f9f9"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
-            },
-            "spacing": {
-                    "margin-desktop": "40px",
-                    "border-width-thick": "6px",
-                    "gutter": "24px",
-                    "hard-shadow-offset": "6px",
-                    "margin-mobile": "16px",
-                    "border-width": "4px"
-            },
-            "fontFamily": {
-                    "body-lg": ["JetBrains Mono"],
-                    "label-bold": ["JetBrains Mono"],
-                    "headline-lg": ["Anton"],
-                    "headline-xl": ["Anton"],
-                    "headline-lg-mobile": ["Anton"],
-                    "display-lg": ["Anton"],
-                    "body-md": ["JetBrains Mono"],
-                    "headline-md": ["Anton"]
-            },
-            "fontSize": {
-                    "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "500"}],
-                    "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}],
-                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
-                    "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
-                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "400"}],
-                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
-                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
-                    "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "400"}]
-            }
-          },
-        },
-      }
-    </script>
 <style>
+        /* Existing Animations */
+        @keyframes flow {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+        }
+        .data-packet {
+            animation: flow 3s infinite linear;
+        }
+        
+        /* Continuous Marquee Fix */
+        .marquee {
+            white-space: nowrap;
+            animation: marquee 30s linear infinite;
+            display: flex;
+            width: fit-content;
+        }
         @keyframes marquee {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
-        .animate-marquee {
-            display: flex;
-            width: max-content;
-            animation: marquee 20s linear infinite;
+
+        /* Pulse Animation */
+        @keyframes subtle-pulse {
+            0%, 100% { transform: scale(1); box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); }
+            50% { transform: scale(1.01); box-shadow: 10px 10px 0px 0px rgba(0,0,0,0.8); }
         }
-        @keyframes hanging-sway {
-            0% { transform: rotate(-1deg) translateY(0); }
-            50% { transform: rotate(1deg) translateY(2px); }
-            100% { transform: rotate(-1deg) translateY(0); }
+        .animate-pulse-bionic {
+            animation: subtle-pulse 4s ease-in-out infinite;
         }
-        .node-sway {
-            animation: hanging-sway 6s ease-in-out infinite;
-            transform-origin: top center;
+
+        /* Card Entrance */
+        .node-card {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        @keyframes glitch-anim {
-            0% { clip-path: inset(40% 0 61% 0); transform: translate(-10px, -5px); }
-            20% { clip-path: inset(92% 0 1% 0); transform: translate(10px, 5px); }
-            40% { clip-path: inset(43% 0 1% 0); transform: translate(-5px, -10px); }
-            60% { clip-path: inset(25% 0 58% 0); transform: translate(5px, 10px); }
-            80% { clip-path: inset(54% 0 7% 0); transform: translate(-10px, 0); }
-            100% { clip-path: inset(58% 0 43% 0); transform: translate(10px, 5px); }
+        .node-card.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
-        .glitch-hover:hover {
-            position: relative;
-            text-shadow: 2px 0 #00ffc2, -2px 0 #a7009d;
+
+        /* Glitch Effect */
+        .glitch-text:hover {
+            animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+            color: var(--tw-primary);
         }
-        .glitch-hover:hover::before {
-            content: attr(data-text);
+        @keyframes glitch {
+            0% { transform: translate(0); text-shadow: 0 0 0 transparent; }
+            20% { transform: translate(-2px, 2px); text-shadow: 2px 0 #ffd7f2, -2px 0 #00ffc2; }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Sticker Parallax */
+        .parallax-sticker {
+            transition: transform 0.1s ease-out;
+            transform: rotate(var(--rotate, -2deg)) translate(calc(var(--mouse-x, 0) * 15px), calc(var(--mouse-y, 0) * 15px));
+        }
+
+        /* Particle System Container */
+        #neural-flow-canvas {
             position: absolute;
-            left: -2px;
-            text-shadow: 2px 0 #00ffc2;
-            top: 0;
+            top: -600px;
+            left: 0;
             width: 100%;
-            background: transparent;
-            animation: glitch-anim 0.2s infinite linear alternate-reverse;
+            height: 1000px;
+            pointer-events: none;
+            z-index: 0;
         }
-        .glitch-hover:hover::after {
-            content: attr(data-text);
-            position: absolute;
-            left: 2px;
-            text-shadow: -2px 0 #a7009d;
-            top: 0;
-            width: 100%;
-            background: transparent;
-            animation: glitch-anim 0.3s infinite linear alternate-reverse;
-        }
-        .grid-paper {
-            background-image: radial-gradient(circle, #000 1px, transparent 1px);
-            background-size: 32px 32px;
-            background-color: #f9f9f9;
-        }
-        .bionic-glass {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(8px);
-        }
-        .hard-shadow {
-            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
-        }
-        .hard-shadow-active:active {
-            transform: translate(4px, 4px);
-            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
-        }
-        .tech-tag {
-            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .tech-tag:hover {
-            transform: scale(1.1) rotate(0deg);
-            box-shadow: 0 0 15px rgba(0,255,194,0.5);
-            z-index: 10;
-        }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            vertical-align: middle;
-        }
+
+        .sticker-tilt { transform: rotate(-2deg); }
+        .sticker-tilt-alt { transform: rotate(2deg); }
     </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#4d4800",
+                        "surface": "#f9f9f9",
+                        "secondary-fixed": "#ffd7f2",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "outline": "#6a7b72",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-dim": "#dadada",
+                        "primary": "#006c50",
+                        "on-background": "#1a1c1c",
+                        "tertiary": "#676000",
+                        "surface-bright": "#f9f9f9",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#36ffc4",
+                        "outline-variant": "#b9cbc1",
+                        "primary-container": "#00ffc2",
+                        "on-primary-container": "#007255",
+                        "on-primary-fixed": "#002116",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#f5e700",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#1f1c00",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "on-surface-variant": "#3a4a43",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-on-surface": "#f1f1f1",
+                        "tertiary-fixed-dim": "#d7ca00",
+                        "inverse-surface": "#2f3131",
+                        "secondary": "#a7009d",
+                        "on-secondary-fixed": "#390035",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-tint": "#006c50",
+                        "on-secondary-fixed-variant": "#83007b",
+                        "tertiary-container": "#f4e500",
+                        "secondary-container": "#d100c5",
+                        "surface-container": "#eeeeee",
+                        "on-tertiary-container": "#6c6500",
+                        "primary-fixed-dim": "#00e1ab",
+                        "background": "#f9f9f9",
+                        "surface-container-highest": "#e2e2e2",
+                        "secondary-fixed-dim": "#ffaced",
+                        "on-surface": "#1a1c1c",
+                        "on-primary-fixed-variant": "#00513c",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#00e1ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "hard-shadow-offset": "6px",
+                        "margin-mobile": "16px",
+                        "border-width-thick": "6px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "border-width": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Anton"],
+                        "body-lg": ["JetBrains Mono"],
+                        "headline-lg": ["Anton"],
+                        "label-bold": ["JetBrains Mono"],
+                        "headline-xl": ["Anton"],
+                        "headline-md": ["Anton"],
+                        "display-lg": ["Anton"]
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body class="grid-paper min-h-screen text-on-surface font-body-md overflow-x-hidden">
-<!-- Side Navigation Shell -->
-<nav class="fixed left-0 top-0 h-full w-64 border-r-border-width border-black bg-surface flex flex-col p-gutter gap-4 z-50 md:flex hidden shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- Sidebar Navigation -->
+<aside class="flex flex-col fixed left-0 top-0 h-full p-4 gap-4 bg-surface border-r-border-width border-on-background w-64 z-50 hidden md:flex shadow-[hard-shadow-offset_0px_0px_0px_rgba(0,0,0,1)]">
 <div class="mb-8">
-<h1 class="font-headline-lg text-headline-lg uppercase text-on-surface">CYBER-NATURE</h1>
-<p class="font-body-md opacity-60">Portfolio Admin v1.0</p>
+<h1 class="font-headline-xl text-headline-xl text-on-surface uppercase leading-none">CYBER-NATURE</h1>
+<p class="text-on-surface-variant font-label-bold text-xs">V1.0.4-STABLE</p>
 </div>
-<div class="flex flex-col gap-3 flex-grow">
-<a class="flex items-center gap-3 p-3 bg-white text-on-surface border-border-width border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all" href="#">
-<span class="material-symbols-outlined">eco</span>
-<span class="font-body-lg text-body-lg">Ecosystem</span>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container border-border-width border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-[-2px] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+<span class="font-label-bold">Ecosystem</span>
 </a>
-<a class="flex items-center gap-3 p-3 bg-white text-on-surface border-border-width border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all" href="#">
-<span class="material-symbols-outlined">psychology</span>
-<span class="font-body-lg text-body-lg">Skill Orchard</span>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-container-high hover:border-border-width hover:border-on-background hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-bold">Skill Orchard</span>
 </a>
-<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container border-border-width border-black translate-x-1 translate-y-1" href="#">
-<span class="material-symbols-outlined">precision_manufacturing</span>
-<span class="font-body-lg text-body-lg">Project Bionics</span>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-container-high hover:border-border-width hover:border-on-background hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span class="font-label-bold">Project Bionics</span>
 </a>
-<a class="flex items-center gap-3 p-3 bg-white text-on-surface border-border-width border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all" href="#">
-<span class="material-symbols-outlined">timeline</span>
-<span class="font-body-lg text-body-lg">Growth Logs</span>
+<a class="flex items-center gap-3 p-3 text-on-surface hover:bg-surface-container-high hover:border-border-width hover:border-on-background hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="font-label-bold">Certificates</span>
 </a>
-<a class="flex items-center gap-3 p-3 bg-white text-on-surface border-border-width border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all" href="#">
-<span class="material-symbols-outlined">settings</span>
-<span class="font-body-lg text-body-lg">Hardware Settings</span>
-</a>
-</div>
-<button class="mt-auto bg-primary text-white border-border-width border-black hard-shadow p-4 font-headline-md hard-shadow-active uppercase tracking-tighter">
-        NEW LOG
-    </button>
-<div class="mt-4 pt-4 border-t border-black/10">
-<a class="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity" href="#">
-<span class="material-symbols-outlined">menu_book</span>
-<span>Documentation</span>
-</a>
-</div>
 </nav>
+<div class="mt-auto flex flex-col gap-4">
+<button class="bg-primary text-on-primary font-headline-md p-3 border-border-width border-on-background shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all uppercase">
+                INITIATE BIONIC SYNC
+            </button>
+<div class="border-t-2 border-on-background pt-4 flex flex-col gap-2">
+<a class="flex items-center gap-2 font-label-bold text-xs uppercase hover:text-secondary" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="terminal">terminal</span> System Logs
+                </a>
+<a class="flex items-center gap-2 font-label-bold text-xs uppercase hover:text-error" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="power_settings_new">power_settings_new</span> Shutdown
+                </a>
+</div>
+</div>
+</aside>
 <!-- Main Content Area -->
-<main class="md:ml-64 min-h-screen">
+<main class="md:ml-64 min-h-screen flex flex-col">
 <!-- Top Navigation -->
-<header class="sticky top-0 w-full h-20 bg-tertiary-fixed border-b-border-width border-black flex justify-between items-center px-margin-desktop z-40">
-<div class="flex items-center gap-4">
-<span class="material-symbols-outlined text-4xl">grid_view</span>
-<h2 class="font-headline-lg text-headline-lg text-on-tertiary-fixed">BIO-ADMIN / ARCHIVE</h2>
-</div>
+<header class="flex justify-between items-center px-margin-desktop py-4 w-full bg-background border-b-border-width border-on-background sticky top-0 z-40 shadow-[hard-shadow-offset_hard-shadow-offset_0px_0px_rgba(0,0,0,1)]">
 <div class="flex items-center gap-6">
-<div class="relative hidden lg:block">
-<input class="bg-white border-border-width border-black px-4 py-2 font-body-md w-64 focus:border-secondary transition-colors" placeholder="QUERY NODES..." type="text"/>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2">search</span>
+<span class="font-display-lg text-headline-lg uppercase text-primary">BIO-ADMIN</span>
+<div class="hidden lg:flex items-center border-border-width border-on-background px-4 py-2 bg-surface">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 font-body-md uppercase w-64 placeholder:opacity-40" placeholder="QUERY DATABASE..." type="text"/>
+</div>
 </div>
 <div class="flex items-center gap-4">
-<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors">notifications</span>
-<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors">settings_input_component</span>
-<div class="w-10 h-10 border-border-width border-black bg-secondary-fixed overflow-hidden">
-<img alt="Cyber-Bird Icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhV6OCYrrDS50zGyOks58thhi9GKQ47J0bmIwFN2ttKKKoyKa9mvh2vown1mdLFnZJgbce-H36pElH6w8LvQdK6sxovQDeMo0Srp1-gEtH2Xvr2EgWnDWmRjOwmQctS273Hqu2mIhZzWmIVzEZSNJqhSbDB258yBlg0xwnSsIluhhA2dHOWSOer6BZ71d9qEqEfbOta9EWE4YeTe4y8IXspv6N3bkOUs3xMUH4q-P9_UvCodm44Nqmewkrkp8Mi3bq5r7bRT4f8VU"/>
-</div>
+<button class="material-symbols-outlined p-2 border-border-width border-on-background hover:bg-primary-container transition-all" data-icon="sensors">sensors</button>
+<button class="material-symbols-outlined p-2 border-border-width border-on-background hover:bg-secondary-container transition-all" data-icon="settings_input_component">settings_input_component</button>
+<div class="w-12 h-12 border-border-width border-on-background overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+<img alt="Bio-Admin Avatar" data-alt="A futuristic close-up portrait of a humanoid cyborg with glowing cyan optical sensors and intricate metallic plating on the face. The background is a stark, high-contrast flat white, emphasizing the neon color accents and industrial tech aesthetic of the design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8pwj9K-lZiFzFFk_tJzbNCmzdtdiCJ0YE6MQFPsFFnJComL-VCT2_99aQQckPR2CFtUwMPMd4UIOuatQKSdLeA6H3hWuxcV-oS4HCAQOw1e5_rseQcaI0ffaRj065iX88_GZVRv1HLZ-8GFZRVXRgwO-QSSivelffOZ1mq2u7TvyL1mephIO7IphC8lIAQK26LatKSwvFugX8GOX-keFMvcC0jm-tB9TaEmqhe98Xq7eW90BKup5eDO5ohK9IJ1AH7RXPQT1D8jI"/>
 </div>
 </div>
 </header>
-<!-- Status Marquee -->
-<div class="bg-on-surface text-primary-fixed py-2 overflow-hidden border-b-border-width border-black">
-<div class="animate-marquee whitespace-nowrap">
-<span class="font-label-bold mx-8">PROJECT STATUS: DEPLOYED // UPDATE DETECTED // PROJECT STATUS: DEPLOYED // UPDATE DETECTED // PROJECT STATUS: DEPLOYED // UPDATE DETECTED // PROJECT STATUS: DEPLOYED // UPDATE DETECTED // </span>
-<span class="font-label-bold mx-8">PROJECT STATUS: DEPLOYED // UPDATE DETECTED // PROJECT STATUS: DEPLOYED // UPDATE DETECTED // PROJECT STATUS: DEPLOYED // UPDATE DETECTED // PROJECT STATUS: DEPLOYED // UPDATE DETECTED // </span>
+<!-- System Status Marquee -->
+<div class="bg-on-background text-primary-fixed-dim py-2 border-b-border-width border-on-background overflow-hidden relative z-10">
+<div class="marquee font-label-bold flex">
+<div class="flex gap-20 px-10">
+<span>SYSTEM STATUS: OPTIMAL</span>
+<span>NEURAL SYNC: 98.4%</span>
+<span>KNOWLEDGE SEEDS PLANTED: 1,024</span>
+<span>ACADEMIC NODES ACTIVE: 42</span>
 </div>
-</div>
-<div class="p-margin-desktop">
-<!-- Header Section -->
-<div class="mb-12 relative">
-<h2 class="font-display-lg text-display-lg uppercase glitch-hover inline-block cursor-default" data-text="PROJECT ARCHIVES">PROJECT ARCHIVES</h2>
-<p class="font-body-lg text-body-lg opacity-80 mt-2">Central Node for Repository Management &amp; Portfolio Syncing</p>
-<img alt="Cyborg Bird Guardian" class="parallax-element absolute -right-12 -top-12 w-48 hidden xl:block pointer-events-none" data-depth="0.15" src="https://lh3.googleusercontent.com/aida/AP1WRLsF9CdZMGXrLXMukuImLY61qR5FJpi2OdvbgtwE9LKomsfSbV9MW03wO1HyUFCJ6ou_IKVtrZiBJJf-x9tCbqAQwkcUNDGTv345L9BlYYsIaQorRKilM2ilHL82ukrHMq-NWc2Bb-7ta8GZM4UbO1Y6h75PA69B4tGVj17K7e1T9VDhBQbOBQ4Wp_rW4_QLCmwwj1ijFmEGghqPjSwpP94ekHEzOJ8WQ09eHJB1tjHcfFpFcmEo6qKwL-w" style="z-index: 10;"/>
-</div>
-<div class="grid grid-cols-12 gap-gutter">
-<!-- Bionic Blueprint Form (Add Project) -->
-<section class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
-<div class="bionic-glass border-border-width border-black p-8 hard-shadow relative">
-<div class="parallax-element absolute -top-4 -left-4 bg-tertiary border-2 border-black px-4 py-1 font-label-bold text-white -rotate-3" data-depth="0.08">
-                        BLUEPRINT_V4
-                    </div>
-<h3 class="font-headline-md text-headline-md mb-6 uppercase border-b-2 border-black pb-2 flex items-center gap-2">
-<span class="material-symbols-outlined">add_circle</span>
-                        INITIALIZE NODE
-                    </h3>
-<div class="flex flex-col gap-6">
-<div class="flex flex-col gap-2">
-<label class="font-label-bold uppercase text-sm">Node Designation (Title)</label>
-<input class="border-border-width border-black p-3 font-body-md focus:ring-0 focus:border-secondary transition-all" placeholder="ENTER PROJECT NAME" type="text"/>
-</div>
-<div class="flex flex-col gap-2">
-<label class="font-label-bold uppercase text-sm">Tech Matrix (Tags)</label>
-<input class="border-border-width border-black p-3 font-body-md focus:ring-0 focus:border-primary transition-all" placeholder="REACT, THREEJS, BIONIC..." type="text"/>
-</div>
-<div class="flex flex-col gap-2">
-<label class="font-label-bold uppercase text-sm">Operational Brief</label>
-<textarea class="border-border-width border-black p-3 font-body-md focus:ring-0 focus:border-secondary-container transition-all" placeholder="DESCRIBE NODE FUNCTIONALITY..." rows="4"></textarea>
-</div>
-<div class="flex flex-col gap-2">
-<label class="font-label-bold uppercase text-sm">Thumbnail Link</label>
-<div class="border-2 border-dashed border-black bg-surface-container p-8 flex flex-col items-center justify-center gap-2 hover:bg-white transition-colors cursor-pointer group">
-<span class="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform">cloud_upload</span>
-<span class="font-label-bold uppercase">Uplink Image</span>
-</div>
-</div>
-<div class="flex gap-4 mt-4">
-<button class="flex-1 bg-primary-container text-on-primary-container border-border-width border-black p-4 font-headline-md uppercase hard-shadow hard-shadow-active">
-                                SAVE NODE
-                            </button>
-<button class="bg-surface-container border-border-width border-black p-4 font-label-bold uppercase hover:bg-error-container transition-colors">
-                                RESET
-                            </button>
+<div class="flex gap-20 px-10">
+<span>SYSTEM STATUS: OPTIMAL</span>
+<span>NEURAL SYNC: 98.4%</span>
+<span>KNOWLEDGE SEEDS PLANTED: 1,024</span>
+<span>ACADEMIC NODES ACTIVE: 42</span>
 </div>
 </div>
 </div>
-<!-- System Connectivity Decor -->
-<div class="border-border-width border-black h-64 relative overflow-hidden bg-white hard-shadow" id="connectivity-container">
-<div class="absolute inset-0 opacity-40 bg-center bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLso194SWMB4nrtb-tZlKrSJmhvI2Mv10c_2FXb3y_olaxc4Ut8jGzBsVZymjGcJpUGFRMyqwMpM_LJVQyfzmNkWESZ3hAF0d7JtiLacFLVGq_7_F_9oFTH_mBA3_WhCJEDfA5Y87It_S07WTmk1Bx20wBoWSa6PKIrmlPOAxrI_kLrwCJwehZEhFEmc_ovf8lemzVWT92WZbzktPLMB5v9s-YH4VCba1mFgeDJvSCMP_EMIS529VufKYec');"></div>
-<canvas class="absolute inset-0 z-10" id="local-data-stream"></canvas>
-<div class="absolute bottom-4 left-4 right-4 bg-black text-primary-fixed p-3 font-label-bold text-xs z-20">
-                        SYSTEM_HEALTH: OPTIMAL<br/>CONNECTIVITY_STRENGTH: 98%
-                    </div>
+<div class="p-margin-desktop flex-grow relative">
+<!-- Knowledge Stats Dashboard -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-12">
+<!-- Cognitive Expansion Card -->
+<div class="bg-surface border-border-width border-on-background p-6 shadow-[hard-shadow-offset_hard-shadow-offset_0px_0px_rgba(0,0,0,1)] relative overflow-hidden group animate-pulse-bionic">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md uppercase">Cognitive Expansion</h3>
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="bolt">bolt</span>
+</div>
+<div class="text-6xl font-display-lg mb-4">84%</div>
+<div class="w-full h-8 border-border-width border-on-background bg-surface-container p-1">
+<div class="h-full bg-primary-container transition-all duration-1000" style="width: 84%"></div>
+</div>
+<div class="mt-2 text-xs font-label-bold uppercase opacity-60">Syncing to next neural level...</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[120px]" data-icon="neurology">neurology</span>
+</div>
+</div>
+<!-- Degrees Synced Card -->
+<div class="bg-tertiary-container border-border-width border-on-background p-6 shadow-[hard-shadow-offset_hard-shadow-offset_0px_0px_rgba(0,0,0,1)] relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md uppercase">Degrees Synced</h3>
+<span class="material-symbols-outlined text-on-tertiary-container text-4xl" data-icon="school">school</span>
+</div>
+<div class="text-6xl font-display-lg mb-4">07</div>
+<div class="flex gap-2">
+<div class="w-6 h-6 border-2 border-on-background bg-on-background"></div>
+<div class="w-6 h-6 border-2 border-on-background bg-on-background"></div>
+<div class="w-6 h-6 border-2 border-on-background bg-on-background"></div>
+<div class="w-6 h-6 border-2 border-on-background bg-surface opacity-40"></div>
+<div class="w-6 h-6 border-2 border-on-background bg-surface opacity-40"></div>
+</div>
+<div class="mt-4 text-xs font-label-bold uppercase text-on-tertiary-container">Ph.D level nearing completion</div>
+</div>
+<!-- Neural Credits Card -->
+<div class="bg-secondary-container border-border-width border-on-background p-6 shadow-[hard-shadow-offset_hard-shadow-offset_0px_0px_rgba(0,0,0,1)] relative overflow-hidden text-white group animate-pulse-bionic">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md uppercase">Neural Credits</h3>
+<span class="material-symbols-outlined text-white text-4xl" data-icon="token">token</span>
+</div>
+<div class="text-6xl font-display-lg mb-4">4.2K</div>
+<div class="flex items-center gap-2">
+<span class="bg-white text-secondary px-2 py-1 font-label-bold text-xs uppercase">LEGENDARY RANK</span>
+</div>
+<div class="absolute top-0 right-0 p-2 parallax-sticker bg-tertiary text-white font-label-bold text-[10px] border border-on-background" style="--rotate: -2deg">TOP 1% SYNCER</div>
 </div>
 </section>
-<!-- Project Nodes Grid -->
-<section class="col-span-12 lg:col-span-8">
-<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
-<!-- Project Card 1 -->
-<div class="node-sway bg-white border-border-width border-black hard-shadow flex flex-col hover:-translate-y-2 transition-transform duration-300">
-<div class="h-48 border-b-border-width border-black relative overflow-hidden">
-<img alt="Project Preview" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida/AP1WRLso194SWMB4nrtb-tZlKrSJmhvI2Mv10c_2FXb3y_olaxc4Ut8jGzBsVZymjGcJpUGFRMyqwMpM_LJVQyfzmNkWESZ3hAF0d7JtiLacFLVGq_7_F_9oFTH_mBA3_WhCJEDfA5Y87It_S07WTmk1Bx20wBoWSa6PKIrmlPOAxrI_kLrwCJwehZEhFEmc_ovf8lemzVWT92WZbzktPLMB5v9s-YH4VCba1mFgeDJvSCMP_EMIS529VufKYec"/>
-<div class="parallax-element absolute top-4 right-4 bg-tertiary-fixed border-2 border-black px-3 py-1 font-label-bold text-sm rotate-2" data-depth="0.05">
-                                DEPLOYED
-                            </div>
-</div>
-<div class="p-6 flex flex-col gap-4">
-<div class="flex justify-between items-start">
-<h4 class="font-headline-md text-headline-md uppercase tracking-tight">ECHO-SYSTEM_V1</h4>
-<span class="material-symbols-outlined text-secondary">memory</span>
-</div>
-<div class="flex flex-wrap gap-2">
-<span class="tech-tag bg-secondary-fixed border border-black px-2 py-1 text-xs font-label-bold uppercase -rotate-1 cursor-pointer">#THREE_JS</span>
-<span class="tech-tag bg-primary-fixed border border-black px-2 py-1 text-xs font-label-bold uppercase rotate-2 cursor-pointer">#SHADERS</span>
-<span class="tech-tag bg-tertiary-fixed border border-black px-2 py-1 text-xs font-label-bold uppercase -rotate-2 cursor-pointer">#R3F</span>
-</div>
-<p class="font-body-md text-sm opacity-80 line-clamp-3">
-                                Real-time audio visualization using procedural growth algorithms. Connects to Spotify API for bionic tree generation.
-                            </p>
-<div class="grid grid-cols-2 gap-4 border-t-2 border-black pt-4 mt-2">
-<div class="flex flex-col">
-<span class="text-[10px] uppercase font-label-bold opacity-50">GitHub Pushes</span>
-<span class="font-headline-md">1.2K</span>
-</div>
-<div class="flex flex-col">
-<span class="text-[10px] uppercase font-label-bold opacity-50">Node Health</span>
-<span class="font-headline-md text-primary">100%</span>
+<!-- Academic Nodes Grid -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline-xl text-headline-xl uppercase tracking-tighter glitch-text transition-colors">Academic Nodes</h2>
+<div class="flex gap-4">
+<button class="bg-surface border-border-width border-on-background px-4 py-2 font-label-bold hover:bg-surface-container-high active:translate-y-1 transition-all">FILTER: ALL</button>
+<button class="bg-surface border-border-width border-on-background px-4 py-2 font-label-bold hover:bg-surface-container-high active:translate-y-1 transition-all">SORT: CHRONO</button>
 </div>
 </div>
-<div class="flex gap-2 mt-4">
-<button class="flex-1 border-2 border-black p-2 font-label-bold uppercase hover:bg-black hover:text-white transition-colors">EDIT ARCHIVE</button>
-<button class="bg-primary border-2 border-black p-2 font-label-bold uppercase text-white hover:bg-primary-container hover:text-on-primary-container transition-colors">VIEW LIVE</button>
-</div>
-</div>
-</div>
-<!-- Project Card 2 -->
-<div class="node-sway bg-white border-border-width border-black hard-shadow flex flex-col hover:-translate-y-2 transition-transform duration-300" style="animation-delay: 1.5s;">
-<div class="h-48 border-b-border-width border-black relative overflow-hidden bg-secondary-fixed-dim">
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8 relative" id="nodes-grid">
+<!-- Node 1 -->
+<div class="node-card bg-surface border-border-width border-on-background flex flex-col md:flex-row shadow-[hard-shadow-offset_hard-shadow-offset_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all group">
+<div class="md:w-1/3 bg-on-background overflow-hidden relative">
+<img alt="CS Degree" class="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAIcuLfhd8V77Ud_KYh7b7dCkOEl0kQm6OpkBqrYXFeYw1Ia7iSjczemNncHVUvj1WCHEjZmzUnf-qGdDbKD-Zsvd3tjNQccTAVQ0IemA_4WfpwS6bTeZBCtT4o14T6FmQAfFpat0C759lLcRCWx3vZbh9Zm-G3WCgHpfCPJWqzJrRlszJH-2acyXU0tpAhGLhjSzV3vhh9zP_JYzWbnd58fy-D8CS-hYyIn_sauRDStHok6YDykLGG9j4f9_LVEPUudLY1Z5RqNg"/>
 <div class="absolute inset-0 flex items-center justify-center">
-<span class="material-symbols-outlined text-6xl opacity-20">biotech</span>
+<span class="material-symbols-outlined text-primary-fixed-dim text-6xl" data-icon="memory">memory</span>
 </div>
-<div class="parallax-element absolute top-4 right-4 bg-secondary-container border-2 border-black px-3 py-1 font-label-bold text-sm -rotate-2 text-white" data-depth="0.05">
-                                IN_PROGRESS
-                            </div>
+<div class="absolute bottom-2 left-2 parallax-sticker bg-primary-container border-2 border-on-background px-2 py-1 text-[10px] font-label-bold uppercase" style="--rotate: -2deg">VERIFIED SYNC</div>
 </div>
-<div class="p-6 flex flex-col gap-4">
-<div class="flex justify-between items-start">
-<h4 class="font-headline-md text-headline-md uppercase tracking-tight">KINETIC_SEED</h4>
-<span class="material-symbols-outlined text-primary">precision_manufacturing</span>
-</div>
-<div class="flex flex-wrap gap-2">
-<span class="tech-tag bg-primary-fixed border border-black px-2 py-1 text-xs font-label-bold uppercase rotate-1 cursor-pointer">#WASM</span>
-<span class="tech-tag bg-tertiary-fixed border border-black px-2 py-1 text-xs font-label-bold uppercase -rotate-1 cursor-pointer">#RUST</span>
-<span class="tech-tag bg-secondary-fixed border border-black px-2 py-1 text-xs font-label-bold uppercase rotate-3 cursor-pointer">#CANVAS</span>
-</div>
-<p class="font-body-md text-sm opacity-80 line-clamp-3">
-                                High-performance botanical simulation engine written in Rust. Compiles to WASM for browser-based forest generation.
-                            </p>
-<div class="grid grid-cols-2 gap-4 border-t-2 border-black pt-4 mt-2">
-<div class="flex flex-col">
-<span class="text-[10px] uppercase font-label-bold opacity-50">GitHub Pushes</span>
-<span class="font-headline-md">432</span>
-</div>
-<div class="flex flex-col">
-<span class="text-[10px] uppercase font-label-bold opacity-50">Node Health</span>
-<span class="font-headline-md text-secondary">78%</span>
+<div class="p-6 md:w-2/3">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-headline-md uppercase">M.Sc Computer Science</h4>
+<div class="bg-tertiary-container border border-on-background w-10 h-10 flex items-center justify-center rotate-12 parallax-sticker" style="--rotate: 12deg">
+<span class="material-symbols-outlined text-sm" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
 </div>
 </div>
-<div class="flex gap-2 mt-4">
-<button class="flex-1 border-2 border-black p-2 font-label-bold uppercase hover:bg-black hover:text-white transition-colors">EDIT ARCHIVE</button>
-<button class="bg-primary border-2 border-black p-2 font-label-bold uppercase text-white hover:bg-primary-container hover:text-on-primary-container transition-colors opacity-50 cursor-not-allowed">OFFLINE</button>
+<p class="text-sm font-label-bold text-on-surface-variant mb-4 uppercase">Cyber-Polytechnic Institute | 2021-2023</p>
+<div class="mb-6">
+<span class="font-label-bold text-xs uppercase mb-1 block">Skill Gain: Bionic Algorithms</span>
+<div class="w-full h-4 border-2 border-on-background bg-surface-container overflow-hidden">
+<div class="h-full bg-secondary transition-all" style="width: 92%"></div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-high border-2 border-on-background border-dashed">
+<span class="font-label-bold text-xs uppercase block mb-1">Neural Log:</span>
+<p class="text-sm">Specialized in recursive bionic networks and decentralized cognitive processing. Successfully synthesized 12 unique algorithmic structures for metabolic computing.</p>
 </div>
 </div>
 </div>
-<!-- Project Card 3 (Bento Style Variation) -->
-<div class="node-sway md:col-span-2 bg-on-surface text-white border-border-width border-black hard-shadow p-8 flex flex-col md:flex-row gap-8 relative overflow-hidden" style="animation-delay: 3s;">
-<div class="md:w-1/3 flex flex-col justify-between z-10">
-<div>
-<div class="bg-primary-fixed text-black inline-block px-3 py-1 font-label-bold text-xs mb-4">LEGACY_MODULE</div>
-<h4 class="font-display-lg text-4xl uppercase mb-2">NEURAL_NEST</h4>
-<p class="font-body-md opacity-70">A generative AI habitat for digital organisms. Mimics avian nesting behaviors through neural networks.</p>
+<!-- Node 2 -->
+<div class="node-card bg-surface border-border-width border-on-background flex flex-col md:flex-row shadow-[hard-shadow-offset_hard-shadow-offset_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all group">
+<div class="md:w-1/3 bg-on-background overflow-hidden relative">
+<img alt="Bionic Design" class="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6a_JjNB6au3z3n1uEK1tIL68U5vLnO4mXZkI96vGa8_7kPOhV_vb6wjxLZ2l3zNy7QXnTnlCSAXbb4UWt7Ur6WXM9RY6nQ7uNU_nAX2Tgsis9KNgiSDLLWa69fHZN-aT4F8XDBJZfWrycSCUI_yFD9XXkalfuwTtQ55GbdpRZvZPdPOitt6MmV9W6TLkrxSZjHEwZd0d7an6yyTP61QVbk2SxOAX58IIg_MG5pTnf_khznpHGtrn6fip280YEbvibt__Qh6FCBvA"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed text-6xl" data-icon="brush">brush</span>
 </div>
-<div class="flex gap-4 mt-6">
-<button class="bg-white text-black px-6 py-2 font-headline-md uppercase hard-shadow hard-shadow-active">RESTORE</button>
-<button class="border-2 border-white px-6 py-2 font-headline-md uppercase hover:bg-white hover:text-black transition-all">GIT_TREE</button>
+<div class="absolute bottom-2 left-2 parallax-sticker bg-secondary-fixed border-2 border-on-background px-2 py-1 text-[10px] font-label-bold uppercase" style="--rotate: 2deg">SYNC COMPLETE</div>
+</div>
+<div class="p-6 md:w-2/3">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-headline-md uppercase">B.Des Interface Synth</h4>
+<div class="bg-primary-container border border-on-background w-10 h-10 flex items-center justify-center -rotate-12 parallax-sticker" style="--rotate: -12deg">
+<span class="material-symbols-outlined text-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
 </div>
 </div>
-<div class="flex-1 bg-surface-variant border-2 border-white/20 relative group overflow-hidden h-48 md:h-auto">
-<img alt="Legacy Preview" class="w-full h-full object-contain p-8 scale-110 group-hover:scale-125 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida/AP1WRLsF9CdZMGXrLXMukuImLY61qR5FJpi2OdvbgtwE9LKomsfSbV9MW03wO1HyUFCJ6ou_IKVtrZiBJJf-x9tCbqAQwkcUNDGTv345L9BlYYsIaQorRKilM2ilHL82ukrHMq-NWc2Bb-7ta8GZM4UbO1Y6h75PA69B4tGVj17K7e1T9VDhBQbOBQ4Wp_rW4_QLCmwwj1ijFmEGghqPjSwpP94ekHEzOJ8WQ09eHJB1tjHcfFpFcmEo6qKwL-w"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-4">
-<span class="font-label-bold text-xs text-primary-fixed">DATA_RESTORE_AVAILABLE: 10.02.24</span>
+<p class="text-sm font-label-bold text-on-surface-variant mb-4 uppercase">Neo-Tokyo Arts Academy | 2017-2021</p>
+<div class="mb-6">
+<span class="font-label-bold text-xs uppercase mb-1 block">Skill Gain: Neuro-Visuals</span>
+<div class="w-full h-4 border-2 border-on-background bg-surface-container overflow-hidden">
+<div class="h-full bg-primary transition-all" style="width: 100%"></div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-high border-2 border-on-background border-dashed">
+<span class="font-label-bold text-xs uppercase block mb-1">Neural Log:</span>
+<p class="text-sm">Explored the boundary between direct neural injection and traditional visual stimuli. Created the "Acid-Nature" design framework adopted by 4 major sectors.</p>
 </div>
 </div>
 </div>
 </div>
 </section>
+<!-- Initiate Education Sync Section -->
+<section class="mb-24">
+<div class="bg-on-background border-border-width border-on-background p-8 relative shadow-[hard-shadow-offset_hard-shadow-offset_0px_0px_rgba(0,108,80,0.4)]">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-primary-fixed-dim animate-pulse" data-icon="terminal">terminal</span>
 </div>
+<h2 class="font-headline-xl text-headline-xl text-white uppercase mb-8 glitch-text transition-colors">Initiate Education Sync</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-primary-fixed-dim uppercase text-xs">Node Title</label>
+<input class="bg-surface-container border-border-width border-on-background p-4 font-body-md focus:border-primary-fixed outline-none" placeholder="E.G. QUANTUM COMPUTING 101" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-bold text-primary-fixed-dim uppercase text-xs">Knowledge Source</label>
+<input class="bg-surface-container border-border-width border-on-background p-4 font-body-md focus:border-secondary-fixed outline-none" placeholder="SELECT NEURAL PROVIDER" type="text"/>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="font-label-bold text-primary-fixed-dim uppercase text-xs">Neural Sync Focus</label>
+<textarea class="bg-surface-container border-border-width border-on-background p-4 font-body-md focus:border-tertiary-fixed outline-none" placeholder="DESCRIBE THE CORE DATA BLOCKS TO BE SYNCED..." rows="3"></textarea>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+<button class="bg-primary-container text-on-primary-container font-headline-md text-headline-md uppercase px-12 py-4 border-border-width border-on-background shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-4">
+                            EXECUTE SYNC <span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</button>
+</div>
+<!-- Cyborg Bird Mascot Sticker -->
+<div class="absolute -top-12 -left-6 md:left-12 parallax-sticker bg-secondary border-border-width border-on-background p-4 flex flex-col items-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-20" style="--rotate: -2deg">
+<span class="material-symbols-outlined text-white text-5xl" data-icon="cruelty_free" style="font-variation-settings: 'FILL' 1;">cruelty_free</span>
+<span class="text-white font-label-bold text-[10px] mt-1">BIO-UNIT-01</span>
+</div>
+</div>
+</section>
+<!-- Digital Tree Illustration / Footer Section -->
+<section class="mt-20 relative min-h-[400px]" id="system-connectivity">
+<canvas id="neural-flow-canvas"></canvas>
+<div class="absolute bottom-0 right-0 w-full max-w-2xl">
+<div class="relative flex flex-col items-end">
+<div class="font-display-lg text-[180px] leading-none text-on-background opacity-10 select-none">ROOTS</div>
+<div class="w-full h-[300px] border-t-border-width-thick border-r-border-width-thick border-on-background flex justify-end items-end p-8 bg-gradient-to-tr from-primary/10 to-transparent">
+<div class="text-right">
+<h2 class="font-headline-xl text-headline-xl uppercase">The Root of Knowledge</h2>
+<p class="font-body-lg text-body-lg max-w-md ml-auto">All bionic expansion begins here. Every node synced strengthens the core ecosystem. System integrity maintained at 100%.</p>
+<div class="mt-6 flex gap-4 justify-end">
+<div class="w-12 h-12 border-border-width border-on-background bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="settings">settings</span>
+</div>
+<div class="w-12 h-12 border-border-width border-on-background bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="share">share</span>
+</div>
+<div class="w-12 h-12 border-border-width border-on-background bg-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="download">download</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 </div>
 </main>
-<!-- Background Canvas Particles -->
-<canvas class="fixed inset-0 pointer-events-none z-0 opacity-20" id="data-canvas"></canvas>
+<!-- Mobile Bottom NavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface border-t-border-width border-on-background flex justify-around p-4 z-50">
+<button class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined" data-icon="eco">eco</span>
+<span class="text-[10px] font-label-bold uppercase">Eco</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-[10px] font-label-bold uppercase">Skills</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span class="text-[10px] font-label-bold uppercase">Bionic</span>
+</button>
+<button class="flex flex-col items-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="text-[10px] font-label-bold uppercase">Cert</span>
+</button>
+</nav>
 <script>
-    // Parallax Effect
-    document.addEventListener('mousemove', (e) => {
-        const parallaxItems = document.querySelectorAll('.parallax-element');
-        const x = (window.innerWidth - e.pageX * 2) / 100;
-        const y = (window.innerHeight - e.pageY * 2) / 100;
+        // 1. Neural Flow Particles
+        const canvas = document.getElementById('neural-flow-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const colors = ['#00ffc2', '#ffd7f2', '#f5e700', '#00e1ab'];
 
-        parallaxItems.forEach(item => {
-            const depth = item.getAttribute('data-depth') || 0.1;
-            const moveX = x * depth * 50;
-            const moveY = y * depth * 50;
-            item.style.transform = `translate3d(${moveX}px, ${moveY}px, 0) rotate(${item.classList.contains('rotate-2') ? '2deg' : item.classList.contains('-rotate-3') ? '-3deg' : '0deg'})`;
-        });
-    });
+        function initParticles() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = 1000;
+        }
 
-    // Global Particle System
-    const canvas = document.getElementById('data-canvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    
-    function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    
-    window.addEventListener('resize', resize);
-    resize();
-    
-    class Particle {
-        constructor() {
-            this.reset();
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.size = Math.random() * 4 + 2;
+                this.speed = Math.random() * 2 + 1;
+                this.opacity = Math.random() * 0.5 + 0.3;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.sinPhase = Math.random() * Math.PI * 2;
+            }
+            update() {
+                this.y -= this.speed;
+                this.x += Math.sin(this.y * 0.01 + this.sinPhase) * 0.5;
+                if (this.y < 0) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+                // Glowing effect
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+            }
         }
-        reset() {
-            this.x = Math.random() * canvas.width;
-            this.y = Math.random() * canvas.height;
-            this.size = Math.random() * 2 + 1;
-            this.speedX = Math.random() * 1 - 0.5;
-            this.speedY = Math.random() * 2 + 1;
-            this.color = Math.random() > 0.5 ? '#00ffc2' : '#a7009d';
-        }
-        update() {
-            this.y += this.speedY;
-            this.x += this.speedX;
-            if (this.y > canvas.height) this.reset();
-        }
-        draw() {
-            ctx.fillStyle = this.color;
-            ctx.fillRect(this.x, this.y, this.size, this.size);
-        }
-    }
-    
-    for (let i = 0; i < 50; i++) {
-        particles.push(new Particle());
-    }
 
-    // Local Data Stream (Section specific)
-    const streamCanvas = document.getElementById('local-data-stream');
-    const sCtx = streamCanvas.getContext('2d');
-    let dataPackets = [];
+        for (let i = 0; i < 40; i++) particles.push(new Particle());
 
-    function resizeStream() {
-        const parent = streamCanvas.parentElement;
-        streamCanvas.width = parent.clientWidth;
-        streamCanvas.height = parent.clientHeight;
-    }
-    window.addEventListener('resize', resizeStream);
-    resizeStream();
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
 
-    class Packet {
-        constructor() {
-            this.reset();
-        }
-        reset() {
-            this.x = Math.random() * streamCanvas.width;
-            this.y = streamCanvas.height + 10;
-            this.size = Math.random() * 4 + 2;
-            this.speed = Math.random() * 1 + 0.5;
-            this.opacity = Math.random() * 0.5 + 0.5;
-            this.color = Math.random() > 0.5 ? '#00ffc2' : '#ffd7f2';
-        }
-        update() {
-            this.y -= this.speed;
-            if (this.y < -10) this.reset();
-        }
-        draw() {
-            sCtx.globalAlpha = this.opacity;
-            sCtx.fillStyle = this.color;
-            sCtx.fillRect(this.x, this.y, this.size, this.size);
-            sCtx.globalAlpha = 1;
-        }
-    }
+        window.addEventListener('resize', initParticles);
+        initParticles();
+        animateParticles();
 
-    for (let i = 0; i < 20; i++) {
-        dataPackets.push(new Packet());
-    }
-    
-    function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-            p.update();
-            p.draw();
+        // 3. Card Entrance (IntersectionObserver)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 150);
+                    cardObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.node-card').forEach(card => cardObserver.observe(card));
+
+        // 4. Sticker Parallax (Mouse move tracking)
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+            
+            document.documentElement.style.setProperty('--mouse-x', x);
+            document.documentElement.style.setProperty('--mouse-y', y);
         });
 
-        sCtx.clearRect(0, 0, streamCanvas.width, streamCanvas.height);
-        dataPackets.forEach(p => {
-            p.update();
-            p.draw();
+        // 6. Existing Interactions + System Status Marquee logic (Handled by CSS animation now)
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => button.classList.add('scale-95'));
+            button.addEventListener('mouseup', () => button.classList.remove('scale-95'));
         });
 
-        requestAnimationFrame(animate);
-    }
-    animate();
-
-    // Form Focus Visual Cues
-    const inputs = document.querySelectorAll('input, textarea');
-    inputs.forEach(input => {
-        input.addEventListener('focus', () => {
-            input.parentElement.style.transform = 'translate(-2px, -2px)';
-            input.parentElement.style.transition = 'transform 0.2s ease-out';
-        });
-        input.addEventListener('blur', () => {
-            input.parentElement.style.transform = 'translate(0, 0)';
-        });
-    });
-</script>
+        const searchInput = document.querySelector('input[type="text"]');
+        if (searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('border-primary-fixed', 'shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('border-primary-fixed', 'shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]');
+            });
+        }
+    </script>
 </body></html>

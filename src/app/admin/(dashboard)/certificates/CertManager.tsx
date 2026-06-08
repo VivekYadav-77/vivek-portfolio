@@ -268,7 +268,7 @@ export default function CertManager({ initialData }: { initialData: ICertificate
                 </div>
               </div>
               <img 
-                src="/neo_brutalism_sticker_icon_a_cyborg_bird._a_mix_of_organic_bird_shapes_and.png" 
+                src="/images/admin/cyborg-bird.png" 
                 alt="Cyborg Bird Sticker" 
                 className="absolute -right-8 -bottom-8 w-48 h-48 opacity-90 group-hover:scale-110 transition-transform pointer-events-none drop-shadow-xl" 
                 onError={(e) => { e.currentTarget.style.display = 'none'; }}

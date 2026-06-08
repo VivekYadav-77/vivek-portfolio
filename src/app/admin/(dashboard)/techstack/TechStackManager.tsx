@@ -243,7 +243,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
           </div>
           {/* Decorative Sticker overlap */}
           <div className="absolute -right-4 -bottom-4 rotate-12 float-animation hidden lg:block">
-            <img alt="Energy Sticker" className="w-32 h-32 opacity-20" src="/neo_brutalism_sticker_icon_a_cyborg_bird._a_mix_of_organic_bird_shapes_and.png" />
+            <img alt="Energy Sticker" className="w-32 h-32 opacity-20" src="/images/admin/cyborg-bird.png" />
           </div>
         </div>
 
@@ -253,7 +253,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
           <img 
             alt="Cyborg Bird Mascot" 
             className="w-48 h-48 drop-shadow-[8px_8px_0px_rgba(0,0,0,1)] hover:scale-105 transition-transform duration-300 relative z-10" 
-            src="/neo_brutalism_sticker_icon_a_cyborg_bird._a_mix_of_organic_bird_shapes_and.png"
+            src="/images/admin/cyborg-bird.png"
             onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
           <div className="mt-4 relative z-10">
@@ -347,7 +347,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
           <img 
             alt="Digital Tech Tree Illustration" 
             className="w-full h-full object-contain object-right-bottom scale-110" 
-            src="/neo_brutalism_illustration_a_stylized_geometric_digital_tree_in_one_corner_of_a.png"
+            src="/images/admin/digital-tree.png"
             onError={(e) => { e.currentTarget.style.display = 'none'; }}
           />
         </div>
