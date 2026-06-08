@@ -12,10 +12,6 @@ export default async function AdminExperiencePage() {
 
   return (
     <div className="animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]">
-      <div className="mb-8 border-b-2 admin-border pb-4">
-        <h1 className="admin-heading-display">Experience</h1>
-        <p className="admin-body-lg text-[var(--color-admin-muted)] mt-2">Manage your work experience timeline.</p>
-      </div>
       <ExperienceManager initialData={serialized} />
     </div>
   );
