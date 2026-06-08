@@ -3,442 +3,465 @@
 <html class="light" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>CYBER-ROOT | Bionic Career Timeline</title>
+<title>SYSTEM CORE CONFIGURATION | CYBER-NATURE</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Anton:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        @keyframes flow {
-            0% { transform: translateY(0) scale(1); opacity: 0; }
-            50% { opacity: 1; }
-            100% { transform: translateY(100px) scale(0.5); opacity: 0; }
-        }
-        .data-packet {
-            animation: flow 3s infinite linear;
-        }
-        .marquee {
-            white-space: nowrap;
-            overflow: hidden;
-            display: inline-block;
-            animation: marquee 20s linear infinite;
-        }
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-    </style>
-<!-- Include Tailwind Config verbatim -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
       tailwind.config = {
         darkMode: "class",
         theme: {
           extend: {
             "colors": {
-                    "on-surface-variant": "#3a4a43",
-                    "secondary": "#a7009d",
-                    "on-background": "#1a1c1c",
-                    "surface-container-lowest": "#ffffff",
-                    "on-tertiary-container": "#6c6500",
-                    "secondary-container": "#d100c5",
-                    "surface-container-low": "#f3f3f3",
-                    "outline": "#6a7b72",
-                    "surface-bright": "#f9f9f9",
-                    "primary-container": "#00ffc2",
-                    "on-tertiary-fixed": "#1f1c00",
-                    "tertiary-container": "#f4e500",
-                    "on-tertiary": "#ffffff",
-                    "tertiary-fixed-dim": "#d7ca00",
-                    "on-surface": "#1a1c1c",
-                    "on-secondary-container": "#fffbff",
-                    "on-tertiary-fixed-variant": "#4d4800",
-                    "on-secondary-fixed-variant": "#83007b",
-                    "inverse-on-surface": "#f1f1f1",
-                    "outline-variant": "#b9cbc1",
-                    "secondary-fixed": "#ffd7f2",
-                    "on-error-container": "#93000a",
-                    "surface-container-highest": "#e2e2e2",
-                    "primary-fixed": "#36ffc4",
-                    "primary": "#006c50",
-                    "on-error": "#ffffff",
-                    "surface": "#f9f9f9",
-                    "inverse-surface": "#2f3131",
-                    "tertiary-fixed": "#f5e700",
-                    "error": "#ba1a1a",
-                    "on-secondary-fixed": "#390035",
-                    "surface-variant": "#e2e2e2",
-                    "surface-tint": "#006c50",
-                    "on-primary-container": "#007255",
-                    "surface-container": "#eeeeee",
-                    "secondary-fixed-dim": "#ffaced",
-                    "on-secondary": "#ffffff",
-                    "on-primary": "#ffffff",
-                    "error-container": "#ffdad6",
-                    "background": "#f9f9f9",
-                    "surface-dim": "#dadada",
-                    "on-primary-fixed": "#002116",
-                    "surface-container-high": "#e8e8e8",
-                    "tertiary": "#676000",
-                    "primary-fixed-dim": "#00e1ab",
-                    "on-primary-fixed-variant": "#00513c",
-                    "inverse-primary": "#00e1ab"
+                "on-tertiary-fixed-variant": "#4d4800",
+                "on-primary-fixed-variant": "#00513c",
+                "secondary-fixed-dim": "#ffaced",
+                "on-tertiary-fixed": "#1f1c00",
+                "inverse-primary": "#00e1ab",
+                "surface-variant": "#e2e2e2",
+                "surface-bright": "#f9f9f9",
+                "surface-container-lowest": "#ffffff",
+                "secondary-container": "#d100c5",
+                "secondary-fixed": "#ffd7f2",
+                "tertiary-fixed": "#f5e700",
+                "on-surface-variant": "#3a4a43",
+                "on-surface": "#1a1c1c",
+                "tertiary-fixed-dim": "#d7ca00",
+                "outline-variant": "#b9cbc1",
+                "primary-fixed": "#36ffc4",
+                "on-tertiary-container": "#6c6500",
+                "surface-container": "#eeeeee",
+                "surface-container-high": "#e8e8e8",
+                "surface": "#f9f9f9",
+                "on-secondary-fixed-variant": "#83007b",
+                "on-error": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "on-secondary": "#ffffff",
+                "inverse-surface": "#2f3131",
+                "on-primary": "#ffffff",
+                "primary-fixed-dim": "#00e1ab",
+                "on-background": "#1a1c1c",
+                "on-secondary-fixed": "#390035",
+                "error-container": "#ffdad6",
+                "primary-container": "#00ffc2",
+                "error": "#ba1a1a",
+                "on-primary-container": "#007255",
+                "on-error-container": "#93000a",
+                "inverse-on-surface": "#f1f1f1",
+                "outline": "#6a7b72",
+                "surface-tint": "#006c50",
+                "surface-container-highest": "#e2e2e2",
+                "on-secondary-container": "#fffbff",
+                "primary": "#006c50",
+                "on-primary-fixed": "#002116",
+                "surface-dim": "#dadada",
+                "tertiary": "#676000",
+                "secondary": "#a7009d",
+                "background": "#f9f9f9",
+                "tertiary-container": "#f4e500",
+                "surface-container-low": "#f3f3f3"
             },
             "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
             },
             "spacing": {
-                    "margin-mobile": "16px",
-                    "margin-desktop": "40px",
-                    "gutter": "24px",
-                    "border-width-thick": "6px",
-                    "hard-shadow-offset": "6px",
-                    "border-width": "4px"
+                "hard-shadow-offset": "6px",
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "margin-desktop": "40px",
+                "border-width-thick": "6px",
+                "border-width": "4px"
             },
             "fontFamily": {
-                    "label-bold": ["JetBrains Mono"],
-                    "headline-md": ["Anton"],
-                    "headline-lg-mobile": ["Anton"],
-                    "display-lg": ["Anton"],
-                    "body-lg": ["JetBrains Mono"],
-                    "headline-xl": ["Anton"],
-                    "headline-lg": ["Anton"],
-                    "body-md": ["JetBrains Mono"]
+                "body-lg": ["JetBrains Mono"],
+                "headline-lg": ["Anton"],
+                "display-lg": ["Anton"],
+                "body-md": ["JetBrains Mono"],
+                "headline-xl": ["Anton"],
+                "headline-md": ["Anton"],
+                "label-bold": ["JetBrains Mono"]
             },
             "fontSize": {
-                    "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}],
-                    "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "400"}],
-                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "400"}],
-                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
-                    "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "500"}],
-                    "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
-                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
-                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                "label-bold": ["14px", {"lineHeight": "1.2", "fontWeight": "700"}]
             }
           },
         },
       }
     </script>
+<style>
+        @keyframes pulse-neon {
+            0%, 100% { box-shadow: 6px 6px 0px 0px rgba(0,0,0,1); }
+            50% { box-shadow: 8px 8px 0px 0px rgba(0, 255, 194, 0.4); }
+        }
+        .pulse-animation {
+            animation: pulse-neon 2s infinite;
+        }
+        .glitch-hover:hover {
+            animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        canvas#data-stream {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+        .neo-input:focus {
+            box-shadow: 4px 4px 0px 0px #00ffc2;
+            outline: none;
+        }
+        .sticker-rotate-left { transform: rotate(-2deg); }
+        .sticker-rotate-right { transform: rotate(1deg); }
+    </style>
 </head>
-<body class="bg-background text-on-background font-body-md overflow-x-hidden">
-<!-- SIDE NAVBAR (Shared Component) -->
-<aside class="fixed h-full left-0 top-0 w-64 border-r-border-width border-on-background bg-surface shadow-[hard-shadow-offset_hard-shadow-offset_0px_0px_rgba(0,0,0,1)] flex flex-col py-spacing-margin-mobile z-50">
-<div class="px-6 mb-8">
-<h1 class="font-headline-md text-headline-md text-secondary uppercase tracking-tighter">CYBER-ROOT</h1>
-<p class="font-label-bold text-[10px] opacity-60">V.2.0.4-NEON</p>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Canvas for Animated Data Stream -->
+<canvas id="data-stream"></canvas>
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r-border-width border-black bg-surface flex flex-col p-gutter gap-4 z-50 hidden md:flex shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg uppercase text-on-surface">CYBER-NATURE</h1>
+<p class="font-label-bold text-label-bold text-outline uppercase tracking-widest">Portfolio Admin v1.0</p>
 </div>
-<nav class="flex-1 space-y-1">
-<a class="text-on-background hover:bg-secondary-container hover:text-on-secondary-container mx-2 my-1 flex items-center p-3 transition-transform hover:translate-x-1 hover:translate-y-1" href="#">
-<span class="material-symbols-outlined mr-3">dashboard</span>
-<span class="font-label-bold">Dashboard</span>
+<nav class="flex flex-col gap-4">
+<a class="flex items-center gap-3 p-3 bg-white text-on-surface border-border-width border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all group" href="#">
+<span class="material-symbols-outlined">eco</span>
+<span class="font-label-bold">Ecosystem</span>
 </a>
-<a class="bg-primary-container text-on-primary-container border-border-width border-on-background translate-x-1 translate-y-1 shadow-none mx-2 my-1 flex items-center p-3" href="#">
-<span class="material-symbols-outlined mr-3">hub</span>
-<span class="font-label-bold">Neural Roots</span>
+<a class="flex items-center gap-3 p-3 bg-white text-on-surface border-border-width border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-bold">Skill Orchard</span>
 </a>
-<a class="text-on-background hover:bg-secondary-container hover:text-on-secondary-container mx-2 my-1 flex items-center p-3 transition-transform hover:translate-x-1 hover:translate-y-1" href="#">
-<span class="material-symbols-outlined mr-3">potted_plant</span>
-<span class="font-label-bold">Flora Bionics</span>
+<a class="flex items-center gap-3 p-3 bg-white text-on-surface border-border-width border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+<span class="font-label-bold">Project Bionics</span>
 </a>
-<a class="text-on-background hover:bg-secondary-container hover:text-on-secondary-container mx-2 my-1 flex items-center p-3 transition-transform hover:translate-x-1 hover:translate-y-1" href="#">
-<span class="material-symbols-outlined mr-3">assignment</span>
+<a class="flex items-center gap-3 p-3 bg-white text-on-surface border-border-width border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all" href="#">
+<span class="material-symbols-outlined">timeline</span>
 <span class="font-label-bold">Growth Logs</span>
 </a>
-<a class="text-on-background hover:bg-secondary-container hover:text-on-secondary-container mx-2 my-1 flex items-center p-3 transition-transform hover:translate-x-1 hover:translate-y-1" href="#">
-<span class="material-symbols-outlined mr-3">settings</span>
-<span class="font-label-bold">System Core</span>
+<!-- Active State: Hardware Settings (System Core) -->
+<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container border-border-width border-black translate-x-1 translate-y-1 shadow-none" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-bold">Hardware Settings</span>
 </a>
 </nav>
-<div class="px-4 mt-auto">
-<button class="w-full bg-primary-container border-border-width border-on-background py-3 font-headline-md text-on-primary-container shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-                SYNC NODE
+<div class="mt-auto pt-8">
+<button class="w-full bg-secondary-container text-on-secondary-container font-headline-md text-headline-md p-4 border-border-width border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none active:scale-95 transition-all">
+                NEW LOG
             </button>
-<div class="mt-4 flex items-center p-3 text-on-background opacity-70 hover:opacity-100 cursor-pointer transition-opacity">
-<span class="material-symbols-outlined mr-3">logout</span>
-<span class="font-label-bold">Logout</span>
-</div>
 </div>
 </aside>
-<!-- TOP NAVBAR (Shared Component) -->
-<header class="fixed top-0 right-0 left-64 border-b-border-width border-on-background bg-tertiary-container flex justify-between items-center px-gutter h-20 z-40 shadow-[0px_hard-shadow-offset_0px_0px_rgba(0,0,0,1)]">
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-16rem)] border-b-border-width border-black bg-tertiary-fixed h-20 flex justify-between items-center px-margin-desktop z-40">
 <div class="flex items-center gap-4">
-<span class="material-symbols-outlined text-3xl">menu_open</span>
-<span class="font-headline-md text-headline-md text-on-tertiary-container uppercase">BIO-ADMIN / EXPERIENCE</span>
+<span class="font-headline-lg text-headline-lg text-on-tertiary-fixed uppercase">BIO-ADMIN</span>
+<div class="hidden lg:flex items-center gap-2 bg-white px-3 py-1 border-2 border-black font-label-bold text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                CORE_STABLE_v1.0.4
+            </div>
 </div>
 <div class="flex items-center gap-6">
-<div class="relative hidden lg:block">
-<input class="bg-surface border-border-width border-on-background px-4 py-2 w-64 font-label-bold focus:ring-0 focus:border-primary" placeholder="QUERY DATABASE..." type="text"/>
-<span class="material-symbols-outlined absolute right-3 top-2.5">search</span>
+<div class="relative hidden sm:block">
+<input class="bg-white border-2 border-black px-4 py-2 font-body-md focus:ring-0 focus:border-primary-container w-64" placeholder="QUERY SYSTEM..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2">search</span>
 </div>
 <div class="flex gap-4">
-<span class="material-symbols-outlined cursor-pointer hover:bg-primary-container p-2 transition-colors">bolt</span>
-<span class="material-symbols-outlined cursor-pointer hover:bg-primary-container p-2 transition-colors">wifi_tethering</span>
-<div class="relative">
-<span class="material-symbols-outlined cursor-pointer hover:bg-primary-container p-2 transition-colors">notifications</span>
-<div class="absolute top-0 right-0 w-3 h-3 bg-secondary border border-on-background"></div>
+<span class="material-symbols-outlined text-on-tertiary-fixed cursor-pointer hover:scale-110 transition-transform">notifications</span>
+<span class="material-symbols-outlined text-on-tertiary-fixed cursor-pointer hover:scale-110 transition-transform">settings_input_component</span>
+<div class="w-10 h-10 border-2 border-black bg-white flex items-center justify-center overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLsF9CdZMGXrLXMukuImLY61qR5FJpi2OdvbgtwE9LKomsfSbV9MW03wO1HyUFCJ6ou_IKVtrZiBJJf-x9tCbqAQwkcUNDGTv345L9BlYYsIaQorRKilM2ilHL82ukrHMq-NWc2Bb-7ta8GZM4UbO1Y6h75PA69B4tGVj17K7e1T9VDhBQbOBQ4Wp_rW4_QLCmwwj1ijFmEGghqPjSwpP94ekHEzOJ8WQ09eHJB1tjHcfFpFcmEo6qKwL-w"/>
 </div>
-</div>
-<div class="w-10 h-10 border-border-width border-on-background overflow-hidden bg-white">
-<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3ZXolu9XrsA0DZW2kudG7JVDS6CactvZK35wYsjfuW2MobBlQwCOTntV2ytP65aylpCB0XkqVW5uwHyofY_fUZDN4mxnPWaWUE3E6ApI5FwExDTqVA4bta6rAo_LLPL3BCi47QF-hKqKC1Gw4bF6P5modqk_9hkN9gTI_3AmtaLUGfhCejPBL2O9BbAN7tBiyzderkPnZL_UO5B-FBoZlOZ0sE5-iXuVp20XWdv3655xo2cZ9bn44p_uNBEOPh498jVysgzr4_4s"/>
 </div>
 </div>
 </header>
-<!-- MAIN CONTENT AREA -->
-<main class="ml-64 pt-28 pb-40 px-gutter min-h-screen relative">
-<!-- LATEST DEPLOYMENTS MARQUEE -->
-<div class="w-full bg-secondary text-white py-2 border-y-border-width border-on-background mb-8 overflow-hidden">
-<div class="marquee font-label-bold text-sm tracking-widest">
-                SYSTEM UPDATE COMPLETED /// LATEST DEPLOYMENT: NEURAL-ROUTING V.4.2 /// ACTIVE UPTIME: 99.9% /// NEW NODE DISCOVERED IN SECTOR 7G /// CONNECTING TO BIO-HUB /// 
-                SYSTEM UPDATE COMPLETED /// LATEST DEPLOYMENT: NEURAL-ROUTING V.4.2 /// ACTIVE UPTIME: 99.9% /// NEW NODE DISCOVERED IN SECTOR 7G /// CONNECTING TO BIO-HUB /// 
-            </div>
+<!-- Main Content Area -->
+<main class="relative pt-32 pb-margin-desktop px-margin-mobile md:px-margin-desktop md:ml-64 z-10">
+<!-- Header Section -->
+<div class="mb-12">
+<h2 class="font-display-lg text-headline-xl md:text-display-lg uppercase leading-none glitch-hover inline-block">SYSTEM CORE CONFIGURATION</h2>
+<p class="font-body-lg text-body-lg mt-2 text-outline max-w-2xl">Manage global bionic parameters and neural context to ensure the cyber-natural interface remains optimized.</p>
 </div>
-<!-- BIONIC CAREER TIMELINE HEADER -->
-<section class="grid grid-cols-12 gap-gutter mb-12">
-<div class="col-span-8 bg-surface border-border-width border-on-background p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-<h2 class="font-display-lg text-headline-xl uppercase leading-none mb-4">CAREER INFRASTRUCTURE</h2>
-<p class="font-body-lg text-on-surface-variant max-w-2xl">
-                    Mapping the growth cycles and neural expansions of the professional matrix. Each node represents a successful bio-integration and architectural deployment.
-                </p>
-<div class="mt-8 flex gap-4">
-<button class="bg-primary-container border-border-width border-on-background px-6 py-3 font-headline-md shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all uppercase">
-                        Generate Report
-                    </button>
-<button class="bg-tertiary-container border-border-width border-on-background px-6 py-3 font-headline-md shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all uppercase flex items-center gap-2">
-<span class="material-symbols-outlined">add</span> New Node
-                    </button>
+<!-- Top Metrics Bar (System Integrity) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-12">
+<div class="bg-white border-border-width border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:bg-primary-container transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-4xl">sensors</span>
+<span class="bg-primary text-white px-2 py-1 text-xs font-label-bold uppercase">LIVE</span>
+</div>
+<h4 class="font-label-bold text-sm text-outline uppercase mb-1">Core Uptime</h4>
+<p class="font-headline-md text-headline-md group-hover:scale-110 transition-transform origin-left">99.982%</p>
+<div class="mt-4 h-2 bg-surface-container border-2 border-black">
+<div class="h-full bg-primary w-[99%]"></div>
 </div>
 </div>
-<!-- UPTIME DASHBOARD -->
-<div class="col-span-4 bg-tertiary border-border-width border-on-background p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between">
-<div class="flex justify-between items-start">
-<span class="font-label-bold text-on-tertiary uppercase">Professional Uptime</span>
-<span class="material-symbols-outlined text-on-tertiary text-4xl" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<div class="bg-white border-border-width border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:bg-tertiary-fixed transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-4xl">sync_saved_locally</span>
+<span class="bg-tertiary text-white px-2 py-1 text-xs font-label-bold uppercase">STABLE</span>
+</div>
+<h4 class="font-label-bold text-sm text-outline uppercase mb-1">Global Sync Status</h4>
+<p class="font-headline-md text-headline-md group-hover:scale-110 transition-transform origin-left">SYNCHRONIZED</p>
+<div class="mt-4 flex gap-1">
+<div class="h-4 w-1 bg-tertiary animate-bounce [animation-delay:-0.1s]"></div>
+<div class="h-4 w-1 bg-tertiary animate-bounce [animation-delay:-0.3s]"></div>
+<div class="h-4 w-1 bg-tertiary animate-bounce [animation-delay:-0.5s]"></div>
+</div>
+</div>
+<div class="bg-white border-border-width border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:bg-secondary-fixed transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-4xl">memory</span>
+<span class="bg-secondary text-white px-2 py-1 text-xs font-label-bold uppercase">LOAD_HIGH</span>
+</div>
+<h4 class="font-label-bold text-sm text-outline uppercase mb-1">Neural Cache Usage</h4>
+<p class="font-headline-md text-headline-md group-hover:scale-110 transition-transform origin-left">14.2 TB / 20 TB</p>
+<div class="mt-4 h-2 bg-surface-container border-2 border-black">
+<div class="h-full bg-secondary w-[71%]"></div>
+</div>
+</div>
+</div>
+<!-- Config Nodes (Forms) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+<!-- Owner Identity Node -->
+<section class="bg-surface-container border-border-width border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative">
+<div class="absolute -top-4 -left-4 bg-tertiary-fixed border-2 border-black px-4 py-1 font-headline-md text-headline-md sticker-rotate-left">
+                    IDENTITY_NODE
+                </div>
+<div class="space-y-6 mt-6">
+<div>
+<label class="block font-label-bold uppercase text-sm mb-2">Primary Entity Name</label>
+<input class="w-full bg-white/50 backdrop-blur-sm border-border-width border-black p-3 font-body-lg neo-input" type="text" value="CYBER_BIRD_OPERATOR"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-bold uppercase text-sm mb-2">Role Protocol</label>
+<input class="w-full bg-white/50 backdrop-blur-sm border-border-width border-black p-3 font-body-lg neo-input" type="text" value="SYSTEM_ARCHITECT"/>
+</div>
+<div>
+<label class="block font-label-bold uppercase text-sm mb-2">Base Coordinates</label>
+<input class="w-full bg-white/50 backdrop-blur-sm border-border-width border-black p-3 font-body-lg neo-input" type="text" value="NEO_TOKYO_HUB"/>
+</div>
+</div>
+<div>
+<label class="block font-label-bold uppercase text-sm mb-2">Comms Channel (Email)</label>
+<input class="w-full bg-white/50 backdrop-blur-sm border-border-width border-black p-3 font-body-lg neo-input" type="email" value="admin@cyber-nature.net"/>
+</div>
+</div>
+</section>
+<!-- Digital Presence Node -->
+<section class="bg-surface-container border-border-width border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+<div class="absolute -top-4 -right-4 bg-secondary-container text-white border-2 border-black px-4 py-1 font-headline-md text-headline-md sticker-rotate-right">
+                    PRESENCE_NODE
+                </div>
+<div class="space-y-6 mt-6">
+<div class="flex items-center gap-4">
+<div class="w-24 h-24 border-border-width border-black bg-white p-1 relative">
+<img alt="Avatar Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLsF9CdZMGXrLXMukuImLY61qR5FJpi2OdvbgtwE9LKomsfSbV9MW03wO1HyUFCJ6ou_IKVtrZiBJJf-x9tCbqAQwkcUNDGTv345L9BlYYsIaQorRKilM2ilHL82ukrHMq-NWc2Bb-7ta8GZM4UbO1Y6h75PA69B4tGVj17K7e1T9VDhBQbOBQ4Wp_rW4_QLCmwwj1ijFmEGghqPjSwpP94ekHEzOJ8WQ09eHJB1tjHcfFpFcmEo6qKwL-w"/>
+<button class="absolute -bottom-2 -right-2 bg-primary border-2 border-black p-1 text-white hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md">AVATAR_UPLOAD</h4>
+<p class="text-xs font-label-bold text-outline">ENCODING: PNG/JPG | 1024x1024</p>
+</div>
 </div>
 <div class="space-y-4">
-<div class="flex justify-between items-end">
-<span class="font-label-bold text-white opacity-80">Years in Field</span>
-<span class="font-headline-md text-4xl text-white">12.5</span>
+<div class="flex items-center gap-4 group">
+<div class="flex-grow">
+<label class="block font-label-bold uppercase text-sm mb-1">GitHub Repository</label>
+<input class="w-full bg-white border-border-width border-black p-3 font-body-lg neo-input" type="text" value="github.com/cybernature-core"/>
 </div>
-<div class="flex justify-between items-end">
-<span class="font-label-bold text-white opacity-80">Projects Deployed</span>
-<span class="font-headline-md text-4xl text-white">84</span>
+<span class="mt-6 flex items-center gap-1 bg-primary-container border-2 border-black px-2 py-1 text-xs font-label-bold">
+<span class="material-symbols-outlined text-xs">verified</span>
+                                ACTIVE
+                            </span>
 </div>
-<div class="flex justify-between items-end">
-<span class="font-label-bold text-white opacity-80">Tech Versatility</span>
-<span class="font-headline-md text-4xl text-white">98%</span>
+<div class="flex items-center gap-4 group">
+<div class="flex-grow">
+<label class="block font-label-bold uppercase text-sm mb-1">LinkedIn Uplink</label>
+<input class="w-full bg-white border-border-width border-black p-3 font-body-lg neo-input" placeholder="NOT_CONNECTED" type="text"/>
 </div>
-</div>
-<div class="h-2 bg-on-tertiary-fixed-variant mt-4 relative border-2 border-on-background">
-<div class="absolute top-0 left-0 h-full bg-primary-container" style="width: 98%;"></div>
-</div>
-</div>
-</section>
-<!-- NEURAL CAREER NODES (VERTICAL TIMELINE) -->
-<section class="relative pl-12 border-l-border-width-thick border-on-background space-y-12 pb-24">
-<!-- BIORREC-01 MASCOT -->
-<div class="absolute -left-24 top-0 w-32 h-32 z-20 pointer-events-none transform -rotate-12">
-<div class="bg-primary-container border-border-width border-on-background p-2 rounded-xl shadow-lg relative">
-<img class="w-full h-full object-contain" data-alt="A highly detailed 3D bionic bird named Bird_07, blending vibrant organic feathers in teal and magenta with intricate mechanical cybernetic parts. The bird has a glowing digital lens for an eye and is perched on a thick black architectural border. The lighting is sharp and cinematic, matching a neo-brutalist high-contrast aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtCjssk11mrAnuDILEZpJ88-5gZ-5QzpTEvfRJa5TsjyNEZwojaWEF19BbBIUnV424rpwSb8KGi4ulfzZwNn8Hmb_yL07l8RInJVjJGjQWQGZRCUyZPJYR__PUR6w6CH96VYlRff5hniD6Z7_46I6T780D8vtlyVVxvT1irZqGBfIzNeVzLNnDp7Wx5NKYaT04xeclIOObgrqa6KIAhSz5GMXNdNsAs7cIGaz9mPBw8vaNojTg1hwSK5UkPjbn2dYRQc5oMixUMxw"/>
-<div class="absolute -top-4 -right-4 bg-secondary text-white font-label-bold px-2 py-1 text-[10px] border-2 border-on-background">BIONIC RECRUITER</div>
-</div>
-</div>
-<!-- NODE 1 -->
-<div class="relative group">
-<!-- Timeline Dot -->
-<div class="absolute -left-[62px] top-6 w-12 h-12 bg-on-background border-4 border-primary-container rounded-full z-10 flex items-center justify-center">
-<span class="material-symbols-outlined text-primary-container">database</span>
-</div>
-<!-- Content Card -->
-<div class="bg-surface/60 backdrop-blur-md border-border-width border-on-background p-8 shadow-[12px_12px_0px_0px_rgba(167,0,157,1)] transition-all hover:translate-x-2">
-<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
-<div>
-<div class="flex items-center gap-3 mb-2">
-<span class="bg-primary-container text-on-background font-label-bold px-3 py-1 border-2 border-on-background uppercase text-xs">Active</span>
-<span class="font-label-bold text-secondary">2021 — PRESENT</span>
-</div>
-<h3 class="font-headline-lg text-headline-lg uppercase">Lead Neural Architect</h3>
-<p class="font-headline-md text-primary">CYBER-ROOT ECOSYSTEMS</p>
-</div>
-<div class="mt-4 md:mt-0 flex gap-4">
-<button class="bg-white border-border-width border-on-background px-4 py-2 font-label-bold hover:bg-primary-container transition-all">VIEW LOGS</button>
-<button class="bg-white border-border-width border-on-background px-4 py-2 font-label-bold hover:bg-secondary-container hover:text-white transition-all">CASE STUDY</button>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<div class="p-4 border-2 border-on-background bg-surface-container-low">
-<span class="font-label-bold block mb-2 opacity-60">MISSION SCOPE</span>
-<p class="font-body-md">Architecting high-density neural interfaces for planetary-scale reforestation protocols.</p>
-</div>
-<div class="p-4 border-2 border-on-background bg-surface-container-low">
-<span class="font-label-bold block mb-2 opacity-60">PERFORMANCE METRICS</span>
-<ul class="text-sm font-label-bold space-y-1">
-<li class="flex justify-between"><span>TEAM SIZE:</span> <span class="text-secondary">42 UNIT</span></li>
-<li class="flex justify-between"><span>COMPLEXITY:</span> <span class="text-secondary">LEVEL 9</span></li>
-<li class="flex justify-between"><span>STABILITY:</span> <span class="text-secondary">99.98%</span></li>
-</ul>
-</div>
-<div class="p-4 border-2 border-on-background bg-surface-container-low">
-<span class="font-label-bold block mb-2 opacity-60">TECH STACK</span>
-<div class="flex flex-wrap gap-2">
-<span class="bg-tertiary-container px-2 py-0.5 border border-on-background text-[10px] font-bold">NEURAL-CSS</span>
-<span class="bg-tertiary-container px-2 py-0.5 border border-on-background text-[10px] font-bold">BIONIC-JS</span>
-<span class="bg-tertiary-container px-2 py-0.5 border border-on-background text-[10px] font-bold">ROOT-OS</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- NODE 2 -->
-<div class="relative group">
-<div class="absolute -left-[62px] top-6 w-12 h-12 bg-on-background border-4 border-tertiary-container rounded-full z-10 flex items-center justify-center">
-<span class="material-symbols-outlined text-tertiary-container">memory</span>
-</div>
-<div class="bg-surface/60 backdrop-blur-md border-border-width border-on-background p-8 shadow-[12px_12px_0px_0px_rgba(103,96,0,1)] transition-all hover:translate-x-2">
-<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
-<div>
-<div class="flex items-center gap-3 mb-2">
-<span class="bg-surface-variant text-on-background font-label-bold px-3 py-1 border-2 border-on-background uppercase text-xs">Verified</span>
-<span class="font-label-bold text-secondary">2018 — 2021</span>
-</div>
-<h3 class="font-headline-lg text-headline-lg uppercase">System Core Developer</h3>
-<p class="font-headline-md text-primary">NEURAL-NODE INDUSTRIES</p>
-</div>
-<div class="mt-4 md:mt-0 flex gap-4">
-<button class="bg-white border-border-width border-on-background px-4 py-2 font-label-bold hover:bg-primary-container transition-all">VIEW LOGS</button>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<div class="p-4 border-2 border-on-background bg-surface-container-low">
-<span class="font-label-bold block mb-2 opacity-60">MISSION SCOPE</span>
-<p class="font-body-md">Hardened kernel development for decentralized bio-sensory arrays in urban sectors.</p>
-</div>
-<div class="p-4 border-2 border-on-background bg-surface-container-low">
-<span class="font-label-bold block mb-2 opacity-60">PERFORMANCE METRICS</span>
-<ul class="text-sm font-label-bold space-y-1">
-<li class="flex justify-between"><span>TEAM SIZE:</span> <span class="text-secondary">15 UNIT</span></li>
-<li class="flex justify-between"><span>COMPLEXITY:</span> <span class="text-secondary">LEVEL 7</span></li>
-<li class="flex justify-between"><span>STABILITY:</span> <span class="text-secondary">98.40%</span></li>
-</ul>
-</div>
-<div class="p-4 border-2 border-on-background bg-surface-container-low">
-<span class="font-label-bold block mb-2 opacity-60">TECH STACK</span>
-<div class="flex flex-wrap gap-2">
-<span class="bg-tertiary-container px-2 py-0.5 border border-on-background text-[10px] font-bold">C++ BIO</span>
-<span class="bg-tertiary-container px-2 py-0.5 border border-on-background text-[10px] font-bold">KERNEL-X</span>
-<span class="bg-tertiary-container px-2 py-0.5 border border-on-background text-[10px] font-bold">NODE-SH</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- NODE 3 -->
-<div class="relative group opacity-80 hover:opacity-100 transition-opacity">
-<div class="absolute -left-[62px] top-6 w-12 h-12 bg-on-background border-4 border-outline rounded-full z-10 flex items-center justify-center">
-<span class="material-symbols-outlined text-outline">schema</span>
-</div>
-<div class="bg-surface/60 backdrop-blur-md border-border-width border-on-background p-8 shadow-[12px_12px_0px_0px_rgba(106,123,114,1)] transition-all hover:translate-x-2">
-<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
-<div>
-<div class="flex items-center gap-3 mb-2">
-<span class="bg-surface-variant text-on-background font-label-bold px-3 py-1 border-2 border-on-background uppercase text-xs">Archived</span>
-<span class="font-label-bold text-secondary">2015 — 2018</span>
-</div>
-<h3 class="font-headline-lg text-headline-lg uppercase">Bionic Interface Designer</h3>
-<p class="font-headline-md text-primary">GREEN-WIRE LABS</p>
-</div>
-<div class="mt-4 md:mt-0 flex gap-4">
-<button class="bg-white border-border-width border-on-background px-4 py-2 font-label-bold hover:bg-primary-container transition-all">VIEW LOGS</button>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<div class="p-4 border-2 border-on-background bg-surface-container-low">
-<span class="font-label-bold block mb-2 opacity-60">MISSION SCOPE</span>
-<p class="font-body-md">UI/UX engineering for cybernetic limb control systems and tactile feedback loops.</p>
-</div>
-<div class="p-4 border-2 border-on-background bg-surface-container-low">
-<span class="font-label-bold block mb-2 opacity-60">PERFORMANCE METRICS</span>
-<ul class="text-sm font-label-bold space-y-1">
-<li class="flex justify-between"><span>TEAM SIZE:</span> <span class="text-secondary">8 UNIT</span></li>
-<li class="flex justify-between"><span>COMPLEXITY:</span> <span class="text-secondary">LEVEL 5</span></li>
-<li class="flex justify-between"><span>STABILITY:</span> <span class="text-secondary">95.00%</span></li>
-</ul>
-</div>
-<div class="p-4 border-2 border-on-background bg-surface-container-low">
-<span class="font-label-bold block mb-2 opacity-60">TECH STACK</span>
-<div class="flex flex-wrap gap-2">
-<span class="bg-tertiary-container px-2 py-0.5 border border-on-background text-[10px] font-bold">BIONIC-UI</span>
-<span class="bg-tertiary-container px-2 py-0.5 border border-on-background text-[10px] font-bold">PROTO-WIRE</span>
-</div>
-</div>
+<span class="mt-6 flex items-center gap-1 bg-error-container border-2 border-black px-2 py-1 text-xs font-label-bold">
+<span class="material-symbols-outlined text-xs">warning</span>
+                                PENDING
+                            </span>
 </div>
 </div>
 </div>
 </section>
-<!-- ACTIVE NEURAL FLOW FOOTER -->
-<section class="absolute bottom-0 right-0 w-[400px] h-[300px] z-10 pointer-events-none">
-<div class="relative w-full h-full">
-<!-- Data Packets -->
-<div class="data-packet absolute left-10 top-0 w-4 h-4 bg-primary-container border-2 border-on-background"></div>
-<div class="data-packet absolute left-20 top-20 w-3 h-3 bg-secondary border-2 border-on-background" style="animation-delay: 1s;"></div>
-<div class="data-packet absolute left-40 top-10 w-5 h-5 bg-tertiary-container border-2 border-on-background" style="animation-delay: 2s;"></div>
-<!-- Digital Tree Sticker -->
-<img class="absolute bottom-0 right-0 w-full h-full object-contain object-right-bottom opacity-40" data-alt="A stylized neo-brutalist digital tree illustration sitting in the bottom right corner of the UI. The tree is composed of geometric blocks and circuit line patterns, featuring vibrant green and yellow leaves that look like glowing data clusters. Thick black outlines define its structure against a light gray background, with subtle glowing particles rising from its base." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9kabR96_tKhFrqW6AAFyulqKPaVnrX4oSIqsDiE3-Qetj2UprWFVIz7A7QwIZwAZROM8qcEYsu0RRYG-5pKvM7Glj-Op8Llmo5BxMFLlG9zJ4q42qZH_G63xen-JsTlA-2FPw2BlFluVeQTyEPCMkcNL6zX6PFw6gM8t-gzEsxmbVTkUhZr06PrlslVLE_ptteH-A1GYnEmGdShYEo74YldIqJR10aX21-ciKHpr44UMmLzVMOEuZtkXP9nY5lYqwMMRd9eTb8GQ"/>
+<!-- AI Core Node (Full width) -->
+<section class="lg:col-span-2 bg-white border-border-width border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary-container border-2 border-black px-6 py-1 font-headline-md text-headline-md">
+                    NEURAL_CORE_CONFIG
+                </div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-6">
+<div class="md:col-span-2">
+<label class="block font-label-bold uppercase text-sm mb-2">Neural Training Data (System Prompt)</label>
+<textarea class="w-full h-64 bg-surface-container-low border-border-width border-black p-4 font-body-md neo-input resize-none" placeholder="INSERT ARCHITECTURAL DIRECTIVES...">You are the core intelligence for the Cyber-Nature portfolio. Your primary mission is to present complex bionic projects with brutalist precision and organic flow. Emphasize sustainability through technology...</textarea>
+</div>
+<div class="flex flex-col gap-6">
+<div>
+<label class="block font-label-bold uppercase text-sm mb-2">Cognitive Blueprint (PDF)</label>
+<div class="border-4 border-dashed border-black p-8 flex flex-col items-center justify-center bg-surface-variant hover:bg-primary-container transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-4xl mb-2 group-hover:scale-125 transition-transform">upload_file</span>
+<p class="font-label-bold text-center">UPLOAD_SCHEMA.PDF</p>
+<p class="text-[10px] text-outline mt-2 text-center">MAX_CAPACITY: 15MB</p>
+</div>
+</div>
+<div class="bg-tertiary-fixed border-2 border-black p-4">
+<h5 class="font-label-bold text-xs mb-2">SYSTEM NOTES:</h5>
+<p class="text-xs leading-relaxed italic">Updating the neural training data will restart the AI context for all public-facing interfaces. Procedural generation might fluctuate during the sync phase.</p>
+</div>
+</div>
 </div>
 </section>
-</main>
-<!-- FOOTER (Shared Component) -->
-<footer class="absolute bottom-0 right-0 left-64 border-t-border-width border-on-background p-spacing-margin-mobile bg-secondary-container flex justify-between items-center w-full z-30">
+</div>
+<!-- Footer / Commit Actions -->
+<div class="flex flex-col md:flex-row items-center justify-between gap-8 border-t-border-width border-black pt-12 relative">
+<!-- Digital Tree Mascot Positioning -->
+<div class="flex items-end gap-4">
+<div class="w-32 h-32 relative">
+<img alt="Digital Tree Mascot" class="w-full h-full object-contain filter drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]" src="https://lh3.googleusercontent.com/aida/AP1WRLso194SWMB4nrtb-tZlKrSJmhvI2Mv10c_2FXb3y_olaxc4Ut8jGzBsVZymjGcJpUGFRMyqwMpM_LJVQyfzmNkWESZ3hAF0d7JtiLacFLVGq_7_F_9oFTH_mBA3_WhCJEDfA5Y87It_S07WTmk1Bx20wBoWSa6PKIrmlPOAxrI_kLrwCJwehZEhFEmc_ovf8lemzVWT92WZbzktPLMB5v9s-YH4VCba1mFgeDJvSCMP_EMIS529VufKYec"/>
+</div>
+<div class="hidden md:block">
+<p class="font-label-bold text-outline text-xs uppercase tracking-tighter">DATA STREAMING FROM ROOT_SYSTEM</p>
+<div class="flex gap-1 mt-1">
+<div class="w-2 h-2 bg-primary"></div>
+<div class="w-2 h-2 bg-primary opacity-50"></div>
+<div class="w-2 h-2 bg-primary opacity-20"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6 bg-white border-border-width border-black p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+<div class="flex items-center gap-4">
+<img alt="System Validator Bird" class="w-16 h-16 animate-bounce" src="https://lh3.googleusercontent.com/aida/AP1WRLsF9CdZMGXrLXMukuImLY61qR5FJpi2OdvbgtwE9LKomsfSbV9MW03wO1HyUFCJ6ou_IKVtrZiBJJf-x9tCbqAQwkcUNDGTv345L9BlYYsIaQorRKilM2ilHL82ukrHMq-NWc2Bb-7ta8GZM4UbO1Y6h75PA69B4tGVj17K7e1T9VDhBQbOBQ4Wp_rW4_QLCmwwj1ijFmEGghqPjSwpP94ekHEzOJ8WQ09eHJB1tjHcfFpFcmEo6qKwL-w"/>
 <div>
-<p class="font-label-bold text-on-secondary-container">© 2024 NEURAL-FOREST PROTOCOL</p>
+<p class="font-label-bold text-xs text-outline">SYSTEM_VALIDATOR</p>
+<p class="font-body-md text-sm">Status: <span class="text-primary font-bold">READY_TO_SYNC</span></p>
 </div>
-<div class="flex gap-8">
-<a class="font-label-bold text-on-secondary-container opacity-70 hover:opacity-100 underline decoration-2" href="#">Hardware Specs</a>
-<a class="font-label-bold text-on-secondary-container opacity-70 hover:opacity-100 underline decoration-2" href="#">Network Map</a>
-<a class="font-label-bold text-on-secondary-container opacity-70 hover:opacity-100 underline decoration-2" href="#">Privacy Protocol</a>
 </div>
-<div class="font-label-bold text-on-secondary-container uppercase tracking-widest">
-            BIO-ADMIN // CORE
-        </div>
+<button class="bg-primary-container text-on-primary-container border-border-width border-black px-10 py-5 font-headline-md text-headline-md uppercase pulse-animation hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-90">
+                    COMMIT CHANGES TO CORE
+                </button>
+</div>
+</div>
+<!-- Documentation/Footer Links -->
+<footer class="mt-20 flex justify-center gap-8">
+<a class="flex items-center gap-2 font-label-bold text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">menu_book</span>
+                Documentation
+            </a>
+<a class="flex items-center gap-2 font-label-bold text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">terminal</span>
+                Console_Log
+            </a>
+<a class="flex items-center gap-2 font-label-bold text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">support_agent</span>
+                Neural_Support
+            </a>
 </footer>
+</main>
 <script>
-        // Micro-interactions for hard-shadow buttons
-        document.querySelectorAll('button').forEach(button => {
-            button.addEventListener('mousedown', () => {
-                button.style.transform = 'translate(4px, 4px)';
-                button.style.boxShadow = 'none';
+        // Vanilla JS Data Stream Particle Animation
+        const canvas = document.getElementById('data-stream');
+        const ctx = canvas.getContext('2d');
+
+        let particles = [];
+        const particleCount = 40;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = 300;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                // Particles emerge from the bottom left area (where the tree is)
+                this.x = 40 + Math.random() * 100;
+                this.y = canvas.height - 40;
+                this.size = Math.random() * 8 + 2;
+                this.speedX = Math.random() * 4 + 1;
+                this.speedY = -(Math.random() * 2 + 0.5);
+                this.color = Math.random() > 0.5 ? '#00ffc2' : '#f5e700'; // Neon Mint or Bright Yellow
+                this.opacity = 1;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.opacity -= 0.003;
+
+                if (this.opacity <= 0 || this.x > canvas.width) {
+                    this.init();
+                }
+            }
+
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                // Brutalist squares instead of circles
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+                // Hard black outline for the "particles"
+                ctx.strokeStyle = '#000000';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(this.x, this.y, this.size, this.size);
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
             });
-            button.addEventListener('mouseup', () => {
-                button.style.transform = '';
-                button.style.boxShadow = '';
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Interactions for neo-brutalist feel
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'translate(4px, 4px)';
+                btn.style.boxShadow = 'none';
             });
-            button.addEventListener('mouseleave', () => {
-                button.style.transform = '';
-                button.style.boxShadow = '';
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = '';
+                btn.style.boxShadow = '';
             });
         });
-
-        // Add floating data packets dynamically
-        function createPacket() {
-            const container = document.querySelector('section.absolute.bottom-0');
-            if (!container) return;
-            const packet = document.createElement('div');
-            const size = Math.random() * 10 + 5;
-            const colors = ['#00ffc2', '#a7009d', '#f4e500'];
-            packet.className = 'data-packet absolute border-2 border-on-background z-20';
-            packet.style.width = size + 'px';
-            packet.style.height = size + 'px';
-            packet.style.left = Math.random() * 200 + 'px';
-            packet.style.top = '-20px';
-            packet.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-            packet.style.animationDuration = (Math.random() * 2 + 2) + 's';
-            container.appendChild(packet);
-            setTimeout(() => packet.remove(), 4000);
-        }
-        setInterval(createPacket, 800);
     </script>
 </body></html>
