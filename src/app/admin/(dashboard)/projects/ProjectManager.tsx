@@ -3,8 +3,10 @@
 import { useState, useEffect } from "react";
 import { IProjectDoc, IProject } from "@/types";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
+import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 export default function ProjectManager({ initialData }: { initialData: IProjectDoc[] }) {
+  const { showAlert, showConfirm } = useAdminNotification();
   const [projects, setProjects] = useState<IProjectDoc[]>(initialData);
   const [editingId, setEditingId] = useState<string>("new");
   const [formData, setFormData] = useState<Partial<IProject>>({
@@ -26,7 +28,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
     setEditingId("new");
     setTagsText("");
     setFormData({
-      title: "", subtitle: "", description: "", tags: [], number: "001",
+      title: "", subtitle: "", description: "", tags: [], number: String(projects.length + 1).padStart(3, "0"),
       color: "primary", githubUrl: "", liveUrl: "", imageUrl: "",
       offset: false, isVisible: true, order: projects.length
     });
@@ -41,18 +43,20 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this archive?")) return;
-    try {
-      const res = await fetch(`/api/admin/projects/${id}`, { method: "DELETE" });
-      if (res.ok) {
-        setProjects(projects.filter(p => p._id !== id));
-        if (editingId === id) initializeNewProject();
-      } else {
-        alert("Delete failed");
+    showConfirm("Are you sure you want to delete this archive?", async () => {
+      try {
+        const res = await fetch(`/api/admin/projects/${id}`, { method: "DELETE" });
+        if (res.ok) {
+          setProjects(projects.filter(p => p._id !== id));
+          if (editingId === id) initializeNewProject();
+          showAlert("Project archived nodes cleared successfully.", "success");
+        } else {
+          showAlert("Delete operation failed on API endpoint.", "error");
+        }
+      } catch (e) {
+        showAlert("Error communicating with delete server pipeline.", "error");
       }
-    } catch (e) {
-      alert("Error deleting project");
-    }
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -62,7 +66,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
     try {
       const isNew = editingId === "new";
       const url = isNew ? "/api/admin/projects" : `/api/admin/projects/${editingId}`;
-      const method = isNew ? "POST" : "PUT";
+      const method = isNew ? "POST" : "PATCH";
 
       const finalData = {
         ...formData,
@@ -79,15 +83,17 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
       if (res.ok && json.success) {
         if (isNew) {
           setProjects([...projects, json.data]);
+          showAlert("Project Node initialized and synced successfully.", "success");
         } else {
           setProjects(projects.map(p => p._id === editingId ? json.data : p));
+          showAlert("Project Node successfully updated and synced.", "success");
         }
         initializeNewProject();
       } else {
-        alert("Failed to save project: " + json.error);
+        showAlert("Failed to save project: " + (json.error || "Schema Validation mismatch."), "error");
       }
     } catch (err) {
-      alert("Error saving project");
+      showAlert("Error communicating with server upload pipeline.", "error");
     } finally {
       setIsLoading(false);
     }
@@ -138,7 +144,11 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                </div>
             </div>
             
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-3 gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label className="admin-label-bold uppercase text-xs">Node #</label>
+                <input required className="admin-input" placeholder="001" value={formData.number || ""} onChange={e => setFormData({ ...formData, number: e.target.value })} />
+              </div>
               <div className="flex flex-col gap-1.5">
                 <label className="admin-label-bold uppercase text-xs">Order</label>
                 <input type="number" required className="admin-input" value={formData.order ?? 0} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
@@ -149,7 +159,6 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                   <option value="primary">Mint</option>
                   <option value="secondary">Yellow</option>
                   <option value="tertiary">Pink</option>
-                  <option value="error">Red</option>
                 </select>
               </div>
             </div>

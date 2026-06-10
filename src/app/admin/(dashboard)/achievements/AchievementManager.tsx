@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { IAchievementDoc, IAchievement } from "@/types";
+import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 export default function AchievementManager({ initialData }: { initialData: IAchievementDoc[] }) {
+  const { showAlert, showConfirm } = useAdminNotification();
   const [data, setData] = useState<IAchievementDoc[]>(initialData);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<IAchievement>>({});
@@ -31,17 +33,19 @@ export default function AchievementManager({ initialData }: { initialData: IAchi
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this achievement?")) return;
-    try {
-      const res = await fetch(`/api/admin/achievements/${id}`, { method: "DELETE" });
-      if (res.ok) {
-        setData(data.filter(d => d._id !== id));
-      } else {
-        alert("Delete failed");
+    showConfirm("Are you sure you want to delete this achievement?", async () => {
+      try {
+        const res = await fetch(`/api/admin/achievements/${id}`, { method: "DELETE" });
+        if (res.ok) {
+          setData(data.filter(d => d._id !== id));
+          showAlert("Achievement deleted successfully.", "success");
+        } else {
+          showAlert("Delete failed.", "error");
+        }
+      } catch (e) {
+        showAlert("Error deleting entry.", "error");
       }
-    } catch (e) {
-      alert("Error deleting entry");
-    }
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -51,7 +55,7 @@ export default function AchievementManager({ initialData }: { initialData: IAchi
     try {
       const isNew = editingId === "new";
       const url = isNew ? "/api/admin/achievements" : `/api/admin/achievements/${editingId}`;
-      const method = isNew ? "POST" : "PUT";
+      const method = isNew ? "POST" : "PATCH";
 
       const res = await fetch(url, {
         method,
@@ -63,15 +67,17 @@ export default function AchievementManager({ initialData }: { initialData: IAchi
       if (res.ok && json.success) {
         if (isNew) {
           setData([...data, json.data]);
+          showAlert("Achievement created successfully.", "success");
         } else {
           setData(data.map(d => d._id === editingId ? json.data : d));
+          showAlert("Achievement updated successfully.", "success");
         }
         resetForm();
       } else {
-        alert("Failed to save: " + json.error);
+        showAlert("Failed to save: " + (json.error || "Validation error"), "error");
       }
     } catch (err) {
-      alert("Error saving achievement");
+      showAlert("Error saving achievement.", "error");
     } finally {
       setIsLoading(false);
     }

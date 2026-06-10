@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { ICertificateDoc, ICertificate } from "@/types";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
+import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 export default function CertManager({ initialData }: { initialData: ICertificateDoc[] }) {
+  const { showAlert, showConfirm } = useAdminNotification();
   const [certs, setCerts] = useState<ICertificateDoc[]>(initialData);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<ICertificate>>({});
@@ -35,17 +37,19 @@ export default function CertManager({ initialData }: { initialData: ICertificate
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this certificate?")) return;
-    try {
-      const res = await fetch(`/api/admin/certificates/${id}`, { method: "DELETE" });
-      if (res.ok) {
-        setCerts(certs.filter(c => c._id !== id));
-      } else {
-        alert("Delete failed");
+    showConfirm("Are you sure you want to delete this certificate?", async () => {
+      try {
+        const res = await fetch(`/api/admin/certificates/${id}`, { method: "DELETE" });
+        if (res.ok) {
+          setCerts(certs.filter(c => c._id !== id));
+          showAlert("Certificate deleted successfully.", "success");
+        } else {
+          showAlert("Delete failed.", "error");
+        }
+      } catch (e) {
+        showAlert("Error deleting certificate.", "error");
       }
-    } catch (e) {
-      alert("Error deleting certificate");
-    }
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -55,7 +59,7 @@ export default function CertManager({ initialData }: { initialData: ICertificate
     try {
       const isNew = editingId === "new";
       const url = isNew ? "/api/admin/certificates" : `/api/admin/certificates/${editingId}`;
-      const method = isNew ? "POST" : "PUT";
+      const method = isNew ? "POST" : "PATCH";
 
       const res = await fetch(url, {
         method,
@@ -67,15 +71,17 @@ export default function CertManager({ initialData }: { initialData: ICertificate
       if (res.ok && json.success) {
         if (isNew) {
           setCerts([...certs, json.data]);
+          showAlert("Certificate created successfully.", "success");
         } else {
           setCerts(certs.map(c => c._id === editingId ? json.data : c));
+          showAlert("Certificate updated successfully.", "success");
         }
         resetForm();
       } else {
-        alert("Failed to save: " + json.error);
+        showAlert("Failed to save: " + (json.error || "Validation error"), "error");
       }
     } catch (err) {
-      alert("Error saving certificate");
+      showAlert("Error saving certificate.", "error");
     } finally {
       setIsLoading(false);
     }

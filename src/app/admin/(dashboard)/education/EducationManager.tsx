@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { IEducationDoc, IEducation } from "@/types";
+import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 export default function EducationManager({ initialData }: { initialData: IEducationDoc[] }) {
+  const { showAlert, showConfirm } = useAdminNotification();
   const [data, setData] = useState<IEducationDoc[]>(initialData);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<IEducation>>({});
@@ -38,17 +40,19 @@ export default function EducationManager({ initialData }: { initialData: IEducat
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this education entry?")) return;
-    try {
-      const res = await fetch(`/api/admin/education/${id}`, { method: "DELETE" });
-      if (res.ok) {
-        setData(data.filter(d => d._id !== id));
-      } else {
-        alert("Delete failed");
+    showConfirm("Are you sure you want to delete this education entry?", async () => {
+      try {
+        const res = await fetch(`/api/admin/education/${id}`, { method: "DELETE" });
+        if (res.ok) {
+          setData(data.filter(d => d._id !== id));
+          showAlert("Education entry deleted successfully.", "success");
+        } else {
+          showAlert("Delete failed.", "error");
+        }
+      } catch (e) {
+        showAlert("Error deleting entry.", "error");
       }
-    } catch (e) {
-      alert("Error deleting entry");
-    }
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -58,7 +62,7 @@ export default function EducationManager({ initialData }: { initialData: IEducat
     try {
       const isNew = editingId === "new";
       const url = isNew ? "/api/admin/education" : `/api/admin/education/${editingId}`;
-      const method = isNew ? "POST" : "PUT";
+      const method = isNew ? "POST" : "PATCH";
 
       const finalData = {
         ...formData,
@@ -75,15 +79,17 @@ export default function EducationManager({ initialData }: { initialData: IEducat
       if (res.ok && json.success) {
         if (isNew) {
           setData([...data, json.data]);
+          showAlert("Education entry created successfully.", "success");
         } else {
           setData(data.map(d => d._id === editingId ? json.data : d));
+          showAlert("Education entry updated successfully.", "success");
         }
         resetForm();
       } else {
-        alert("Failed to save: " + json.error);
+        showAlert("Failed to save: " + (json.error || "Validation error"), "error");
       }
     } catch (err) {
-      alert("Error saving education");
+      showAlert("Error saving education.", "error");
     } finally {
       setIsLoading(false);
     }

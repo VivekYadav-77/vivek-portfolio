@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { ISiteConfigDoc, ISiteConfig } from "@/types";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
+import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 export default function ConfigManager({ initialData }: { initialData: ISiteConfigDoc | null }) {
+  const { showAlert } = useAdminNotification();
   const [formData, setFormData] = useState<Partial<ISiteConfig>>(initialData || {
     owner: { name: "", role: "", email: "", linkedin: "", github: "", location: "", avatarUrl: "" },
     resumeUrl: "",
@@ -20,20 +22,20 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
     setIsLoading(true);
 
     try {
-      const res = await fetch("/api/admin/site-config", {
-        method: "PUT",
+      const res = await fetch("/api/admin/siteconfig", {
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)
       });
       const json = await res.json();
 
       if (res.ok && json.success) {
-        alert("Site configuration saved successfully.");
+        showAlert("Site configuration saved successfully.", "success");
       } else {
-        alert("Failed to save: " + json.error);
+        showAlert("Failed to save site configuration: " + (json.error || "Unknown validation error"), "error");
       }
     } catch (err) {
-      alert("Error saving configuration");
+      showAlert("Error saving site configuration.", "error");
     } finally {
       setIsLoading(false);
     }

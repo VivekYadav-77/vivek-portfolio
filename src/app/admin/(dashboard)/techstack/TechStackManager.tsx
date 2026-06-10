@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { ITechStackDoc, ITechStack, ITechItem } from "@/types";
+import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 export default function TechStackManager({ initialData }: { initialData: ITechStackDoc[] }) {
+  const { showAlert, showConfirm } = useAdminNotification();
   const [stacks, setStacks] = useState<ITechStackDoc[]>(initialData);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<ITechStack>>({});
@@ -34,17 +36,19 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this infrastructure node?")) return;
-    try {
-      const res = await fetch(`/api/admin/techstack/${id}`, { method: "DELETE" });
-      if (res.ok) {
-        setStacks(stacks.filter(s => s._id !== id));
-      } else {
-        alert("Delete failed");
+    showConfirm("Are you sure you want to delete this infrastructure node?", async () => {
+      try {
+        const res = await fetch(`/api/admin/techstack/${id}`, { method: "DELETE" });
+        if (res.ok) {
+          setStacks(stacks.filter(s => s._id !== id));
+          showAlert("Infrastructure node deleted successfully.", "success");
+        } else {
+          showAlert("Delete failed.", "error");
+        }
+      } catch (e) {
+        showAlert("Error deleting node.", "error");
       }
-    } catch (e) {
-      alert("Error deleting node");
-    }
+    });
   };
 
   const handleItemChange = (index: number, field: keyof ITechItem, value: string) => {
@@ -63,7 +67,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
     try {
       const isNew = editingId === "new";
       const url = isNew ? "/api/admin/techstack" : `/api/admin/techstack/${editingId}`;
-      const method = isNew ? "POST" : "PUT";
+      const method = isNew ? "POST" : "PATCH";
 
       const payload = { ...formData, items: itemsList };
 
@@ -77,15 +81,17 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
       if (res.ok && json.success) {
         if (isNew) {
           setStacks([...stacks, json.data]);
+          showAlert("Tech stack category created successfully.", "success");
         } else {
           setStacks(stacks.map(s => s._id === editingId ? json.data : s));
+          showAlert("Tech stack category updated successfully.", "success");
         }
         resetForm();
       } else {
-        alert("Failed to save: " + json.error);
+        showAlert("Failed to save: " + (json.error || "Validation error"), "error");
       }
     } catch (err) {
-      alert("Error saving tech stack node");
+      showAlert("Error saving tech stack node.", "error");
     } finally {
       setIsLoading(false);
     }

@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { IExperienceDoc, IExperience } from "@/types";
+import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 export default function ExperienceManager({ initialData }: { initialData: IExperienceDoc[] }) {
+  const { showAlert, showConfirm } = useAdminNotification();
   const [data, setData] = useState<IExperienceDoc[]>(initialData);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<IExperience>>({});
@@ -42,17 +44,19 @@ export default function ExperienceManager({ initialData }: { initialData: IExper
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this experience node?")) return;
-    try {
-      const res = await fetch(`/api/admin/experience/${id}`, { method: "DELETE" });
-      if (res.ok) {
-        setData(data.filter(d => d._id !== id));
-      } else {
-        alert("Delete failed");
+    showConfirm("Are you sure you want to delete this experience node?", async () => {
+      try {
+        const res = await fetch(`/api/admin/experience/${id}`, { method: "DELETE" });
+        if (res.ok) {
+          setData(data.filter(d => d._id !== id));
+          showAlert("Experience node deleted successfully.", "success");
+        } else {
+          showAlert("Delete failed.", "error");
+        }
+      } catch (e) {
+        showAlert("Error deleting entry.", "error");
       }
-    } catch (e) {
-      alert("Error deleting entry");
-    }
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -62,7 +66,7 @@ export default function ExperienceManager({ initialData }: { initialData: IExper
     try {
       const isNew = editingId === "new";
       const url = isNew ? "/api/admin/experience" : `/api/admin/experience/${editingId}`;
-      const method = isNew ? "POST" : "PUT";
+      const method = isNew ? "POST" : "PATCH";
 
       const finalData = {
         ...formData,
@@ -80,15 +84,17 @@ export default function ExperienceManager({ initialData }: { initialData: IExper
       if (res.ok && json.success) {
         if (isNew) {
           setData([...data, json.data]);
+          showAlert("Experience node created successfully.", "success");
         } else {
           setData(data.map(d => d._id === editingId ? json.data : d));
+          showAlert("Experience node updated successfully.", "success");
         }
         resetForm();
       } else {
-        alert("Failed to save: " + json.error);
+        showAlert("Failed to save: " + (json.error || "Validation error"), "error");
       }
     } catch (err) {
-      alert("Error saving experience");
+      showAlert("Error saving experience node.", "error");
     } finally {
       setIsLoading(false);
     }

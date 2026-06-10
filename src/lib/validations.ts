@@ -33,7 +33,7 @@ const sortOrder = z.number().int().min(0).default(0);
 // ── Project Schema ───────────────────────────────────────────────────────
 
 export const projectSchema = z.object({
-  title: requiredString.max(100, 'Title must be 100 characters or fewer'),
+  title: requiredString.max(120, 'Title must be 120 characters or fewer'),
   subtitle: requiredString.max(200, 'Subtitle must be 200 characters or fewer'),
   description: requiredString.max(
     2000,
@@ -43,12 +43,16 @@ export const projectSchema = z.object({
     .array(z.string().trim().min(1))
     .min(1, 'At least one tag is required')
     .max(15, 'Maximum 15 tags allowed'),
-  image: optionalUrl,
-  imagePublicId: optionalString,
-  link: optionalUrl,
-  liveLink: optionalUrl,
-  featured: z.boolean().default(false),
-  sortOrder,
+  number: requiredString.max(10, 'Number must be 10 characters or fewer'),
+  color: z.enum(['primary', 'secondary', 'tertiary'], {
+    message: 'Invalid colour theme. Must be primary, secondary, or tertiary',
+  }),
+  githubUrl: urlString,
+  liveUrl: optionalUrl,
+  imageUrl: urlString,
+  offset: z.boolean().default(false),
+  order: sortOrder,
+  isVisible: z.boolean().default(true),
 });
 
 export type ProjectInput = z.infer<typeof projectSchema>;
@@ -56,19 +60,14 @@ export type ProjectInput = z.infer<typeof projectSchema>;
 // ── Certificate Schema ───────────────────────────────────────────────────
 
 export const certificateSchema = z.object({
-  title: requiredString.max(
-    150,
-    'Title must be 150 characters or fewer'
-  ),
-  issuer: requiredString.max(
-    100,
-    'Issuer must be 100 characters or fewer'
-  ),
+  title: requiredString.max(200, 'Title must be 200 characters or fewer'),
+  issuer: requiredString.max(150, 'Issuer must be 150 characters or fewer'),
   date: requiredString.max(50, 'Date must be 50 characters or fewer'),
-  credentialUrl: optionalUrl,
-  image: optionalUrl,
-  imagePublicId: optionalString,
-  sortOrder,
+  verifyUrl: optionalUrl,
+  imageUrl: urlString,
+  color: z.enum(['primary', 'secondary', 'tertiary']).default('primary'),
+  order: sortOrder,
+  isVisible: z.boolean().default(true),
 });
 
 export type CertificateInput = z.infer<typeof certificateSchema>;
@@ -126,18 +125,11 @@ export type ExperienceInput = z.infer<typeof experienceSchema>;
 // ── Achievement Schema ───────────────────────────────────────────────────
 
 export const achievementSchema = z.object({
-  title: requiredString.max(
-    200,
-    'Title must be 200 characters or fewer'
-  ),
-  description: requiredString.max(
-    1000,
-    'Description must be 1000 characters or fewer'
-  ),
-  date: coercedDate.optional(),
-  link: optionalUrl,
-  icon: optionalString,
-  sortOrder,
+  text: requiredString.max(500, 'Text must be 500 characters or fewer'),
+  year: requiredString.max(10, 'Year must be 10 characters or fewer'),
+  icon: requiredString.max(60, 'Icon name must be 60 characters or fewer'),
+  order: sortOrder,
+  isVisible: z.boolean().default(true),
 });
 
 export type AchievementInput = z.infer<typeof achievementSchema>;

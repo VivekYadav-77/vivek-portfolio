@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import LogoutButton from "./LogoutButton";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
+import { AdminNotificationProvider } from "@/components/Admin/AdminNotificationContext";
 
 interface NavLink {
   name: string;
@@ -21,7 +22,8 @@ export default function AdminClientShell({
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen relative">
+    <AdminNotificationProvider>
+      <div className="flex min-h-screen relative">
       {/* Mobile Sidebar Overlay */}
       {isSidebarOpen && (
         <div 
@@ -123,5 +125,6 @@ export default function AdminClientShell({
         </main>
       </div>
     </div>
-  );
+  </AdminNotificationProvider>
+);
 }
