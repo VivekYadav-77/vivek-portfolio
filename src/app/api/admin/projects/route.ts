@@ -55,9 +55,9 @@ export async function POST(request: NextRequest) {
     
     // Clamp newOrder or default to top
     if (typeof newOrder !== 'number') {
-      newOrder = 1;
+      newOrder = 0;
     } else {
-      newOrder = Math.max(1, Math.min(newOrder, totalCount + 1));
+      newOrder = Math.max(0, Math.min(newOrder, totalCount));
     }
     result.data.order = newOrder;
 

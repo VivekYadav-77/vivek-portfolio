@@ -64,8 +64,9 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
   };
 
   const moveProject = async (project: IProjectDoc, direction: 'up' | 'down') => {
-    if (direction === 'up' && project.order <= 1) return;
-    if (direction === 'down' && project.order >= projects.length) return;
+    const maxOrder = Math.max(0, ...projects.map(p => p.order));
+    if (direction === 'up' && project.order <= 0) return;
+    if (direction === 'down' && project.order >= maxOrder) return;
 
     const targetOrder = direction === 'up' ? project.order - 1 : project.order + 1;
     const currentOrder = project.order;
@@ -86,6 +87,13 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
           if (self) self.order = targetOrder;
           return newProjects.sort((a, b) => a.order - b.order);
         });
+        
+        setTimeout(() => {
+          const el = document.getElementById(`project-${project._id}`);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 150);
       } else {
         showAlert("Failed to move project.", "error");
       }
@@ -248,7 +256,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
       <section className="col-span-1 lg:col-span-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--spacing-admin-gutter)]">
            {projects.map((project, i) => (
-              <div key={project._id} className="admin-card bg-white flex flex-col hover:-translate-y-2 transition-transform duration-300 sway-animation" style={{ animationDelay: `${i * 0.1}s` }}>
+              <div key={project._id} id={`project-${project._id}`} className="admin-card bg-white flex flex-col hover:-translate-y-2 transition-transform duration-300 sway-animation" style={{ animationDelay: `${i * 0.1}s` }}>
                  <div className="h-48 border-b-2 border-[var(--color-admin-border)] relative overflow-hidden bg-[var(--color-admin-surface-container)] flex items-center justify-center group">
                     {project.imageUrl ? (
                       <img src={project.imageUrl} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt={project.title} />
@@ -291,7 +299,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                          <div className="flex flex-col border border-black/20 rounded overflow-hidden">
                            <button 
                              onClick={() => moveProject(project, 'up')} 
-                             disabled={project.order <= 1}
+                             disabled={project.order <= 0}
                              className="px-1.5 hover:bg-black hover:text-[var(--color-admin-mint)] disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black transition-colors border-b border-black/20 leading-none"
                              title="Move Up"
                            >
@@ -299,7 +307,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                            </button>
                            <button 
                              onClick={() => moveProject(project, 'down')} 
-                             disabled={project.order >= projects.length}
+                             disabled={project.order >= Math.max(0, ...projects.map(p => p.order))}
                              className="px-1.5 hover:bg-black hover:text-[var(--color-admin-pink)] disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black transition-colors leading-none"
                              title="Move Down"
                            >
