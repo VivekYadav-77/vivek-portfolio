@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
+import ColorThemeToggle from '../ThemeToggle/ColorThemeToggle';
 import { INavLink } from '@/types';
 
 interface NavbarProps {
@@ -104,7 +105,10 @@ export default function Navbar({ navLinks }: NavbarProps) {
       </div>
 
       <div className="flex items-center gap-4">
-        <ThemeToggle />
+        <div className="flex gap-2">
+          <ColorThemeToggle />
+          <ThemeToggle />
+        </div>
         
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

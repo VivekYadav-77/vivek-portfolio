@@ -118,6 +118,50 @@ html.light {
 }
 
 /* ============================================================
+   Global Color Themes (Overrides base primary colors)
+   ============================================================ */
+
+/* Indigo (Original) */
+html[data-color-theme="indigo"] {
+  --clr-primary: #818cf8 !important;
+  --clr-primary-container: #6366f1 !important;
+}
+html.light[data-color-theme="indigo"] {
+  --clr-primary: #4f46e5 !important;
+  --clr-primary-container: #818cf8 !important;
+}
+
+/* Mint */
+html[data-color-theme="mint"] {
+  --clr-primary: #00FFB8 !important;
+  --clr-primary-container: #004D38 !important;
+}
+html.light[data-color-theme="mint"] {
+  --clr-primary: #006C50 !important;
+  --clr-primary-container: #00FFC2 !important;
+}
+
+/* Rose */
+html[data-color-theme="rose"] {
+  --clr-primary: #fb7185 !important;
+  --clr-primary-container: #be123c !important;
+}
+html.light[data-color-theme="rose"] {
+  --clr-primary: #e11d48 !important;
+  --clr-primary-container: #fda4af !important;
+}
+
+/* Gold */
+html[data-color-theme="gold"] {
+  --clr-primary: #fbbf24 !important;
+  --clr-primary-container: #b45309 !important;
+}
+html.light[data-color-theme="gold"] {
+  --clr-primary: #d97706 !important;
+  --clr-primary-container: #fcd34d !important;
+}
+
+/* ============================================================
    Keyframe Definitions
    ============================================================ */
 @keyframes float {

@@ -187,7 +187,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
             <button type="button" onClick={resetForm} className="bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] px-6 py-3 admin-label-bold uppercase hover:bg-[var(--color-admin-surface-dim)] transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-xs active:translate-x-1 active:translate-y-1 active:shadow-none">
               <span className="material-symbols-outlined text-[18px]">close</span> Cancel
             </button>
-            <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] text-black px-6 py-3 admin-label-bold uppercase hover:bg-[#00e1ab] transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-sm active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-50">
+            <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] text-black px-6 py-3 admin-label-bold uppercase hover:brightness-110 transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-sm active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-50">
               <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SYNCING..." : "Save Node"}
             </button>
           </div>

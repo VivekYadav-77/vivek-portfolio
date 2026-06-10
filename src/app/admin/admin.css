@@ -21,7 +21,7 @@
   --color-admin-text: #1A1C1C;
   --color-admin-muted: #3A4A43;
 
-  --color-admin-mint: #00FFC2;
+  --color-admin-mint: var(--clr-primary);
   --color-admin-pink: #FF10F0;
   --color-admin-yellow: #FFF000;
   --color-admin-accent: #c084fc;
@@ -30,9 +30,9 @@
   --color-admin-rose: #f43f5e;
 
   /* Semantic Colors */
-  --color-admin-primary: #006C50;
+  --color-admin-primary: var(--clr-primary);
   --color-admin-on-primary: #FFFFFF;
-  --color-admin-primary-container: #00FFC2;
+  --color-admin-primary-container: var(--clr-primary-container);
   --color-admin-on-primary-container: #007255;
 
   --color-admin-secondary: #A7009D;
@@ -77,7 +77,7 @@ html.dark {
   --color-admin-muted: rgba(255, 255, 255, 0.5);
 
   /* Keep accents VIBRANT in dark mode — user says vibe should not disappear */
-  --color-admin-mint: #00FFB8;
+  --color-admin-mint: var(--clr-primary);
   --color-admin-pink: #FF30F0;
   --color-admin-yellow: #FFF000;
   --color-admin-accent: #c084fc;
@@ -85,9 +85,9 @@ html.dark {
   --color-admin-emerald: #10b981;
   --color-admin-rose: #f43f5e;
 
-  --color-admin-primary: #00E1AB;
+  --color-admin-primary: var(--clr-primary);
   --color-admin-on-primary: #002116;
-  --color-admin-primary-container: #004D38;
+  --color-admin-primary-container: var(--clr-primary-container);
   --color-admin-on-primary-container: #36FFC4;
 
   --color-admin-secondary: #FFACED;

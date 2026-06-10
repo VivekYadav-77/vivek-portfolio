@@ -440,8 +440,8 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
   const btnStyle = {
     top: hasClicked ? 'calc(100vh - 5rem)' : `${btnPos.top}vh`,
     left: hasClicked ? 'calc(100vw - 5rem)' : `${btnPos.left}vw`,
-    boxShadow: dark ? '0 0 20px rgba(129,140,248,0.5)' : '0 0 20px rgba(99,102,241,0.4)',
-    background: dark ? '#818cf8' : '#6366f1',
+    boxShadow: '0 0 20px var(--clr-primary)',
+    background: 'var(--clr-primary)',
     color: dark ? '#0f172a' : '#ffffff',
     transition: 'top 4s ease-in-out, left 4s ease-in-out, background-color 0.3s, box-shadow 0.3s',
   };
@@ -463,17 +463,17 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
         {!hasClicked && (
           <div className="absolute top-full mt-3 whitespace-nowrap pointer-events-none animate-pulse"
                style={{
-                 background: dark ? '#818cf8' : '#6366f1',
+                 background: 'var(--clr-primary)',
                  color: dark ? '#0f172a' : '#ffffff',
                  padding: '4px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 'bold',
-                 boxShadow: dark ? '0 0 10px rgba(129,140,248,0.5)' : '0 0 10px rgba(99,102,241,0.4)',
+                 boxShadow: '0 0 10px var(--clr-primary)',
                  fontFamily: 'monospace'
                }}
           >
             press to catch me if you can
             <div style={{
               position: 'absolute', top: '-4px', left: '50%', transform: 'translateX(-50%) rotate(45deg)',
-              width: '8px', height: '8px', background: dark ? '#818cf8' : '#6366f1'
+              width: '8px', height: '8px', background: 'var(--clr-primary)'
             }} />
           </div>
         )}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import LogoutButton from "./LogoutButton";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
+import ColorThemeToggle from "@/components/ThemeToggle/ColorThemeToggle";
 import { AdminNotificationProvider } from "@/components/Admin/AdminNotificationContext";
 
 interface NavLink {
@@ -86,7 +87,10 @@ export default function AdminClientShell({
               <span className="material-symbols-outlined text-[18px]">menu_book</span>
               Docs
             </a>
-            <ThemeToggle />
+            <div className="flex gap-2">
+              <ColorThemeToggle />
+              <ThemeToggle />
+            </div>
           </div>
           <LogoutButton />
         </div>

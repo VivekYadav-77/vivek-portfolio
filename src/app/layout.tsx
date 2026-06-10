@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 };
 
 import { ThemeProvider } from "@/components/ThemeToggle/ThemeProvider";
+import { ColorThemeProvider } from "@/components/ThemeToggle/ColorThemeProvider";
 
 export default function RootLayout({
   children,
@@ -52,13 +53,15 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-        >
-          {children}
-        </ThemeProvider>
+        <ColorThemeProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem={false}
+          >
+            {children}
+          </ThemeProvider>
+        </ColorThemeProvider>
       </body>
     </html>
   );
