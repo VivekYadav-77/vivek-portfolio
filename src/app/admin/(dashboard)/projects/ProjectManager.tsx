@@ -12,6 +12,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
     color: "primary", githubUrl: "", liveUrl: "", imageUrl: "",
     offset: false, isVisible: true, order: 0
   });
+  const [tagsText, setTagsText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
@@ -23,6 +24,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
 
   const initializeNewProject = () => {
     setEditingId("new");
+    setTagsText("");
     setFormData({
       title: "", subtitle: "", description: "", tags: [], number: "001",
       color: "primary", githubUrl: "", liveUrl: "", imageUrl: "",
@@ -32,6 +34,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
 
   const handleEdit = (project: IProjectDoc) => {
     setEditingId(project._id);
+    setTagsText(project.tags?.join(", ") || "");
     setFormData({ ...project });
     // scroll to top for easy editing
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -61,10 +64,15 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
       const url = isNew ? "/api/admin/projects" : `/api/admin/projects/${editingId}`;
       const method = isNew ? "POST" : "PUT";
 
+      const finalData = {
+        ...formData,
+        tags: tagsText.split(",").map(t => t.trim()).filter(Boolean)
+      };
+
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(finalData)
       });
       const json = await res.json();
 
@@ -111,7 +119,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
 
             <div className="flex flex-col gap-1.5">
               <label className="admin-label-bold uppercase text-xs">Tech Matrix (Tags, comma separated)</label>
-              <input className="admin-input focus:border-[var(--color-admin-yellow)]" placeholder="REACT, THREEJS, BIONIC..." value={formData.tags?.join(", ") || ""} onChange={e => setFormData({ ...formData, tags: e.target.value.split(",").map(t => t.trim()).filter(Boolean) })} />
+              <input className="admin-input focus:border-[var(--color-admin-yellow)]" placeholder="REACT, THREEJS, BIONIC..." value={tagsText} onChange={e => setTagsText(e.target.value)} />
             </div>
 
             <div className="flex flex-col gap-1.5">

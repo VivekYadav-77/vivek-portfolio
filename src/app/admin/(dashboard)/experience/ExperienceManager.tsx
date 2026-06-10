@@ -7,20 +7,28 @@ export default function ExperienceManager({ initialData }: { initialData: IExper
   const [data, setData] = useState<IExperienceDoc[]>(initialData);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<IExperience>>({});
+  const [pointsText, setPointsText] = useState("");
+  const [techText, setTechText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const resetForm = () => {
     setEditingId(null);
+    setPointsText("");
+    setTechText("");
     setFormData({});
   };
 
   const handleEdit = (item: IExperienceDoc) => {
     setEditingId(item._id);
+    setPointsText(item.points?.join("\n") || "");
+    setTechText(item.technologies?.join(", ") || "");
     setFormData({ ...item });
   };
 
   const handleAdd = () => {
     setEditingId("new");
+    setPointsText("");
+    setTechText("");
     setFormData({
       role: "",
       company: "",
@@ -56,10 +64,16 @@ export default function ExperienceManager({ initialData }: { initialData: IExper
       const url = isNew ? "/api/admin/experience" : `/api/admin/experience/${editingId}`;
       const method = isNew ? "POST" : "PUT";
 
+      const finalData = {
+        ...formData,
+        points: pointsText.split("\n").filter(Boolean),
+        technologies: techText.split(",").map(t => t.trim()).filter(Boolean)
+      };
+
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(finalData)
       });
       const json = await res.json();
 
@@ -106,11 +120,11 @@ export default function ExperienceManager({ initialData }: { initialData: IExper
             </div>
             <div className="col-span-1 md:col-span-2">
               <label className="admin-label-bold block mb-2 uppercase">MISSION SCOPE (Points, one per line)</label>
-              <textarea rows={5} className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={formData.points?.join("\n") || ""} onChange={e => setFormData({ ...formData, points: e.target.value.split("\n").filter(Boolean) })} />
+              <textarea rows={5} className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={pointsText} onChange={e => setPointsText(e.target.value)} />
             </div>
             <div className="col-span-1 md:col-span-2">
               <label className="admin-label-bold block mb-2 uppercase">TECH STACK (Comma separated)</label>
-              <input className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={formData.technologies?.join(", ") || ""} onChange={e => setFormData({ ...formData, technologies: e.target.value.split(",").map(t => t.trim()).filter(Boolean) })} />
+              <input className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={techText} onChange={e => setTechText(e.target.value)} />
             </div>
             <div>
               <label className="admin-label-bold block mb-2 uppercase">NODE INDEX (Order)</label>

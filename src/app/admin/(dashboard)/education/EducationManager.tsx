@@ -7,20 +7,24 @@ export default function EducationManager({ initialData }: { initialData: IEducat
   const [data, setData] = useState<IEducationDoc[]>(initialData);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<IEducation>>({});
+  const [courseworkText, setCourseworkText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const resetForm = () => {
     setEditingId(null);
+    setCourseworkText("");
     setFormData({});
   };
 
   const handleEdit = (item: IEducationDoc) => {
     setEditingId(item._id);
+    setCourseworkText(item.coursework?.join(", ") || "");
     setFormData({ ...item });
   };
 
   const handleAdd = () => {
     setEditingId("new");
+    setCourseworkText("");
     setFormData({
       degree: "",
       institution: "",
@@ -56,10 +60,15 @@ export default function EducationManager({ initialData }: { initialData: IEducat
       const url = isNew ? "/api/admin/education" : `/api/admin/education/${editingId}`;
       const method = isNew ? "POST" : "PUT";
 
+      const finalData = {
+        ...formData,
+        coursework: courseworkText.split(",").map(t => t.trim()).filter(Boolean)
+      };
+
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(finalData)
       });
       const json = await res.json();
 
@@ -109,7 +118,7 @@ export default function EducationManager({ initialData }: { initialData: IEducat
             </div>
             <div className="flex flex-col gap-2 md:col-span-2">
               <label className="admin-label-bold text-[var(--color-admin-mint)] uppercase text-xs">Neural Sync Focus (Coursework - Comma Separated)</label>
-              <textarea className="bg-[var(--color-admin-surface-container)] text-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:border-[var(--color-admin-yellow)] outline-none" placeholder="DESCRIBE THE CORE DATA BLOCKS TO BE SYNCED..." rows={3} value={formData.coursework?.join(", ") || ""} onChange={e => setFormData({ ...formData, coursework: e.target.value.split(",").map(t => t.trim()).filter(Boolean) })}></textarea>
+              <textarea className="bg-[var(--color-admin-surface-container)] text-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:border-[var(--color-admin-yellow)] outline-none" placeholder="DESCRIBE THE CORE DATA BLOCKS TO BE SYNCED..." rows={3} value={courseworkText} onChange={e => setCourseworkText(e.target.value)}></textarea>
             </div>
             <div className="flex flex-col gap-2">
               <label className="admin-label-bold text-[var(--color-admin-mint)] uppercase text-xs">Material Icon</label>

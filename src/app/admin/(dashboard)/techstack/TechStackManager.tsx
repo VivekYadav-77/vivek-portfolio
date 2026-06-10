@@ -105,7 +105,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
                 required 
                 className="admin-input neo-shadow-xs" 
                 value={formData.category || ""} 
-                onChange={e => setFormData({ ...formData, category: e.target.value })} 
+                onChange={e => setFormData({ ...formData, category: e.target.value as any })} 
                 placeholder="e.g. Frontend/UI"
               />
             </div>
