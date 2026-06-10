@@ -25,8 +25,7 @@ export interface IProject {
   description: string;
   /** Technology tags, e.g. ["React", "Node.js"] */
   tags: string[];
-  /** Display number string, e.g. "001" */
-  number: string;
+
   /** Theme colour for the project card */
   color: ProjectColor;
   /** GitHub repository URL */

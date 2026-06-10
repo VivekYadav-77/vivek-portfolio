@@ -10,27 +10,22 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
   const [projects, setProjects] = useState<IProjectDoc[]>(initialData);
   const [editingId, setEditingId] = useState<string>("new");
   const [formData, setFormData] = useState<Partial<IProject>>({
-    title: "", subtitle: "", description: "", tags: [], number: "001",
+    title: "", subtitle: "", description: "", tags: [],
     color: "primary", githubUrl: "", liveUrl: "", imageUrl: "",
-    offset: false, isVisible: true, order: 0
+    offset: false, isVisible: true
   });
   const [tagsText, setTagsText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    // Keep form order updated with project length if we are making a new project
-    if (editingId === "new" && formData.order === 0 && projects.length > 0) {
-      setFormData(prev => ({ ...prev, order: projects.length }));
-    }
-  }, [projects.length, editingId, formData.order]);
+
 
   const initializeNewProject = () => {
     setEditingId("new");
     setTagsText("");
     setFormData({
-      title: "", subtitle: "", description: "", tags: [], number: String(projects.length + 1).padStart(3, "0"),
+      title: "", subtitle: "", description: "", tags: [],
       color: "primary", githubUrl: "", liveUrl: "", imageUrl: "",
-      offset: false, isVisible: true, order: projects.length
+      offset: false, isVisible: true
     });
   };
 
@@ -47,7 +42,16 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
       try {
         const res = await fetch(`/api/admin/projects/${id}`, { method: "DELETE" });
         if (res.ok) {
-          setProjects(projects.filter(p => p._id !== id));
+          // Instead of just filtering, we should refetch to get updated orders, or manually shift.
+          // Let's manually shift orders down for items that were after this one.
+          setProjects(prev => {
+            const deleted = prev.find(p => p._id === id);
+            if (!deleted) return prev.filter(p => p._id !== id);
+            return prev
+              .filter(p => p._id !== id)
+              .map(p => p.order > deleted.order ? { ...p, order: p.order - 1 } : p)
+              .sort((a, b) => a.order - b.order);
+          });
           if (editingId === id) initializeNewProject();
           showAlert("Project archived nodes cleared successfully.", "success");
         } else {
@@ -57,6 +61,37 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
         showAlert("Error communicating with delete server pipeline.", "error");
       }
     });
+  };
+
+  const moveProject = async (project: IProjectDoc, direction: 'up' | 'down') => {
+    if (direction === 'up' && project.order <= 1) return;
+    if (direction === 'down' && project.order >= projects.length) return;
+
+    const targetOrder = direction === 'up' ? project.order - 1 : project.order + 1;
+    const currentOrder = project.order;
+    
+    try {
+      const res = await fetch(`/api/admin/projects/${project._id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order: targetOrder })
+      });
+      
+      if (res.ok) {
+        setProjects(prev => {
+          const newProjects = [...prev];
+          const other = newProjects.find(p => p.order === targetOrder);
+          if (other) other.order = currentOrder;
+          const self = newProjects.find(p => p._id === project._id);
+          if (self) self.order = targetOrder;
+          return newProjects.sort((a, b) => a.order - b.order);
+        });
+      } else {
+        showAlert("Failed to move project.", "error");
+      }
+    } catch (e) {
+      showAlert("Error moving project.", "error");
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -82,10 +117,15 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
 
       if (res.ok && json.success) {
         if (isNew) {
-          setProjects([...projects, json.data]);
+          // A new project was added. Since it defaults to order 1, everything else shifts down.
+          // The easiest way is to append it, increment everyone else, and re-sort.
+          setProjects(prev => {
+            const incremented = prev.map(p => ({ ...p, order: p.order + 1 }));
+            return [...incremented, json.data].sort((a, b) => a.order - b.order);
+          });
           showAlert("Project Node initialized and synced successfully.", "success");
         } else {
-          setProjects(projects.map(p => p._id === editingId ? json.data : p));
+          setProjects(projects.map(p => p._id === editingId ? json.data : p).sort((a, b) => a.order - b.order));
           showAlert("Project Node successfully updated and synced.", "success");
         }
         initializeNewProject();
@@ -144,15 +184,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                </div>
             </div>
             
-            <div className="grid grid-cols-3 gap-4">
-              <div className="flex flex-col gap-1.5">
-                <label className="admin-label-bold uppercase text-xs">Node #</label>
-                <input required className="admin-input" placeholder="001" value={formData.number || ""} onChange={e => setFormData({ ...formData, number: e.target.value })} />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="admin-label-bold uppercase text-xs">Order</label>
-                <input type="number" required className="admin-input" value={formData.order ?? 0} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="admin-label-bold uppercase text-xs">Theme Color</label>
                 <select className="admin-input" value={formData.color || "primary"} onChange={e => setFormData({ ...formData, color: e.target.value as any })}>
@@ -254,7 +286,27 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                    <div className="mt-auto grid grid-cols-2 gap-4 border-t-2 border-[var(--color-admin-border)] pt-4">
                      <div className="flex flex-col">
                        <span className="text-[10px] uppercase admin-label-bold opacity-50">Sort Order</span>
-                       <span className="admin-heading-md">{project.order}</span>
+                       <div className="flex items-center gap-2">
+                         <span className="admin-heading-md">{project.order}</span>
+                         <div className="flex flex-col border border-black/20 rounded overflow-hidden">
+                           <button 
+                             onClick={() => moveProject(project, 'up')} 
+                             disabled={project.order <= 1}
+                             className="px-1.5 hover:bg-black hover:text-[var(--color-admin-mint)] disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black transition-colors border-b border-black/20 leading-none"
+                             title="Move Up"
+                           >
+                             <span className="material-symbols-outlined text-[14px]">expand_less</span>
+                           </button>
+                           <button 
+                             onClick={() => moveProject(project, 'down')} 
+                             disabled={project.order >= projects.length}
+                             className="px-1.5 hover:bg-black hover:text-[var(--color-admin-pink)] disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black transition-colors leading-none"
+                             title="Move Down"
+                           >
+                             <span className="material-symbols-outlined text-[14px]">expand_more</span>
+                           </button>
+                         </div>
+                       </div>
                      </div>
                      <div className="flex flex-col">
                        <span className="text-[10px] uppercase admin-label-bold opacity-50">GitHub</span>

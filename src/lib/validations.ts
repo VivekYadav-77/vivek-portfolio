@@ -43,7 +43,6 @@ export const projectSchema = z.object({
     .array(z.string().trim().min(1))
     .min(1, 'At least one tag is required')
     .max(15, 'Maximum 15 tags allowed'),
-  number: requiredString.max(10, 'Number must be 10 characters or fewer'),
   color: z.enum(['primary', 'secondary', 'tertiary'], {
     message: 'Invalid colour theme. Must be primary, secondary, or tertiary',
   }),

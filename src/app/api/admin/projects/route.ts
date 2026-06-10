@@ -53,9 +53,9 @@ export async function POST(request: NextRequest) {
     const totalCount = await Project.countDocuments();
     let newOrder = result.data.order;
     
-    // Clamp newOrder or default to append
+    // Clamp newOrder or default to top
     if (typeof newOrder !== 'number') {
-      newOrder = totalCount + 1;
+      newOrder = 1;
     } else {
       newOrder = Math.max(1, Math.min(newOrder, totalCount + 1));
     }

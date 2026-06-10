@@ -40,12 +40,7 @@ const ProjectSchema = new Schema<ProjectDocument>(
         message: 'Tags array must contain at least one tag',
       },
     },
-    number: {
-      type: String,
-      required: [true, 'Project number is required'],
-      trim: true,
-      maxlength: [10, 'Number cannot exceed 10 characters'],
-    },
+
     color: {
       type: String,
       required: [true, 'Project colour theme is required'],
