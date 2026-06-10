@@ -55,7 +55,8 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
   const theme = colorStyles[color] || colorStyles.primary;
 
   return (
-    <div className={`group relative${offset ? ' md:mt-24' : ''}`}>
+    <>
+      <div className={`group relative${offset ? ' md:mt-24' : ''}`}>
       <div className="isometric-card bg-surface-container border border-outline/20 overflow-hidden rounded-lg">
         <img
           className="w-full aspect-video object-cover grayscale transition-all duration-700"
@@ -65,7 +66,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         <div className="absolute inset-0 glass-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-center p-8 bg-black/80">
           
           <h3 className={`font-headline font-black text-3xl tracking-tight uppercase ${theme.text} mb-4`}>{title}</h3>
-          <p className="font-body text-sm text-on-surface mb-6 leading-relaxed line-clamp-3">{description}</p>
+          <p className="font-body text-sm text-on-surface mb-6 leading-relaxed line-clamp-3 break-words">{description}</p>
           
           <div className="flex flex-wrap gap-2 mb-4 overflow-hidden h-14">
             {(tags || []).map(tag => (
@@ -148,7 +149,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                   <span className="material-symbols-outlined text-base">description</span>
                   Project Description
                 </h3>
-                <p className="font-body text-base text-on-surface leading-relaxed whitespace-pre-wrap">{description}</p>
+                <p className="font-body text-base text-on-surface leading-relaxed whitespace-pre-wrap break-words">{description}</p>
               </div>
               
               <div className="mb-8">
