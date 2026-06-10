@@ -70,6 +70,35 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
       return apiError('Validation failed.', 400, fieldErrors);
     }
 
+    // Get the existing project to check old order
+    const existingProject = await Project.findById(id);
+    if (!existingProject) {
+      return apiError('Project not found.', 404);
+    }
+
+    // --- Order Logic ---
+    if (typeof result.data.order === 'number' && result.data.order !== existingProject.order) {
+      const totalCount = await Project.countDocuments();
+      const oldOrder = existingProject.order;
+      // Clamp new order between 1 and totalCount
+      const newOrder = Math.max(1, Math.min(result.data.order, totalCount));
+      result.data.order = newOrder;
+
+      if (newOrder < oldOrder) {
+        // Moving to a higher position (e.g., 4 -> 2). Shift items down.
+        await Project.updateMany(
+          { order: { $gte: newOrder, $lt: oldOrder } },
+          { $inc: { order: 1 } }
+        );
+      } else if (newOrder > oldOrder) {
+        // Moving to a lower position (e.g., 2 -> 4). Shift items up.
+        await Project.updateMany(
+          { order: { $gt: oldOrder, $lte: newOrder } },
+          { $inc: { order: -1 } }
+        );
+      }
+    }
+
     const doc = await Project.findByIdAndUpdate(
       id,
       result.data,
@@ -103,6 +132,13 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
     if (!doc) {
       return apiError('Project not found.', 404);
     }
+
+    // --- Order Logic ---
+    // Shift subsequent items back to fill the gap
+    await Project.updateMany(
+      { order: { $gt: doc.order } },
+      { $inc: { order: -1 } }
+    );
 
     return ok({ deleted: true });
   });

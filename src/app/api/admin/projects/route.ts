@@ -49,6 +49,26 @@ export async function POST(request: NextRequest) {
       return apiError('Validation failed.', 400, fieldErrors);
     }
 
+    // --- Order Logic ---
+    const totalCount = await Project.countDocuments();
+    let newOrder = result.data.order;
+    
+    // Clamp newOrder or default to append
+    if (typeof newOrder !== 'number') {
+      newOrder = totalCount + 1;
+    } else {
+      newOrder = Math.max(1, Math.min(newOrder, totalCount + 1));
+    }
+    result.data.order = newOrder;
+
+    // Push down existing items if inserting in the middle
+    if (newOrder <= totalCount) {
+      await Project.updateMany(
+        { order: { $gte: newOrder } },
+        { $inc: { order: 1 } }
+      );
+    }
+
     const doc = await Project.create(result.data);
 
     return ok(doc, 201);
