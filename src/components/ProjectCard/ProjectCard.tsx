@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import { IProjectDoc } from "@/types";
 
 interface ProjectCardProps {
@@ -29,7 +32,18 @@ const colorStyles: Record<string, any> = {
 };
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
+  const [showModal, setShowModal] = useState(false);
   const { title, subtitle, description, tags, color, githubUrl, liveUrl, imageUrl } = project;
+
+  // Prevent scrolling when modal is open
+  useEffect(() => {
+    if (showModal) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+    return () => { document.body.style.overflow = 'auto'; };
+  }, [showModal]);
   
   // Use index to format the project number like '01', '02', etc.
   const numberStr = (index + 1).toString().padStart(2, '0');
@@ -53,7 +67,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           <h3 className={`font-headline font-black text-3xl tracking-tight uppercase ${theme.text} mb-4`}>{title}</h3>
           <p className="font-body text-sm text-on-surface mb-6 leading-relaxed line-clamp-3">{description}</p>
           
-          <div className="flex flex-wrap gap-2 mb-6">
+          <div className="flex flex-wrap gap-2 mb-4 overflow-hidden h-14">
             {(tags || []).map(tag => (
               <span key={tag} className={`px-3 py-1 ${theme.bg10} border ${theme.border20} ${theme.text} text-[10px] uppercase font-bold rounded`}>
                 {tag}
@@ -61,7 +75,14 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             ))}
           </div>
           
-          <div className="flex gap-4 mt-2">
+          <button 
+            onClick={() => setShowModal(true)}
+            className={`w-full flex justify-center items-center gap-2 py-2 mb-4 border border-dashed ${theme.border30} ${theme.text} ${theme.hoverBg10} transition-colors uppercase text-xs font-bold tracking-widest rounded`}
+          >
+            Show More <span className="material-symbols-outlined text-sm">open_in_full</span>
+          </button>
+          
+          <div className="flex gap-4">
             {githubUrl && (
               <a 
                 href={githubUrl} 
@@ -93,6 +114,83 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           <p className="font-body text-sm text-on-surface-variant mb-2 leading-relaxed">{subtitle}</p>
         </div>
       </div>
-    </div>
+      </div>
+
+      {/* Modal Popup */}
+      {showModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+          <div 
+            className="bg-surface-container border-4 border-outline rounded-xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-[8px_8px_0px_rgba(0,0,0,1)] animate-[pop-in_0.3s_ease-out_forwards]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className={`p-6 border-b border-outline/20 flex justify-between items-start ${theme.bg10}`}>
+              <div>
+                <h2 className={`font-headline font-black text-3xl uppercase tracking-tight ${theme.text}`}>{title}</h2>
+                <p className="font-body text-sm text-on-surface-variant mt-1">{subtitle}</p>
+              </div>
+              <button 
+                onClick={() => setShowModal(false)}
+                className="text-on-surface-variant hover:text-on-surface bg-surface border border-outline/20 hover:border-outline p-2 rounded transition-all"
+              >
+                <span className="material-symbols-outlined text-2xl">close</span>
+              </button>
+            </div>
+            
+            <div className="p-6 overflow-y-auto custom-scrollbar">
+              {imageUrl && (
+                <div className="mb-8 border-2 border-outline/20 rounded overflow-hidden">
+                  <img src={imageUrl} alt={title} className="w-full h-auto object-cover max-h-[400px]" />
+                </div>
+              )}
+              
+              <div className="mb-8">
+                <h3 className="font-label text-sm uppercase tracking-[0.2em] text-outline mb-3 flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base">description</span>
+                  Project Description
+                </h3>
+                <p className="font-body text-base text-on-surface leading-relaxed whitespace-pre-wrap">{description}</p>
+              </div>
+              
+              <div className="mb-8">
+                <h3 className="font-label text-sm uppercase tracking-[0.2em] text-outline mb-4 flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base">build</span>
+                  Tech Stack
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {(tags || []).map(tag => (
+                    <span key={tag} className={`px-4 py-2 ${theme.bg10} border ${theme.border20} ${theme.text} text-xs uppercase font-bold rounded`}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6 border-t border-outline/20 flex flex-col sm:flex-row gap-4 bg-surface-container-low">
+              {githubUrl && (
+                <a 
+                  href={githubUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className={`flex-1 flex justify-center items-center gap-2 py-4 px-6 border-2 border-outline text-on-surface hover:bg-surface transition-colors uppercase text-sm font-bold tracking-widest rounded`}
+                >
+                  View Repository <span className="material-symbols-outlined text-xl">code</span>
+                </a>
+              )}
+              {liveUrl && (
+                <a 
+                  href={liveUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className={`flex-1 flex justify-center items-center gap-2 py-4 px-6 ${theme.bg} text-on-primary hover:opacity-90 transition-opacity uppercase text-sm font-bold tracking-widest rounded shadow-[4px_4px_0px_rgba(0,0,0,0.5)] active:shadow-none active:translate-x-1 active:translate-y-1`}
+                >
+                  Live Demo <span className="material-symbols-outlined text-xl">open_in_new</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

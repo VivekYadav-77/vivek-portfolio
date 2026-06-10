@@ -44,7 +44,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     }
 
     const doc = await Achievement.findByIdAndUpdate(id, result.data, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     }).lean();
     if (!doc) return apiError('Achievement not found.', 404);

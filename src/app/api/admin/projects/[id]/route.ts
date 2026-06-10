@@ -73,7 +73,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     const doc = await Project.findByIdAndUpdate(
       id,
       result.data,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).lean();
 
     if (!doc) {

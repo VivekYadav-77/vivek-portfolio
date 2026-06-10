@@ -44,7 +44,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     }
 
     const doc = await Education.findByIdAndUpdate(id, result.data, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     }).lean();
     if (!doc) return apiError('Education entry not found.', 404);

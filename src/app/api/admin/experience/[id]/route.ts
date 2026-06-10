@@ -44,7 +44,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     }
 
     const doc = await Experience.findByIdAndUpdate(id, result.data, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     }).lean();
     if (!doc) return apiError('Experience entry not found.', 404);

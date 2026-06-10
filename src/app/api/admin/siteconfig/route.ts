@@ -61,7 +61,7 @@ export async function PATCH(request: NextRequest) {
       {},           // match any document (singleton)
       { $set: body },
       {
-        new: true,          // return updated doc
+        returnDocument: 'after',          // return updated doc
         runValidators: true,
         upsert: true,       // create if none exists
       }
