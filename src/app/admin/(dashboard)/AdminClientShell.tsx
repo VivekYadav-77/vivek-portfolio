@@ -88,7 +88,7 @@ export default function AdminClientShell({
               Docs
             </a>
             <div className="flex gap-2">
-              <ColorThemeToggle />
+              <ColorThemeToggle direction="up" />
               <ThemeToggle />
             </div>
           </div>

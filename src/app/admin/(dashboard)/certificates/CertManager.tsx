@@ -170,16 +170,28 @@ export default function CertManager({ initialData }: { initialData: ICertificate
             </div>
             <div className="col-span-1 md:col-span-2">
               <label className="admin-label-bold block mb-2 uppercase opacity-80">Image Upload (Cloudinary)</label>
-              <div className="flex items-center gap-6 p-4 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)] border-dashed">
-                <div className="flex-1">
-                  <CloudinaryUpload 
-                    folder="certificates" 
-                    onUploadSuccess={(url) => setFormData({ ...formData, imageUrl: url })} 
-                  />
-                </div>
-                {formData.imageUrl && (
-                  <div className="admin-icon-frame w-32 h-24 overflow-hidden flex justify-center bg-white neo-shadow-xs">
-                    <img src={formData.imageUrl} className="h-full object-contain" alt="Preview" />
+              <div className="flex flex-col md:flex-row items-center gap-6 p-4 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)] border-dashed">
+                {!formData.imageUrl ? (
+                  <div className="flex-1 w-full">
+                    <CloudinaryUpload 
+                      folder="certificates" 
+                      onUploadSuccess={(url) => setFormData({ ...formData, imageUrl: url })} 
+                    />
+                  </div>
+                ) : (
+                  <div className="relative w-full h-48 overflow-hidden flex justify-center items-center bg-[var(--color-admin-surface)] border-2 border-[var(--color-admin-border)] group">
+                    <img src={formData.imageUrl} className="h-full w-full object-contain p-2" alt="Preview" />
+                    <div className="absolute inset-0 bg-[var(--color-admin-text)]/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-[2px]">
+                      <button 
+                        type="button" 
+                        onClick={() => setFormData({...formData, imageUrl: ""})} 
+                        className="bg-[var(--color-admin-error)] text-white font-label-bold uppercase px-4 py-2 flex items-center gap-2 border-2 border-[var(--color-admin-text)] shadow-[4px_4px_0_var(--color-admin-text)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+                        title="Remove Image"
+                      >
+                        <span className="material-symbols-outlined text-[20px]">delete</span>
+                        REMOVE
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>

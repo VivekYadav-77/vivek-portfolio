@@ -10,7 +10,7 @@ const THEMES: { id: ColorTheme; label: string; color: string }[] = [
   { id: "gold", label: "Gold", color: "#fbbf24" },
 ];
 
-export default function ColorThemeToggle() {
+export default function ColorThemeToggle({ direction = "down" }: { direction?: "up" | "down" } = {}) {
   const { colorTheme, setColorTheme } = useColorTheme();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -43,7 +43,7 @@ export default function ColorThemeToggle() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 p-2 bg-[var(--color-surface)] border-2 border-[var(--color-outline)] rounded-xl shadow-2xl flex flex-col gap-1 min-w-[120px] z-[100]">
+        <div className={`absolute right-0 ${direction === "up" ? "bottom-full mb-2" : "top-full mt-2"} p-2 bg-[var(--color-surface)] border-2 border-[var(--color-outline)] rounded-xl shadow-2xl flex flex-col gap-1 min-w-[120px] z-[100]`}>
           {THEMES.map((theme) => (
             <button
               key={theme.id}

@@ -222,15 +222,24 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
             <div className="flex flex-col gap-1.5 mt-2">
               <label className="admin-label-bold uppercase text-xs border-b-2 border-black pb-1 mb-2">Thumbnail Uplink</label>
               <div className="flex flex-col gap-4">
-                <div className="w-full">
-                  <CloudinaryUpload folder="projects" onUploadSuccess={(url) => setFormData({ ...formData, imageUrl: url })} />
-                </div>
-                {formData.imageUrl && (
-                  <div className="admin-card p-1 bg-white h-24 overflow-hidden relative group">
-                    <img src={formData.imageUrl} className="w-full h-full object-cover" alt="Preview" />
-                    <button type="button" onClick={() => setFormData({...formData, imageUrl: ""})} className="absolute top-1 right-1 bg-black text-white p-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <span className="material-symbols-outlined text-[16px] block">close</span>
-                    </button>
+                {!formData.imageUrl ? (
+                  <div className="w-full">
+                    <CloudinaryUpload folder="projects" onUploadSuccess={(url) => setFormData({ ...formData, imageUrl: url })} />
+                  </div>
+                ) : (
+                  <div className="relative w-full h-48 overflow-hidden flex justify-center items-center bg-[var(--color-admin-surface)] border-2 border-[var(--color-admin-border)] group">
+                    <img src={formData.imageUrl} className="h-full w-full object-cover" alt="Preview" />
+                    <div className="absolute inset-0 bg-[var(--color-admin-text)]/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-[2px]">
+                      <button 
+                        type="button" 
+                        onClick={() => setFormData({...formData, imageUrl: ""})} 
+                        className="bg-[var(--color-admin-error)] text-white font-label-bold uppercase px-4 py-2 flex items-center gap-2 border-2 border-[var(--color-admin-text)] shadow-[4px_4px_0_var(--color-admin-text)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+                        title="Remove Image"
+                      >
+                        <span className="material-symbols-outlined text-[20px]">delete</span>
+                        REMOVE
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
