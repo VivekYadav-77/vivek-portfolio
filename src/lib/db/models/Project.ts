@@ -45,7 +45,7 @@ const ProjectSchema = new Schema<ProjectDocument>(
       type: String,
       required: [true, 'Project colour theme is required'],
       enum: {
-        values: ['primary', 'secondary', 'tertiary'] as ProjectColor[],
+        values: ['primary', 'secondary', 'tertiary', 'accent', 'gold', 'emerald', 'rose'] as ProjectColor[],
         message: '{VALUE} is not a valid colour theme',
       },
     },
@@ -92,9 +92,9 @@ const ProjectSchema = new Schema<ProjectDocument>(
 ProjectSchema.index({ isVisible: 1, order: 1 });
 
 // ─────────────────────────────────────────────────────────────
-// Model (prevent re-compilation in Next.js hot-reload)
+// Model (Force re-compilation to catch schema updates)
 // ─────────────────────────────────────────────────────────────
-const Project: Model<ProjectDocument> =
-  mongoose.models.Project || mongoose.model<ProjectDocument>('Project', ProjectSchema);
+delete mongoose.models.Project;
+const Project: Model<ProjectDocument> = mongoose.model<ProjectDocument>('Project', ProjectSchema);
 
 export default Project;

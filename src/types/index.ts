@@ -13,7 +13,7 @@
 // ─────────────────────────────────────────────────────────────
 
 /** Accent colour theme applied to a project card. */
-export type ProjectColor = 'primary' | 'secondary' | 'tertiary';
+export type ProjectColor = 'primary' | 'secondary' | 'tertiary' | 'accent' | 'gold' | 'emerald' | 'rose';
 
 /** Base project fields (used for create / update payloads). */
 export interface IProject {

@@ -28,6 +28,26 @@ const colorStyles: Record<string, any> = {
     text: 'text-error', bg: 'bg-error', bg10: 'bg-error/10',
     border: 'border-error', border20: 'border-error/20', border30: 'border-error/30',
     hoverBg10: 'hover:bg-error/10'
+  },
+  accent: {
+    text: 'text-accent', bg: 'bg-accent', bg10: 'bg-accent/10',
+    border: 'border-accent', border20: 'border-accent/20', border30: 'border-accent/30',
+    hoverBg10: 'hover:bg-accent/10'
+  },
+  gold: {
+    text: 'text-gold', bg: 'bg-gold', bg10: 'bg-gold/10',
+    border: 'border-gold', border20: 'border-gold/20', border30: 'border-gold/30',
+    hoverBg10: 'hover:bg-gold/10'
+  },
+  emerald: {
+    text: 'text-emerald', bg: 'bg-emerald', bg10: 'bg-emerald/10',
+    border: 'border-emerald', border20: 'border-emerald/20', border30: 'border-emerald/30',
+    hoverBg10: 'hover:bg-emerald/10'
+  },
+  rose: {
+    text: 'text-rose', bg: 'bg-rose', bg10: 'bg-rose/10',
+    border: 'border-rose', border20: 'border-rose/20', border30: 'border-rose/30',
+    hoverBg10: 'hover:bg-rose/10'
   }
 };
 

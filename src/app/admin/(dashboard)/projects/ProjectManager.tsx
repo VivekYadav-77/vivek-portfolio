@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { IProjectDoc, IProject } from "@/types";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
@@ -196,9 +197,13 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
               <div className="flex flex-col gap-1.5">
                 <label className="admin-label-bold uppercase text-xs">Theme Color</label>
                 <select className="admin-input" value={formData.color || "primary"} onChange={e => setFormData({ ...formData, color: e.target.value as any })}>
-                  <option value="primary">Mint</option>
-                  <option value="secondary">Yellow</option>
-                  <option value="tertiary">Pink</option>
+                  <option value="primary">Mint (Primary)</option>
+                  <option value="secondary">Yellow (Secondary)</option>
+                  <option value="tertiary">Pink (Tertiary)</option>
+                  <option value="accent">Purple (Accent)</option>
+                  <option value="gold">Gold</option>
+                  <option value="emerald">Emerald</option>
+                  <option value="rose">Rose</option>
                 </select>
               </div>
             </div>
@@ -255,8 +260,15 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
       {/* Project Nodes Grid */}
       <section className="col-span-1 lg:col-span-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--spacing-admin-gutter)]">
+          <AnimatePresence mode="popLayout">
            {projects.map((project, i) => (
-              <div key={project._id} id={`project-${project._id}`} className="admin-card bg-white flex flex-col hover:-translate-y-2 transition-transform duration-300 sway-animation" style={{ animationDelay: `${i * 0.1}s` }}>
+              <motion.div 
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                key={project._id} id={`project-${project._id}`} className="admin-card bg-white flex flex-col hover:-translate-y-2 transition-transform duration-300 sway-animation" style={{ animationDelay: `${i * 0.1}s` }}>
                  <div className="h-48 border-b-2 border-[var(--color-admin-border)] relative overflow-hidden bg-[var(--color-admin-surface-container)] flex items-center justify-center group">
                     {project.imageUrl ? (
                       <img src={project.imageUrl} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt={project.title} />
@@ -327,8 +339,9 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                      <button onClick={() => handleDelete(project._id)} className="bg-[var(--color-admin-surface)] border-2 border-black p-2 admin-label-bold uppercase hover:bg-[var(--color-admin-pink)] hover:text-white transition-colors text-xs text-center group" title="Delete Archive"><span className="material-symbols-outlined text-[16px] group-hover:scale-110 transition-transform block">delete</span></button>
                    </div>
                  </div>
-              </div>
+              </motion.div>
            ))}
+          </AnimatePresence>
            
            {projects.length === 0 && (
              <div className="col-span-full py-16 text-center border-2 border-dashed border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)] admin-body-md opacity-60">

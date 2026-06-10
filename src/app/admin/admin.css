@@ -21,10 +21,13 @@
   --color-admin-text: #1A1C1C;
   --color-admin-muted: #3A4A43;
 
-  /* Accent Palette — Acid Neon */
   --color-admin-mint: #00FFC2;
   --color-admin-pink: #FF10F0;
   --color-admin-yellow: #FFF000;
+  --color-admin-accent: #c084fc;
+  --color-admin-gold: #fbbf24;
+  --color-admin-emerald: #10b981;
+  --color-admin-rose: #f43f5e;
 
   /* Semantic Colors */
   --color-admin-primary: #006C50;
@@ -77,6 +80,10 @@ html.dark {
   --color-admin-mint: #00FFB8;
   --color-admin-pink: #FF30F0;
   --color-admin-yellow: #FFF000;
+  --color-admin-accent: #c084fc;
+  --color-admin-gold: #fbbf24;
+  --color-admin-emerald: #10b981;
+  --color-admin-rose: #f43f5e;
 
   --color-admin-primary: #00E1AB;
   --color-admin-on-primary: #002116;

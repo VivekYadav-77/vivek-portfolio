@@ -46,7 +46,7 @@ const CertificateSchema = new Schema<CertificateDocument>(
       type: String,
       required: [true, 'Accent colour is required'],
       enum: {
-        values: ['primary', 'secondary', 'tertiary'] as ProjectColor[],
+        values: ['primary', 'secondary', 'tertiary', 'accent', 'gold', 'emerald', 'rose'] as ProjectColor[],
         message: '{VALUE} is not a valid colour theme',
       },
       default: 'primary',
@@ -77,8 +77,8 @@ CertificateSchema.index({ isVisible: 1, order: 1 });
 // ─────────────────────────────────────────────────────────────
 // Model
 // ─────────────────────────────────────────────────────────────
+delete mongoose.models.Certificate;
 const Certificate: Model<CertificateDocument> =
-  mongoose.models.Certificate ||
   mongoose.model<CertificateDocument>('Certificate', CertificateSchema);
 
 export default Certificate;

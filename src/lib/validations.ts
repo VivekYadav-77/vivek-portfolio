@@ -43,8 +43,8 @@ export const projectSchema = z.object({
     .array(z.string().trim().min(1))
     .min(1, 'At least one tag is required')
     .max(15, 'Maximum 15 tags allowed'),
-  color: z.enum(['primary', 'secondary', 'tertiary'], {
-    message: 'Invalid colour theme. Must be primary, secondary, or tertiary',
+  color: z.enum(['primary', 'secondary', 'tertiary', 'accent', 'gold', 'emerald', 'rose'], {
+    message: 'Invalid colour theme. Must be one of the allowed themes',
   }),
   githubUrl: urlString,
   liveUrl: optionalUrl,
@@ -64,7 +64,7 @@ export const certificateSchema = z.object({
   date: requiredString.max(50, 'Date must be 50 characters or fewer'),
   verifyUrl: optionalUrl,
   imageUrl: urlString,
-  color: z.enum(['primary', 'secondary', 'tertiary']).default('primary'),
+  color: z.enum(['primary', 'secondary', 'tertiary', 'accent', 'gold', 'emerald', 'rose']).default('primary'),
   order: sortOrder,
   isVisible: z.boolean().default(true),
 });
