@@ -5,19 +5,7 @@ interface StackProps {
 }
 
 export default function Stack({ techStacks }: StackProps) {
-  // Define exactly 10 fixed positions perfectly orbiting the center hub (which spans col 2-3, row 2)
-  const nodeClasses = [
-    "md:col-start-1 md:row-start-1", // 1: Top Far Left
-    "md:col-start-2 md:row-start-1", // 2: Top Mid Left
-    "md:col-start-3 md:row-start-1", // 3: Top Mid Right
-    "md:col-start-4 md:row-start-1", // 4: Top Far Right
-    "md:col-start-1 md:row-start-2", // 5: Mid Far Left
-    "md:col-start-4 md:row-start-2", // 6: Mid Far Right
-    "md:col-start-1 md:row-start-3", // 7: Bottom Far Left
-    "md:col-start-2 md:row-start-3", // 8: Bottom Mid Left
-    "md:col-start-3 md:row-start-3", // 9: Bottom Mid Right
-    "md:col-start-4 md:row-start-3", // 10: Bottom Far Right
-  ];
+
 
   const colorMap: Record<string, { text: string; border: string; shadow: string; hoverShadow: string; badge: string; icon: string }> = {
     primary: { text: "text-primary", border: "border-primary/20", shadow: "shadow-[0_0_20px_color-mix(in_srgb,var(--color-primary)_10%,transparent)]", hoverShadow: "hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-primary)_20%,transparent)]", badge: "bg-primary/5 text-primary border-primary/10", icon: "data_object" },
@@ -31,76 +19,261 @@ export default function Stack({ techStacks }: StackProps) {
 
   const fallbackColors = Object.values(colorMap);
 
-  return (
-    <section className="py-24 bg-surface-container-low px-8 md:px-12 relative overflow-hidden" id="stack">
-      <div className="max-w-[90rem] mx-auto">
-        <div className="mb-16 flex flex-col md:flex-row md:items-end gap-6">
-          <h2 className="font-headline font-black text-6xl tracking-tighter uppercase text-on-surface">SYSTEM<br />TOPOLOGY</h2>
-          <div className="h-px flex-grow bg-outline-variant/30 mb-4 hidden md:block"></div>
-          <div className="font-label text-xs tracking-[0.2em] text-outline uppercase mb-4">[ TECHNICAL_INFRASTRUCTURE_GRAPH ]</div>
+  const total = techStacks.length;
+  const mid = Math.ceil(total / 2);
+  const leftStacks = techStacks.slice(0, mid);
+  const rightStacks = techStacks.slice(mid);
+  const colorKeys = Object.keys(colorMap);
+
+  const CardContent = ({ stack, color, colorName }: { stack: typeof techStacks[0], color: typeof fallbackColors[0], colorName: string }) => (
+    <div 
+      className="relative w-full rounded-xl overflow-hidden tech-glass group transition-all duration-500 hover:scale-[1.03]"
+      style={{ '--glow-color': `var(--color-${colorName})` } as React.CSSProperties}
+    >
+      {/* Animated glow on hover */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-[0.15] transition-opacity duration-700 pointer-events-none"
+           style={{ background: `radial-gradient(circle at 50% 50%, var(--glow-color) 0%, transparent 70%)` }}></div>
+           
+      {/* Top Accent Line */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] opacity-40 group-hover:opacity-100 transition-opacity duration-500"
+           style={{ background: `linear-gradient(90deg, transparent, var(--glow-color), transparent)` }}></div>
+
+      <div className="relative z-10 p-5 md:p-6 h-full flex flex-col">
+        <div className="flex items-center justify-between mb-5">
+           <div className="flex items-center gap-3">
+             <span className="material-symbols-outlined text-[var(--glow-color)] drop-shadow-[0_0_12px_var(--glow-color)] text-2xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
+               {stack.icon || color.icon}
+             </span>
+             <h3 className="font-label font-bold tracking-[0.15em] uppercase text-xs md:text-sm text-on-surface">
+               // {stack.category}
+             </h3>
+           </div>
+           <div className="font-mono text-[10px] opacity-30 group-hover:opacity-80 transition-opacity duration-500 text-[var(--glow-color)] hidden md:block border border-[var(--glow-color)]/30 px-2 py-0.5 rounded backdrop-blur-sm">
+             SYS.N_{stack.order?.toString().padStart(2, '0') || '00'}
+           </div>
         </div>
         
-        <div className="relative min-h-[600px] flex items-center justify-center">
-          {/* Animated SVG Background Lines */}
-          <svg 
-            className="absolute inset-0 w-full h-full pointer-events-none opacity-60 dark:opacity-20 hidden md:block" 
-            preserveAspectRatio="xMidYMid slice" 
-            viewBox="0 0 1000 600"
-          >
-            <path className="topology-line stroke-secondary stroke-1 fill-none" d="M500 300 L125 100"></path>
-            <path className="topology-line stroke-primary stroke-2 fill-none" d="M500 300 L375 100"></path>
-            <path className="topology-line stroke-tertiary stroke-2 fill-none" d="M500 300 L625 100"></path>
-            <path className="topology-line stroke-on-surface stroke-1 fill-none opacity-50" d="M500 300 L875 100"></path>
-            <path className="topology-line stroke-secondary stroke-2 fill-none" d="M500 300 L125 300"></path>
-            <path className="topology-line stroke-primary stroke-2 fill-none" d="M500 300 L875 300"></path>
-            <path className="topology-line stroke-tertiary stroke-1 fill-none opacity-50" d="M500 300 L125 500"></path>
-            <path className="topology-line stroke-primary stroke-2 fill-none" d="M500 300 L375 500"></path>
-            <path className="topology-line stroke-secondary stroke-2 fill-none" d="M500 300 L625 500"></path>
-            <path className="topology-line stroke-tertiary stroke-1 fill-none" d="M500 300 L875 500"></path>
-          </svg>
+        <div className="flex flex-wrap gap-2 md:gap-2.5 mt-auto">
+          {stack.items.map(item => (
+            <span 
+              key={item.name} 
+              className="flex items-center gap-1.5 px-3 py-1.5 text-[10px] md:text-[11px] font-bold rounded bg-black/30 hover:bg-black/60 text-on-surface cursor-default transition-all duration-300 uppercase tracking-wider border border-white/5 group-hover:border-[var(--glow-color)]/30 relative overflow-hidden group/item"
+            >
+              {/* Subtle item hover effect */}
+              <div className="absolute inset-0 opacity-0 group-hover/item:opacity-20 transition-opacity duration-300 pointer-events-none" style={{ backgroundColor: 'var(--glow-color)' }}></div>
+              
+              {item.icon && (
+                item.icon.startsWith("http") || item.icon.startsWith("/") ? (
+                  <img src={item.icon} alt={item.name} className="w-3.5 h-3.5 object-contain relative z-10 drop-shadow-md group-hover/item:scale-110 transition-transform" />
+                ) : (
+                  <i className={`${item.icon} text-[14px] relative z-10 group-hover/item:text-[var(--glow-color)] transition-colors`}></i>
+                )
+              )}
+              <span className="relative z-10 group-hover/item:text-white">{item.name}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+      
+      {/* Sci-fi corners */}
+      <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 opacity-20 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ borderColor: 'var(--glow-color)' }}></div>
+      <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 opacity-20 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ borderColor: 'var(--glow-color)' }}></div>
+    </div>
+  );
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10 w-full max-w-full">
-            {/* Center Hub */}
-            <div className="md:col-start-2 md:col-span-2 md:row-start-2 flex justify-center items-center">
-              <div className="w-40 h-40 rounded-full border-4 border-dashed border-outline-variant/50 flex items-center justify-center bg-surface/50 backdrop-blur-md hover:scale-110 transition-transform duration-500 group relative z-20">
-                <span className="material-symbols-outlined text-4xl text-outline-variant group-hover:text-primary transition-colors">settings_input_component</span>
-              </div>
+  return (
+    <section className="py-24 bg-surface-container-low px-4 md:px-8 relative overflow-hidden" id="stack">
+      {/* Custom Animations */}
+      <style>{`
+        @keyframes scanline {
+          0% { transform: translateY(-100%); opacity: 0; }
+          20% { opacity: 1; }
+          80% { opacity: 1; }
+          100% { transform: translateY(1000%); opacity: 0; }
+        }
+        @keyframes flow-left {
+          0% { transform: translateX(100%); opacity: 0; }
+          20% { opacity: 1; }
+          80% { opacity: 1; }
+          100% { transform: translateX(-100%); opacity: 0; }
+        }
+        @keyframes flow-right {
+          0% { transform: translateX(-100%); opacity: 0; }
+          20% { opacity: 1; }
+          80% { opacity: 1; }
+          100% { transform: translateX(100%); opacity: 0; }
+        }
+        @keyframes pulse-core {
+          0%, 100% { opacity: 0.8; transform: scale(0.95); box-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.2); }
+          50% { opacity: 1; transform: scale(1.05); box-shadow: 0 0 50px rgba(var(--color-primary-rgb), 0.6); }
+        }
+        @keyframes rotate-slow {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        @keyframes rotate-slow-reverse {
+          0% { transform: rotate(360deg); }
+          100% { transform: rotate(0deg); }
+        }
+        .tech-glass {
+          background: linear-gradient(135deg, rgba(var(--color-surface-container-rgb), 0.8) 0%, rgba(var(--color-surface-container-low-rgb), 0.4) 100%);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(255,255,255,0.05);
+          box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+      `}</style>
+
+      {/* Decorative Background Grid */}
+      <div className="absolute inset-0 pointer-events-none opacity-5 dark:opacity-10" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-96 bg-primary/5 blur-[100px] pointer-events-none rounded-full"></div>
+
+      <div className="max-w-[90rem] mx-auto relative z-10">
+        <div className="mb-20 flex flex-col items-center md:items-start gap-4 text-center md:text-left relative">
+          <div className="font-mono text-xs tracking-[0.3em] text-primary uppercase flex items-center gap-2">
+            <span className="w-2 h-2 bg-primary animate-pulse"></span>
+            SYS.TOPOLOGY_ACTIVE
+          </div>
+          <h2 className="font-headline font-black text-5xl md:text-7xl tracking-tighter uppercase text-on-surface drop-shadow-sm">
+            ARCHITECTURE
+          </h2>
+          <div className="h-[2px] w-full max-w-md bg-gradient-to-r from-primary via-secondary to-transparent mt-2"></div>
+        </div>
+        
+        {/* --- MOBILE VIEW (< md) --- */}
+        <div className="flex md:hidden flex-col items-center relative w-full pt-4">
+          {/* Central Data Spine */}
+          <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[2px] bg-outline-variant/10 z-0"></div>
+          <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[2px] overflow-hidden z-0">
+             <div className="w-full h-48 bg-gradient-to-b from-transparent via-primary to-transparent animate-[scanline_4s_linear_infinite] opacity-60"></div>
+          </div>
+          
+          {/* Reactor Core Hub */}
+          <div className="relative z-10 mb-12 flex items-center justify-center bg-surface-container-low/60 backdrop-blur-md rounded-full shadow-[0_0_30px_rgba(var(--color-primary-rgb),0.1)] p-4">
+            <div className="relative w-32 h-32 flex items-center justify-center group cursor-crosshair">
+               {/* Orbit 1 */}
+               <div className="absolute inset-0 rounded-full border border-primary/20 border-t-primary/60 animate-[rotate-slow_15s_linear_infinite]"></div>
+               {/* Orbit 2 */}
+               <div className="absolute inset-2 rounded-full border border-secondary/20 border-b-secondary/60 animate-[rotate-slow-reverse_10s_linear_infinite]"></div>
+               {/* Orbit 3 (Inner dashed) */}
+               <div className="absolute inset-4 rounded-full border border-dashed border-tertiary/30 animate-[rotate-slow_20s_linear_infinite]"></div>
+               
+               {/* Core */}
+               <div className="absolute inset-8 rounded-full bg-surface-container-highest border border-primary/30 flex items-center justify-center animate-[pulse-core_4s_ease-in-out_infinite] z-10">
+                  <span className="material-symbols-outlined text-3xl text-primary drop-shadow-[0_0_10px_rgba(var(--color-primary-rgb),0.8)]">
+                    hub
+                  </span>
+               </div>
+               
+               {/* Ambient Core Glow */}
+               <div className="absolute inset-10 rounded-full bg-primary/20 blur-xl pointer-events-none group-hover:bg-primary/30 transition-colors duration-700"></div>
             </div>
+          </div>
 
-            {/* Dynamic Nodes from Database */}
+          <div className="flex flex-col gap-8 w-full max-w-[340px] relative z-10">
             {techStacks.map((stack, index) => {
-              // Nodes 1-10 get fixed radial positions, Nodes 11+ flow naturally (though limited to 10 by admin)
-              const posClass = index < nodeClasses.length ? nodeClasses[index] : "";
-              const color = colorMap[stack.color as string] || fallbackColors[index % fallbackColors.length];
-
+              const colorName = stack.color && colorKeys.includes(stack.color as string) ? stack.color as string : colorKeys[index % colorKeys.length];
+              const color = colorMap[colorName] || fallbackColors[index % fallbackColors.length];
               return (
-                <div key={stack.category} className={`${posClass} flex justify-center items-center`}>
-                  <div className={`p-6 bg-surface-container border ${color.border} rounded-xl ${color.shadow} ${color.hoverShadow} hover:scale-105 transition-all duration-300 w-full max-w-[240px]`}>
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className={`material-symbols-outlined ${color.text}`}>{stack.icon || color.icon}</span>
-                      <h3 className="font-headline font-bold tracking-tight uppercase">{stack.category}</h3>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {stack.items.map(item => (
-                        <span key={item.name} className={`flex items-center gap-1.5 px-2 py-1 text-[10px] font-bold border rounded ${color.badge}`}>
-                          {item.icon && (
-                            item.icon.startsWith("http") || item.icon.startsWith("/") ? (
-                              <img src={item.icon} alt={item.name} className="w-3.5 h-3.5 object-contain" />
-                            ) : (
-                              <i className={`${item.icon} text-[14px]`}></i>
-                            )
-                          )}
-                          {item.name.toUpperCase()}
-                        </span>
-                      ))}
-                    </div>
+                <div key={stack.category} className="w-full relative group">
+                  <CardContent stack={stack} color={color} colorName={colorName} />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* --- TABLET & DESKTOP VIEW (>= md) --- */}
+        <div className="hidden md:grid grid-cols-[1fr_auto_1fr] gap-x-4 lg:gap-x-12 w-full max-w-7xl mx-auto relative mt-8">
+          
+          {/* Left Column */}
+          <div className="flex flex-col gap-8 lg:gap-12 items-end justify-center py-8 relative z-10">
+            {leftStacks.map((stack, index) => {
+              const colorName = stack.color && colorKeys.includes(stack.color as string) ? stack.color as string : colorKeys[index % colorKeys.length];
+              const color = colorMap[colorName] || fallbackColors[index % fallbackColors.length];
+              return (
+                <div key={stack.category} className="relative flex w-full max-w-[340px] lg:max-w-[420px] justify-end group">
+                  {/* Animated Data Flow Line */}
+                  <div className="absolute top-1/2 -right-[32px] lg:-right-[80px] w-[32px] lg:w-[80px] h-[2px] z-0 overflow-hidden rounded-full">
+                     <div className="absolute inset-0 bg-outline-variant/10"></div>
+                     <div 
+                       className="absolute top-0 bottom-0 w-[50%] opacity-70 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_8px_currentColor]"
+                       style={{ 
+                         background: `linear-gradient(90deg, transparent, var(--color-${colorName}))`,
+                         animation: `flow-right 3s linear infinite`,
+                         animationDelay: `${index * 0.4}s` 
+                       }}
+                     ></div>
+                  </div>
+                  <div className="relative z-10 w-full">
+                    <CardContent stack={stack} color={color} colorName={colorName} />
                   </div>
                 </div>
               );
             })}
-            
           </div>
+
+          {/* Center Column (Futuristic Core) */}
+          <div className="relative flex flex-col items-center justify-center w-8 lg:w-16 z-0">
+             {/* Central Data Spine */}
+             <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[2px] bg-outline-variant/10"></div>
+             <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[2px] overflow-hidden">
+                <div className="w-full h-48 bg-gradient-to-b from-transparent via-primary to-transparent animate-[scanline_4s_linear_infinite] opacity-60"></div>
+             </div>
+             
+             {/* Reactor Core Hub */}
+             <div className="relative z-20 py-12 flex items-center justify-center bg-surface-container-low/60 backdrop-blur-md rounded-full shadow-[0_0_50px_rgba(var(--color-primary-rgb),0.1)]">
+                <div className="relative w-32 h-32 lg:w-48 lg:h-48 flex items-center justify-center group cursor-crosshair">
+                   {/* Orbit 1 */}
+                   <div className="absolute inset-0 rounded-full border border-primary/20 border-t-primary/60 animate-[rotate-slow_15s_linear_infinite]"></div>
+                   {/* Orbit 2 */}
+                   <div className="absolute inset-2 rounded-full border border-secondary/20 border-b-secondary/60 animate-[rotate-slow-reverse_10s_linear_infinite]"></div>
+                   {/* Orbit 3 (Inner dashed) */}
+                   <div className="absolute inset-5 rounded-full border border-dashed border-tertiary/30 animate-[rotate-slow_20s_linear_infinite]"></div>
+                   
+                   {/* Core */}
+                   <div className="absolute inset-10 lg:inset-12 rounded-full bg-surface-container-highest border border-primary/30 flex items-center justify-center animate-[pulse-core_4s_ease-in-out_infinite] z-10">
+                      <span className="material-symbols-outlined text-3xl lg:text-5xl text-primary drop-shadow-[0_0_10px_rgba(var(--color-primary-rgb),0.8)]">
+                        hub
+                      </span>
+                   </div>
+                   
+                   {/* Ambient Core Glow */}
+                   <div className="absolute inset-12 rounded-full bg-primary/20 blur-2xl pointer-events-none group-hover:bg-primary/30 transition-colors duration-700"></div>
+                </div>
+             </div>
+          </div>
+
+          {/* Right Column */}
+          <div className="flex flex-col gap-8 lg:gap-12 items-start justify-center py-8 relative z-10">
+            {rightStacks.map((stack, index) => {
+              const actualIndex = index + mid;
+              const colorName = stack.color && colorKeys.includes(stack.color as string) ? stack.color as string : colorKeys[actualIndex % colorKeys.length];
+              const color = colorMap[colorName] || fallbackColors[actualIndex % fallbackColors.length];
+              return (
+                <div key={stack.category} className="relative flex w-full max-w-[340px] lg:max-w-[420px] justify-start group">
+                  {/* Animated Data Flow Line */}
+                  <div className="absolute top-1/2 -left-[32px] lg:-left-[80px] w-[32px] lg:w-[80px] h-[2px] z-0 overflow-hidden rounded-full">
+                     <div className="absolute inset-0 bg-outline-variant/10"></div>
+                     <div 
+                       className="absolute top-0 bottom-0 w-[50%] opacity-70 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_8px_currentColor]"
+                       style={{ 
+                         background: `linear-gradient(-90deg, transparent, var(--color-${colorName}))`,
+                         animation: `flow-left 3s linear infinite`,
+                         animationDelay: `${index * 0.4}s` 
+                       }}
+                     ></div>
+                  </div>
+                  <div className="relative z-10 w-full">
+                    <CardContent stack={stack} color={color} colorName={colorName} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
         </div>
+
       </div>
     </section>
   );
