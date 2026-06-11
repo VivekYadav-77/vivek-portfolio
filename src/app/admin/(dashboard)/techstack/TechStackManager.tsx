@@ -304,7 +304,8 @@ function CustomDropdown({ options, value, onChange, placeholder }: { options: {v
          className="admin-input neo-shadow-xs flex justify-between items-center w-full text-left cursor-pointer bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] select-none"
          onClick={() => setIsOpen(!isOpen)}
        >
-         <span className="truncate opacity-90">
+         <span className="truncate opacity-90 flex items-center gap-2">
+           {value && value.startsWith("devicon-") && <i className={`${value} colored text-xl`}></i>}
            {value ? options.find(o => o.value === value)?.label || value : placeholder}
          </span>
          <span className="material-symbols-outlined">{isOpen ? 'expand_less' : 'expand_more'}</span>
@@ -323,9 +324,10 @@ function CustomDropdown({ options, value, onChange, placeholder }: { options: {v
               {options.map(o => (
                  <div 
                    key={o.value} 
-                   className="p-3 border-b-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-primary-container)] hover:text-black cursor-pointer admin-label-bold transition-colors"
+                   className="p-3 border-b-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-primary-container)] hover:text-black cursor-pointer admin-label-bold transition-colors flex items-center gap-3"
                    onClick={() => { onChange(o.value); setIsOpen(false); }}
                  >
+                   {o.value.startsWith("devicon-") && <i className={`${o.value} colored text-xl`}></i>}
                    {o.label}
                  </div>
               ))}
@@ -682,11 +684,16 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
                   {stack.category} NODE
                 </h3>
                 
-                <p className="admin-body-md text-[var(--color-admin-muted)] mb-6 min-h-[48px] line-clamp-2">
+                <div className="flex flex-wrap gap-2 mb-6 min-h-[48px]">
                   {stack.items && stack.items.length > 0 
-                    ? stack.items.map(item => item.name).join(" • ")
-                    : "No active synapses installed."}
-                </p>
+                    ? stack.items.map((item, idx) => (
+                        <span key={idx} className="bg-[var(--color-admin-surface-container)] px-2 py-1 flex items-center gap-2 border border-[var(--color-admin-border)] text-xs admin-label-bold text-[var(--color-admin-text)] transition-colors hover:border-[var(--color-admin-primary)]" title={item.name}>
+                          {item.icon && item.icon.startsWith("devicon-") && <i className={`${item.icon} colored text-sm`}></i>}
+                          {item.name}
+                        </span>
+                      ))
+                    : <p className="admin-body-md text-[var(--color-admin-muted)]">No active synapses installed.</p>}
+                </div>
                 
                 <div className="flex justify-between items-center pt-4 border-t-2 border-[var(--color-admin-border)] border-dashed">
                   <div className="flex items-center gap-3">
