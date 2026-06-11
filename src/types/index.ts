@@ -106,6 +106,8 @@ export interface ITechStack {
   category: TechCategory;
   /** Material Symbols icon name for the category header */
   icon: string;
+  /** Accent colour theme applied to the tech stack category card */
+  color?: ProjectColor;
   /** Technologies belonging to this category */
   items: ITechItem[];
   /** Sort order for admin-controlled ordering */

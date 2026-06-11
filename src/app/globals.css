@@ -118,47 +118,95 @@ html.light {
 }
 
 /* ============================================================
-   Global Color Themes (Overrides base primary colors)
+   Global Color Themes (Harmonic Palettes)
    ============================================================ */
 
-/* Indigo (Original) */
+/* Indigo (Cool, Blues & Purples) */
 html[data-color-theme="indigo"] {
-  --clr-primary: #818cf8 !important;
-  --clr-primary-container: #6366f1 !important;
+  --clr-primary: #818cf8 !important;         /* Indigo */
+  --clr-primary-container: #4f46e5 !important;
+  --clr-secondary: #38bdf8 !important;       /* Sky */
+  --clr-tertiary: #c084fc !important;        /* Purple */
+  --clr-accent: #e879f9 !important;          /* Fuchsia */
+  --clr-gold: #60a5fa !important;            /* Blue */
+  --clr-emerald: #2dd4bf !important;         /* Teal */
+  --clr-rose: #f472b6 !important;            /* Pink */
 }
 html.light[data-color-theme="indigo"] {
   --clr-primary: #4f46e5 !important;
   --clr-primary-container: #818cf8 !important;
+  --clr-secondary: #0284c7 !important;
+  --clr-tertiary: #9333ea !important;
+  --clr-accent: #c026d3 !important;
+  --clr-gold: #2563eb !important;
+  --clr-emerald: #0d9488 !important;
+  --clr-rose: #db2777 !important;
 }
 
-/* Mint */
+/* Mint (Greens, Teals & Cyans) */
 html[data-color-theme="mint"] {
-  --clr-primary: #00FFB8 !important;
+  --clr-primary: #00FFB8 !important;         /* Mint */
   --clr-primary-container: #004D38 !important;
+  --clr-secondary: #34d399 !important;       /* Emerald */
+  --clr-tertiary: #2dd4bf !important;        /* Teal */
+  --clr-accent: #22d3ee !important;          /* Cyan */
+  --clr-gold: #a3e635 !important;            /* Lime */
+  --clr-emerald: #4ade80 !important;         /* Green */
+  --clr-rose: #38bdf8 !important;            /* Sky */
 }
 html.light[data-color-theme="mint"] {
   --clr-primary: #006C50 !important;
   --clr-primary-container: #00FFC2 !important;
+  --clr-secondary: #059669 !important;
+  --clr-tertiary: #0d9488 !important;
+  --clr-accent: #0891b2 !important;
+  --clr-gold: #65a30d !important;
+  --clr-emerald: #16a34a !important;
+  --clr-rose: #0284c7 !important;
 }
 
-/* Rose */
+/* Rose (Reds, Pinks & Warm Purples) */
 html[data-color-theme="rose"] {
-  --clr-primary: #fb7185 !important;
+  --clr-primary: #fb7185 !important;         /* Rose */
   --clr-primary-container: #be123c !important;
+  --clr-secondary: #f472b6 !important;       /* Pink */
+  --clr-tertiary: #e879f9 !important;        /* Fuchsia */
+  --clr-accent: #c084fc !important;          /* Purple */
+  --clr-gold: #f87171 !important;            /* Red */
+  --clr-emerald: #fb923c !important;         /* Orange */
+  --clr-rose: #fca5a5 !important;            /* Light Red */
 }
 html.light[data-color-theme="rose"] {
   --clr-primary: #e11d48 !important;
   --clr-primary-container: #fda4af !important;
+  --clr-secondary: #db2777 !important;
+  --clr-tertiary: #c026d3 !important;
+  --clr-accent: #9333ea !important;
+  --clr-gold: #dc2626 !important;
+  --clr-emerald: #ea580c !important;
+  --clr-rose: #ef4444 !important;
 }
 
-/* Gold */
+/* Gold (Yellows, Oranges & Warm Tones) */
 html[data-color-theme="gold"] {
-  --clr-primary: #fbbf24 !important;
+  --clr-primary: #fbbf24 !important;         /* Amber */
   --clr-primary-container: #b45309 !important;
+  --clr-secondary: #fcd34d !important;       /* Light Amber */
+  --clr-tertiary: #fde047 !important;        /* Yellow */
+  --clr-accent: #fb923c !important;          /* Orange */
+  --clr-gold: #f87171 !important;            /* Red */
+  --clr-emerald: #a3e635 !important;         /* Lime */
+  --clr-rose: #f472b6 !important;            /* Pink */
 }
 html.light[data-color-theme="gold"] {
   --clr-primary: #d97706 !important;
-  --clr-primary-container: #fcd34d !important;
+  --clr-primary-container: #fde68a !important;
+  --clr-secondary: #b45309 !important;
+  --clr-tertiary: #ca8a04 !important;
+  --clr-accent: #ea580c !important;
+  --clr-gold: #dc2626 !important;
+  --clr-emerald: #65a30d !important;
+  --clr-rose: #db2777 !important;
 }
 
 /* ============================================================

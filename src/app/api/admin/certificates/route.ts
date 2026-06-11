@@ -49,6 +49,17 @@ export async function POST(request: NextRequest) {
       return apiError('Validation failed.', 400, fieldErrors);
     }
 
+    // If a certificate already has this order, shift others down
+    if (result.data.order !== undefined) {
+      const existingWithSameOrder = await Certificate.findOne({ order: result.data.order }).lean();
+      if (existingWithSameOrder) {
+        await Certificate.updateMany(
+          { order: { $gte: result.data.order } },
+          { $inc: { order: 1 } }
+        );
+      }
+    }
+
     const doc = await Certificate.create(result.data);
 
     return ok(doc, 201);

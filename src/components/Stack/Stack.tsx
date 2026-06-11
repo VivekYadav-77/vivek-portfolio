@@ -14,13 +14,17 @@ export default function Stack({ techStacks }: StackProps) {
     "md:col-start-1 md:row-start-3", // Node 5: Bottom-Left
   ];
 
-  const colors = [
-    { text: "text-secondary", border: "border-secondary/20", shadow: "shadow-[0_0_20px_rgba(76,215,246,0.1)]", hoverShadow: "hover:shadow-[0_0_30px_rgba(76,215,246,0.2)]", badge: "bg-secondary/5 text-secondary border-secondary/10", icon: "web" },
-    { text: "text-primary", border: "border-primary/20", shadow: "shadow-[0_0_20px_rgba(37,99,235,0.1)]", hoverShadow: "hover:shadow-[0_0_30px_rgba(37,99,235,0.2)]", badge: "bg-primary/5 text-primary border-primary/10", icon: "data_object" },
-    { text: "text-pink-600", border: "border-pink-600/20", shadow: "shadow-[0_0_20px_rgba(255,181,150,0.1)]", hoverShadow: "hover:shadow-[0_0_30px_rgba(255,181,150,0.2)]", badge: "bg-pink-600/5 text-pink-600 border-pink-600/10", icon: "database" },
-    { text: "text-on-surface", border: "border-on-surface/20", shadow: "shadow-[0_0_20px_rgba(229,226,225,0.05)]", hoverShadow: "hover:shadow-[0_0_30px_rgba(229,226,225,0.1)]", badge: "bg-on-surface/5 text-on-surface border-on-surface/10", icon: "hub" },
-    { text: "text-tertiary", border: "border-tertiary/20", shadow: "shadow-[0_0_20px_rgba(255,181,150,0.1)]", hoverShadow: "hover:shadow-[0_0_30px_rgba(255,181,150,0.2)]", badge: "bg-tertiary/5 text-tertiary border-tertiary/10", icon: "cloud" },
-  ];
+  const colorMap: Record<string, { text: string; border: string; shadow: string; hoverShadow: string; badge: string; icon: string }> = {
+    primary: { text: "text-primary", border: "border-primary/20", shadow: "shadow-[0_0_20px_color-mix(in_srgb,var(--color-primary)_10%,transparent)]", hoverShadow: "hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-primary)_20%,transparent)]", badge: "bg-primary/5 text-primary border-primary/10", icon: "data_object" },
+    secondary: { text: "text-secondary", border: "border-secondary/20", shadow: "shadow-[0_0_20px_color-mix(in_srgb,var(--color-secondary)_10%,transparent)]", hoverShadow: "hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-secondary)_20%,transparent)]", badge: "bg-secondary/5 text-secondary border-secondary/10", icon: "web" },
+    tertiary: { text: "text-tertiary", border: "border-tertiary/20", shadow: "shadow-[0_0_20px_color-mix(in_srgb,var(--color-tertiary)_10%,transparent)]", hoverShadow: "hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-tertiary)_20%,transparent)]", badge: "bg-tertiary/5 text-tertiary border-tertiary/10", icon: "cloud" },
+    accent: { text: "text-accent", border: "border-accent/20", shadow: "shadow-[0_0_20px_color-mix(in_srgb,var(--color-accent)_10%,transparent)]", hoverShadow: "hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-accent)_20%,transparent)]", badge: "bg-accent/5 text-accent border-accent/10", icon: "api" },
+    gold: { text: "text-gold", border: "border-gold/20", shadow: "shadow-[0_0_20px_color-mix(in_srgb,var(--color-gold)_10%,transparent)]", hoverShadow: "hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-gold)_20%,transparent)]", badge: "bg-gold/5 text-gold border-gold/10", icon: "database" },
+    emerald: { text: "text-emerald", border: "border-emerald/20", shadow: "shadow-[0_0_20px_color-mix(in_srgb,var(--color-emerald)_10%,transparent)]", hoverShadow: "hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-emerald)_20%,transparent)]", badge: "bg-emerald/5 text-emerald border-emerald/10", icon: "terminal" },
+    rose: { text: "text-rose", border: "border-rose/20", shadow: "shadow-[0_0_20px_color-mix(in_srgb,var(--color-rose)_10%,transparent)]", hoverShadow: "hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-rose)_20%,transparent)]", badge: "bg-rose/5 text-rose border-rose/10", icon: "hub" },
+  };
+
+  const fallbackColors = Object.values(colorMap);
 
   return (
     <section className="py-24 bg-surface-container-low px-8 md:px-24 relative overflow-hidden" id="stack">
@@ -58,18 +62,25 @@ export default function Stack({ techStacks }: StackProps) {
             {/* Dynamic Nodes from Database */}
             {techStacks.map((stack, index) => {
               const posClass = nodeClasses[index % nodeClasses.length];
-              const color = colors[index % colors.length];
+              const color = colorMap[stack.color as string] || fallbackColors[index % fallbackColors.length];
 
               return (
                 <div key={stack.category} className={`${posClass} flex justify-center items-center`}>
                   <div className={`p-6 bg-surface-container border ${color.border} rounded-xl ${color.shadow} ${color.hoverShadow} hover:scale-105 transition-all duration-300 w-full max-w-[240px]`}>
                     <div className="flex items-center gap-3 mb-4">
-                      <span className={`material-symbols-outlined ${color.text}`}>{color.icon}</span>
+                      <span className={`material-symbols-outlined ${color.text}`}>{stack.icon || color.icon}</span>
                       <h3 className="font-headline font-bold tracking-tight uppercase">{stack.category}</h3>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {stack.items.map(item => (
-                        <span key={item.name} className={`px-2 py-1 text-[10px] font-bold border rounded ${color.badge}`}>
+                        <span key={item.name} className={`flex items-center gap-1.5 px-2 py-1 text-[10px] font-bold border rounded ${color.badge}`}>
+                          {item.icon && (
+                            item.icon.startsWith("http") || item.icon.startsWith("/") ? (
+                              <img src={item.icon} alt={item.name} className="w-3.5 h-3.5 object-contain" />
+                            ) : (
+                              <i className={`${item.icon} text-[14px]`}></i>
+                            )
+                          )}
                           {item.name.toUpperCase()}
                         </span>
                       ))}

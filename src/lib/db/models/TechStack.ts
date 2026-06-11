@@ -57,6 +57,11 @@ const TechStackSchema = new Schema<TechStackDocument>(
       trim: true,
       maxlength: [60, 'Icon name cannot exceed 60 characters'],
     },
+    color: {
+      type: String,
+      enum: ['primary', 'secondary', 'tertiary', 'accent', 'gold', 'emerald', 'rose'],
+      default: 'primary',
+    },
     items: {
       type: [TechItemSchema],
       required: [true, 'At least one technology item is required'],

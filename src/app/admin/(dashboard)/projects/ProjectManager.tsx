@@ -197,13 +197,10 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
               <div className="flex flex-col gap-1.5">
                 <label className="admin-label-bold uppercase text-xs">Theme Color</label>
                 <select className="admin-input" value={formData.color || "primary"} onChange={e => setFormData({ ...formData, color: e.target.value as any })}>
-                  <option value="primary">Mint (Primary)</option>
-                  <option value="secondary">Yellow (Secondary)</option>
-                  <option value="tertiary">Pink (Tertiary)</option>
-                  <option value="accent">Purple (Accent)</option>
-                  <option value="gold">Gold</option>
-                  <option value="emerald">Emerald</option>
-                  <option value="rose">Rose</option>
+                  <option value="primary">Theme Primary (Layer 1)</option>
+                  <option value="secondary">Theme Secondary (Layer 2)</option>
+                  <option value="tertiary">Theme Tertiary (Layer 3)</option>
+                  <option value="accent">Theme Accent (Layer 4)</option>
                 </select>
               </div>
             </div>

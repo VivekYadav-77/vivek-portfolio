@@ -61,8 +61,8 @@ const ProjectSchema = new Schema<ProjectDocument>(
     },
     imageUrl: {
       type: String,
-      required: [true, 'Image URL is required'],
       trim: true,
+      default: '',
     },
     offset: {
       type: Boolean,

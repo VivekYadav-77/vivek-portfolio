@@ -51,6 +51,12 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
         />
+        {/* Devicon CSS */}
+        <link 
+          rel="stylesheet" 
+          type="text/css" 
+          href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" 
+        />
       </head>
       <body className="antialiased">
         <ColorThemeProvider>

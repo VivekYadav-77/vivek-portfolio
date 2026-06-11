@@ -70,6 +70,24 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
       return apiError('Validation failed.', 400, fieldErrors);
     }
 
+    // If order is being updated, shift other certificates if necessary
+    if (result.data.order !== undefined) {
+      const currentDoc = await Certificate.findById(id).lean();
+      if (currentDoc && currentDoc.order !== result.data.order) {
+        const existingWithSameOrder = await Certificate.findOne({ 
+          order: result.data.order, 
+          _id: { $ne: id } 
+        }).lean();
+        
+        if (existingWithSameOrder) {
+          await Certificate.updateMany(
+            { order: { $gte: result.data.order }, _id: { $ne: id } },
+            { $inc: { order: 1 } }
+          );
+        }
+      }
+    }
+
     const doc = await Certificate.findByIdAndUpdate(
       id,
       result.data,

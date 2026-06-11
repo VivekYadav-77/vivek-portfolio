@@ -80,8 +80,9 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
     if (typeof result.data.order === 'number' && result.data.order !== existingProject.order) {
       const totalCount = await Project.countDocuments();
       const oldOrder = existingProject.order;
-      // Clamp new order between 1 and totalCount
-      const newOrder = Math.max(1, Math.min(result.data.order, totalCount));
+      // Clamp new order between 0 and totalCount - 1
+      const maxAllowed = Math.max(0, totalCount - 1);
+      const newOrder = Math.max(0, Math.min(result.data.order, maxAllowed));
       result.data.order = newOrder;
 
       if (newOrder < oldOrder) {

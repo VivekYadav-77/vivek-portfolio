@@ -39,8 +39,8 @@ const CertificateSchema = new Schema<CertificateDocument>(
     },
     imageUrl: {
       type: String,
-      required: [true, 'Certificate image URL is required'],
       trim: true,
+      default: '',
     },
     color: {
       type: String,

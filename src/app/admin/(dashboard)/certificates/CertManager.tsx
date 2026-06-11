@@ -69,11 +69,27 @@ export default function CertManager({ initialData }: { initialData: ICertificate
       const json = await res.json();
 
       if (res.ok && json.success) {
+        // Refetch all to get the updated order values
+        try {
+          const listRes = await fetch("/api/admin/certificates");
+          if (listRes.ok) {
+            const listJson = await listRes.json();
+            if (listJson.success) {
+              setCerts(listJson.data);
+            }
+          }
+        } catch (e) {
+          // Fallback if refetch fails
+          if (isNew) {
+            setCerts([...certs, json.data].sort((a, b) => (a.order || 0) - (b.order || 0)));
+          } else {
+            setCerts(certs.map(c => c._id === editingId ? json.data : c).sort((a, b) => (a.order || 0) - (b.order || 0)));
+          }
+        }
+
         if (isNew) {
-          setCerts([...certs, json.data]);
           showAlert("Certificate created successfully.", "success");
         } else {
-          setCerts(certs.map(c => c._id === editingId ? json.data : c));
           showAlert("Certificate updated successfully.", "success");
         }
         resetForm();
@@ -141,10 +157,10 @@ export default function CertManager({ initialData }: { initialData: ICertificate
                 value={formData.color || "primary"} 
                 onChange={e => setFormData({ ...formData, color: e.target.value as any })}
               >
-                <option value="primary">PRIMARY (Blue/Mint)</option>
-                <option value="secondary">SECONDARY (Cyan/Pink)</option>
-                <option value="tertiary">TERTIARY (Orange/Yellow)</option>
-                <option value="error">ERROR (Red)</option>
+                <option value="primary">Theme Primary (Layer 1)</option>
+                <option value="secondary">Theme Secondary (Layer 2)</option>
+                <option value="tertiary">Theme Tertiary (Layer 3)</option>
+                <option value="accent">Theme Accent (Layer 4)</option>
               </select>
             </div>
             <div>

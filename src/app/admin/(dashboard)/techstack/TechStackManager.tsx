@@ -4,6 +4,108 @@ import { useState } from "react";
 import { ITechStackDoc, ITechStack, ITechItem } from "@/types";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
+const MATERIAL_ICONS = [
+  { value: "web", label: "Web / Frontend (web)" },
+  { value: "database", label: "Database / Backend (database)" },
+  { value: "cloud", label: "Cloud / Deployment (cloud)" },
+  { value: "terminal", label: "Terminal / Scripts (terminal)" },
+  { value: "api", label: "API / Integrations (api)" },
+  { value: "smartphone", label: "Mobile / App (smartphone)" },
+  { value: "smart_toy", label: "AI / Machine Learning (smart_toy)" },
+  { value: "language", label: "Language / Syntax (language)" },
+  { value: "hub", label: "Hub / Network (hub)" },
+  { value: "data_object", label: "Data Object (data_object)" },
+];
+
+const DEVICONS = [
+  { value: "devicon-react-original", label: "React" },
+  { value: "devicon-nextjs-plain", label: "Next.js" },
+  { value: "devicon-javascript-plain", label: "JavaScript" },
+  { value: "devicon-typescript-plain", label: "TypeScript" },
+  { value: "devicon-nodejs-plain", label: "Node.js" },
+  { value: "devicon-python-plain", label: "Python" },
+  { value: "devicon-html5-plain", label: "HTML5" },
+  { value: "devicon-css3-plain", label: "CSS3" },
+  { value: "devicon-mongodb-plain", label: "MongoDB" },
+  { value: "devicon-postgresql-plain", label: "PostgreSQL" },
+  { value: "devicon-docker-plain", label: "Docker" },
+  { value: "devicon-git-plain", label: "Git" },
+  { value: "devicon-amazonwebservices-plain-wordmark", label: "AWS" },
+  { value: "devicon-firebase-plain", label: "Firebase" },
+  { value: "devicon-tailwindcss-original", label: "Tailwind CSS" },
+];
+
+function CustomDropdown({ options, value, onChange, placeholder }: { options: {value: string, label: string}[], value: string, onChange: (v: string) => void, placeholder: string }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const isPreset = !value || options.some(o => o.value === value);
+  const [isCustom, setIsCustom] = useState(!isPreset);
+
+  if (isCustom) {
+    return (
+      <div className="flex gap-2 w-full">
+         <input 
+           className="admin-input neo-shadow-xs flex-1 w-full"
+           value={value}
+           onChange={e => onChange(e.target.value)}
+           placeholder="Type custom class or URL..."
+           autoFocus
+         />
+         <button 
+           type="button" 
+           onClick={() => { setIsCustom(false); onChange(""); }}
+           className="bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] border-2 border-[var(--color-admin-border)] w-12 flex items-center justify-center hover:bg-[var(--color-admin-pink)] transition-colors"
+           title="Cancel Custom Input"
+         >
+           <span className="material-symbols-outlined">close</span>
+         </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative w-full">
+       <div 
+         className="admin-input neo-shadow-xs flex justify-between items-center w-full text-left cursor-pointer bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] select-none"
+         onClick={() => setIsOpen(!isOpen)}
+       >
+         <span className="truncate opacity-90">
+           {value ? options.find(o => o.value === value)?.label || value : placeholder}
+         </span>
+         <span className="material-symbols-outlined">{isOpen ? 'expand_less' : 'expand_more'}</span>
+       </div>
+       
+       {isOpen && (
+         <>
+           <div className="fixed inset-0 z-[100]" onClick={() => setIsOpen(false)}></div>
+           <div className="absolute z-[101] mt-2 w-full max-h-64 overflow-y-auto bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] neo-shadow">
+              <div 
+                className="p-3 border-b-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-surface-dim)] cursor-pointer admin-label-bold transition-colors opacity-70"
+                onClick={() => { onChange(""); setIsOpen(false); setIsCustom(false); }}
+              >
+                (Blank / Clear)
+              </div>
+              {options.map(o => (
+                 <div 
+                   key={o.value} 
+                   className="p-3 border-b-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-primary-container)] hover:text-black cursor-pointer admin-label-bold transition-colors"
+                   onClick={() => { onChange(o.value); setIsOpen(false); }}
+                 >
+                   {o.label}
+                 </div>
+              ))}
+              <div 
+                className="p-3 bg-[var(--color-admin-surface-container)] hover:bg-[var(--color-admin-mint)] hover:text-black cursor-pointer admin-label-bold transition-colors text-center uppercase"
+                onClick={() => { setIsCustom(true); setIsOpen(false); onChange(""); }}
+              >
+                + Type Custom Value
+              </div>
+           </div>
+         </>
+       )}
+    </div>
+  );
+}
+
 export default function TechStackManager({ initialData }: { initialData: ITechStackDoc[] }) {
   const { showAlert, showConfirm } = useAdminNotification();
   const [stacks, setStacks] = useState<ITechStackDoc[]>(initialData);
@@ -29,6 +131,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
     setFormData({
       category: "Frontend/UI",
       icon: "web",
+      color: "primary",
       isVisible: true,
       order: stacks.length
     });
@@ -117,13 +220,25 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
             </div>
             <div>
               <label className="admin-label-bold block mb-2 uppercase opacity-80 text-[var(--color-admin-text)]">Material Icon</label>
-              <input 
-                required 
-                className="admin-input neo-shadow-xs" 
-                value={formData.icon || ""} 
-                placeholder="e.g. web, database, cloud"
-                onChange={e => setFormData({ ...formData, icon: e.target.value })} 
+              <CustomDropdown 
+                options={MATERIAL_ICONS}
+                value={formData.icon || ""}
+                onChange={(val) => setFormData({ ...formData, icon: val })}
+                placeholder="-- Select Icon --"
               />
+            </div>
+            <div>
+              <label className="admin-label-bold block mb-2 uppercase opacity-80 text-[var(--color-admin-text)]">Theme Color</label>
+              <select 
+                className="admin-input neo-shadow-xs" 
+                value={formData.color || "primary"} 
+                onChange={e => setFormData({ ...formData, color: e.target.value as any })}
+              >
+                <option value="primary">Theme Primary (Layer 1)</option>
+                <option value="secondary">Theme Secondary (Layer 2)</option>
+                <option value="tertiary">Theme Tertiary (Layer 3)</option>
+                <option value="accent">Theme Accent (Layer 4)</option>
+              </select>
             </div>
             <div>
               <label className="admin-label-bold block mb-2 uppercase opacity-80 text-[var(--color-admin-text)]">Order (Sort Number)</label>
@@ -158,21 +273,25 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
             
             <div className="space-y-3">
               {itemsList.map((item, index) => (
-                <div key={index} className="flex flex-col sm:flex-row gap-3 items-center bg-[var(--color-admin-surface-container)] p-3 border-2 border-[var(--color-admin-border)]">
-                  <span className="admin-label-bold opacity-50 px-2">#{index + 1}</span>
+                <div key={index} className="flex flex-col lg:flex-row gap-3 items-start lg:items-center bg-[var(--color-admin-surface-container)] p-3 border-2 border-[var(--color-admin-border)]">
+                  <span className="admin-label-bold opacity-50 px-2 mt-2 lg:mt-0">#{index + 1}</span>
                   <input 
                     placeholder="Name (e.g. React)"
-                    className="admin-input flex-1 neo-shadow-xs" 
+                    className="admin-input flex-1 neo-shadow-xs w-full lg:w-auto" 
                     value={item.name} 
                     onChange={e => handleItemChange(index, "name", e.target.value)} 
                   />
-                  <input 
-                    placeholder="Icon URL / Class (optional)"
-                    className="admin-input flex-1 neo-shadow-xs" 
-                    value={item.icon || ""} 
-                    onChange={e => handleItemChange(index, "icon", e.target.value)} 
-                  />
-                  <button type="button" onClick={() => handleRemoveItem(index)} className="bg-[var(--color-admin-pink)] text-black p-3 border-2 border-[var(--color-admin-border)] neo-shadow-xs hover:bg-red-500 transition-colors flex items-center justify-center active:translate-x-1 active:translate-y-1 active:shadow-none">
+                  
+                  <div className="flex-1 flex w-full">
+                    <CustomDropdown 
+                      options={DEVICONS}
+                      value={item.icon || ""}
+                      onChange={(val) => handleItemChange(index, "icon", val)}
+                      placeholder="No Icon (Blank)"
+                    />
+                  </div>
+
+                  <button type="button" onClick={() => handleRemoveItem(index)} className="bg-[var(--color-admin-pink)] text-black p-3 border-2 border-[var(--color-admin-border)] neo-shadow-xs hover:bg-red-500 transition-colors flex items-center justify-center active:translate-x-1 active:translate-y-1 active:shadow-none w-full lg:w-auto">
                     <span className="material-symbols-outlined text-[18px]">delete</span>
                   </button>
                 </div>
@@ -196,12 +315,16 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
     );
   }
 
-  // Pre-defined color mapping for cards to match template rotation (Primary, Secondary, Tertiary)
-  const nodeColors = [
-    { bg: "bg-[var(--color-admin-primary-container)]", text: "text-[var(--color-admin-on-primary-container)]", dot: "bg-[var(--color-admin-primary)]", badgeText: "text-black" },
-    { bg: "bg-[var(--color-admin-secondary-container)]", text: "text-white", dot: "bg-[var(--color-admin-secondary)]", badgeText: "text-white" },
-    { bg: "bg-[var(--color-admin-tertiary-container)]", text: "text-[var(--color-admin-on-tertiary-container)]", dot: "bg-[var(--color-admin-tertiary)]", badgeText: "text-black" }
-  ];
+  // Mapping from ProjectColor to neo-brutalism classes
+  const colorMap: Record<string, { bg: string; text: string; dot: string; badgeText: string; hoverBorder: string; hoverShadow: string }> = {
+    primary: { bg: "bg-[var(--color-admin-primary-container)]", text: "text-[var(--color-admin-on-primary-container)]", dot: "bg-[var(--color-admin-primary)]", badgeText: "text-black", hoverBorder: "hover:border-[var(--color-admin-primary)]", hoverShadow: "hover:shadow-[6px_6px_0px_0px_var(--color-admin-primary)]" },
+    secondary: { bg: "bg-[var(--color-admin-secondary-container)]", text: "text-white", dot: "bg-[var(--color-admin-secondary)]", badgeText: "text-white", hoverBorder: "hover:border-[var(--color-admin-secondary)]", hoverShadow: "hover:shadow-[6px_6px_0px_0px_var(--color-admin-secondary)]" },
+    tertiary: { bg: "bg-[var(--color-admin-tertiary-container)]", text: "text-[var(--color-admin-on-tertiary-container)]", dot: "bg-[var(--color-admin-tertiary)]", badgeText: "text-black", hoverBorder: "hover:border-[var(--color-admin-tertiary)]", hoverShadow: "hover:shadow-[6px_6px_0px_0px_var(--color-admin-tertiary)]" },
+    accent: { bg: "bg-[var(--color-admin-accent)]", text: "text-white", dot: "bg-[var(--color-admin-accent)]", badgeText: "text-white", hoverBorder: "hover:border-[var(--color-admin-accent)]", hoverShadow: "hover:shadow-[6px_6px_0px_0px_var(--color-admin-accent)]" },
+    gold: { bg: "bg-[var(--color-admin-gold)]", text: "text-black", dot: "bg-[var(--color-admin-gold)]", badgeText: "text-black", hoverBorder: "hover:border-[var(--color-admin-gold)]", hoverShadow: "hover:shadow-[6px_6px_0px_0px_var(--color-admin-gold)]" },
+    emerald: { bg: "bg-[var(--color-admin-emerald)]", text: "text-white", dot: "bg-[var(--color-admin-emerald)]", badgeText: "text-white", hoverBorder: "hover:border-[var(--color-admin-emerald)]", hoverShadow: "hover:shadow-[6px_6px_0px_0px_var(--color-admin-emerald)]" },
+    rose: { bg: "bg-[var(--color-admin-rose)]", text: "text-white", dot: "bg-[var(--color-admin-rose)]", badgeText: "text-white", hoverBorder: "hover:border-[var(--color-admin-rose)]", hoverShadow: "hover:shadow-[6px_6px_0px_0px_var(--color-admin-rose)]" },
+  };
 
   return (
     <div className="animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards] space-y-12">
@@ -282,12 +405,12 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
         
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
           {stacks.map((stack, i) => {
-            const colorTheme = nodeColors[i % nodeColors.length];
+            const colorTheme = colorMap[stack.color || "primary"] || colorMap["primary"];
             const rotations = ["-rotate-3", "rotate-2", "-rotate-1", "rotate-3", "-rotate-2"];
             const rotation = rotations[i % rotations.length];
 
             return (
-              <div key={stack._id} className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] neo-shadow p-6 group transition-all hover:translate-x-[-2px] hover:translate-y-[2px] hover:shadow-[6px_6px_0px_0px_var(--color-admin-pink)] hover:border-[var(--color-admin-pink)] animate-[slide-up-stagger_0.6s_cubic-bezier(0.23,1,0.32,1)_forwards]" style={{ animationDelay: `${i * 0.1}s`, opacity: 0 }}>
+              <div key={stack._id} className={`bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] neo-shadow p-6 group transition-all hover:translate-x-[-2px] hover:translate-y-[2px] ${colorTheme.hoverShadow} ${colorTheme.hoverBorder} animate-[slide-up-stagger_0.6s_cubic-bezier(0.23,1,0.32,1)_forwards]`} style={{ animationDelay: `${i * 0.1}s`, opacity: 0 }}>
                 <div className="flex justify-between items-start mb-6 gap-2">
                   <span className={`${colorTheme.bg} ${colorTheme.badgeText} border-2 border-[var(--color-admin-border)] px-3 py-1 admin-label-bold uppercase ${rotation}`}>
                     #{stack.category.replace(/[^a-zA-Z0-9]/g, "").substring(0, 8)}
