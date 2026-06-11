@@ -86,8 +86,13 @@ TechStackSchema.index({ isVisible: 1, order: 1 });
 // ─────────────────────────────────────────────────────────────
 // Model
 // ─────────────────────────────────────────────────────────────
+if (process.env.NODE_ENV === 'development' && mongoose.models.TechStack) {
+  delete (mongoose.models as any).TechStack;
+}
+
 const TechStack: Model<TechStackDocument> =
   mongoose.models.TechStack ||
   mongoose.model<TechStackDocument>('TechStack', TechStackSchema);
 
 export default TechStack;
+

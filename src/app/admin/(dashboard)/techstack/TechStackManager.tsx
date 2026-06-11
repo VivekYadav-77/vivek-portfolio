@@ -5,16 +5,16 @@ import { ITechStackDoc, ITechStack, ITechItem } from "@/types";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 const MATERIAL_ICONS = [
-  { value: "web", label: "Web / Frontend (web)" },
-  { value: "database", label: "Database / Backend (database)" },
-  { value: "cloud", label: "Cloud / Deployment (cloud)" },
-  { value: "terminal", label: "Terminal / Scripts (terminal)" },
-  { value: "api", label: "API / Integrations (api)" },
+  { value: "web", label: "Frontend / UI (web)" },
+  { value: "api", label: "Backend / API (api)" },
+  { value: "database", label: "Database / Storage (database)" },
+  { value: "cloud", label: "DevOps / Infra (cloud)" },
+  { value: "terminal", label: "Tools / CLI (terminal)" },
   { value: "smartphone", label: "Mobile / App (smartphone)" },
-  { value: "smart_toy", label: "AI / Machine Learning (smart_toy)" },
-  { value: "language", label: "Language / Syntax (language)" },
-  { value: "hub", label: "Hub / Network (hub)" },
-  { value: "data_object", label: "Data Object (data_object)" },
+  { value: "smart_toy", label: "AI / ML (smart_toy)" },
+  { value: "language", label: "Languages / Core (language)" },
+  { value: "hub", label: "Networking / Hub (hub)" },
+  { value: "data_object", label: "Data & Logic (data_object)" },
 ];
 
 const DEVICONS = [
@@ -36,13 +36,16 @@ const DEVICONS = [
 ];
 
 const CATEGORY_PRESETS = [
-  { value: "Frontend/UI", label: "Frontend/UI" },
-  { value: "Backend/API", label: "Backend/API" },
-  { value: "Database", label: "Database" },
-  { value: "DevOps/Cloud", label: "DevOps/Cloud" },
-  { value: "Tools & Workflow", label: "Tools & Workflow" },
-  { value: "Mobile/App", label: "Mobile/App" },
-  { value: "AI & Machine Learning", label: "AI & Machine Learning" }
+  { value: "Frontend / UI", label: "Frontend / UI" },
+  { value: "Backend / API", label: "Backend / API" },
+  { value: "Database / Storage", label: "Database / Storage" },
+  { value: "DevOps / Infra", label: "DevOps / Infra" },
+  { value: "Tools / CLI", label: "Tools / CLI" },
+  { value: "Mobile / App", label: "Mobile / App" },
+  { value: "AI / ML", label: "AI / ML" },
+  { value: "Languages / Core", label: "Languages / Core" },
+  { value: "Networking / Hub", label: "Networking / Hub" },
+  { value: "Data & Logic", label: "Data & Logic" }
 ];
 
 function CustomDropdown({ options, value, onChange, placeholder }: { options: {value: string, label: string}[], value: string, onChange: (v: string) => void, placeholder: string }) {
@@ -137,6 +140,10 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
   };
 
   const handleAdd = () => {
+    if (stacks.length >= 10) {
+      showAlert("Maximum capacity reached. Cannot initialize more than 10 nodes.", "error");
+      return;
+    }
     setEditingId("new");
     setFormData({
       category: "Frontend/UI",
@@ -412,8 +419,20 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
       {/* Infrastructure Nodes Grid */}
       <section id="infrastructure-section">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b-4 border-[var(--color-admin-border)] pb-4 gap-4">
-          <h2 className="admin-heading-xl uppercase text-[var(--color-admin-text)]">Infrastructure Nodes</h2>
-          <button onClick={handleAdd} className="bg-[var(--color-admin-tertiary-container)] text-black border-4 border-[var(--color-admin-border)] neo-shadow-sm px-6 py-2 admin-heading-md uppercase hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95 flex items-center gap-2">
+          <div>
+            <h2 className="admin-heading-xl uppercase text-[var(--color-admin-text)]">Infrastructure Nodes</h2>
+            <p className="admin-body-md text-[var(--color-admin-muted)] uppercase mt-2">Capacity: {stacks.length} / 10</p>
+          </div>
+          <button 
+            onClick={handleAdd} 
+            disabled={stacks.length >= 10}
+            className={`text-black border-4 border-[var(--color-admin-border)] px-6 py-2 admin-heading-md uppercase flex items-center gap-2 transition-all ${
+              stacks.length >= 10 
+              ? 'bg-gray-500 opacity-50 cursor-not-allowed shadow-none' 
+              : 'bg-[var(--color-admin-tertiary-container)] neo-shadow-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none active:scale-95'
+            }`}
+            title={stacks.length >= 10 ? "Maximum 10 nodes allowed" : ""}
+          >
             <span className="material-symbols-outlined">add_circle</span> Initialize Node
           </button>
         </div>

@@ -5,13 +5,18 @@ interface StackProps {
 }
 
 export default function Stack({ techStacks }: StackProps) {
-  // Define fixed positions for the first 5 categories to match the topology design
+  // Define exactly 10 fixed positions perfectly orbiting the center hub (which spans col 2-3, row 2)
   const nodeClasses = [
-    "md:col-start-1 md:row-start-2", // Node 1: Left
-    "md:col-start-2 md:row-start-1", // Node 2: Top
-    "md:col-start-3 md:row-start-2", // Node 3: Right
-    "md:col-start-2 md:row-start-3", // Node 4: Bottom
-    "md:col-start-1 md:row-start-3", // Node 5: Bottom-Left
+    "md:col-start-1 md:row-start-1", // 1: Top Far Left
+    "md:col-start-2 md:row-start-1", // 2: Top Mid Left
+    "md:col-start-3 md:row-start-1", // 3: Top Mid Right
+    "md:col-start-4 md:row-start-1", // 4: Top Far Right
+    "md:col-start-1 md:row-start-2", // 5: Mid Far Left
+    "md:col-start-4 md:row-start-2", // 6: Mid Far Right
+    "md:col-start-1 md:row-start-3", // 7: Bottom Far Left
+    "md:col-start-2 md:row-start-3", // 8: Bottom Mid Left
+    "md:col-start-3 md:row-start-3", // 9: Bottom Mid Right
+    "md:col-start-4 md:row-start-3", // 10: Bottom Far Right
   ];
 
   const colorMap: Record<string, { text: string; border: string; shadow: string; hoverShadow: string; badge: string; icon: string }> = {
@@ -27,8 +32,8 @@ export default function Stack({ techStacks }: StackProps) {
   const fallbackColors = Object.values(colorMap);
 
   return (
-    <section className="py-24 bg-surface-container-low px-8 md:px-24 relative overflow-hidden" id="stack">
-      <div className="max-w-7xl mx-auto">
+    <section className="py-24 bg-surface-container-low px-8 md:px-12 relative overflow-hidden" id="stack">
+      <div className="max-w-[90rem] mx-auto">
         <div className="mb-16 flex flex-col md:flex-row md:items-end gap-6">
           <h2 className="font-headline font-black text-6xl tracking-tighter uppercase text-on-surface">SYSTEM<br />TOPOLOGY</h2>
           <div className="h-px flex-grow bg-outline-variant/30 mb-4 hidden md:block"></div>
@@ -42,26 +47,30 @@ export default function Stack({ techStacks }: StackProps) {
             preserveAspectRatio="xMidYMid slice" 
             viewBox="0 0 1000 600"
           >
-            <path className="topology-line stroke-secondary stroke-2 fill-none" d="M200 300 L500 300"></path>
-            <path className="topology-line stroke-primary stroke-2 fill-none" d="M500 300 L800 300"></path>
-            <path className="topology-line stroke-tertiary stroke-2 fill-none" d="M500 150 L500 300"></path>
-            <path className="topology-line stroke-on-surface stroke-2 fill-none" d="M500 300 L500 450"></path>
-            <path className="topology-line stroke-secondary stroke-1 fill-none" d="M200 300 L500 150"></path>
-            <path className="topology-line stroke-primary stroke-1 fill-none" d="M800 300 L500 450"></path>
-            <path className="topology-line stroke-tertiary stroke-2 fill-none dark:stroke-tertiary/80" d="M200 450 L500 300"></path>
+            <path className="topology-line stroke-secondary stroke-1 fill-none" d="M500 300 L125 100"></path>
+            <path className="topology-line stroke-primary stroke-2 fill-none" d="M500 300 L375 100"></path>
+            <path className="topology-line stroke-tertiary stroke-2 fill-none" d="M500 300 L625 100"></path>
+            <path className="topology-line stroke-on-surface stroke-1 fill-none opacity-50" d="M500 300 L875 100"></path>
+            <path className="topology-line stroke-secondary stroke-2 fill-none" d="M500 300 L125 300"></path>
+            <path className="topology-line stroke-primary stroke-2 fill-none" d="M500 300 L875 300"></path>
+            <path className="topology-line stroke-tertiary stroke-1 fill-none opacity-50" d="M500 300 L125 500"></path>
+            <path className="topology-line stroke-primary stroke-2 fill-none" d="M500 300 L375 500"></path>
+            <path className="topology-line stroke-secondary stroke-2 fill-none" d="M500 300 L625 500"></path>
+            <path className="topology-line stroke-tertiary stroke-1 fill-none" d="M500 300 L875 500"></path>
           </svg>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10 w-full max-w-5xl">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10 w-full max-w-full">
             {/* Center Hub */}
-            <div className="md:col-start-2 md:row-start-2 flex justify-center items-center">
-              <div className="w-40 h-40 rounded-full border-4 border-dashed border-outline-variant/50 flex items-center justify-center bg-surface/50 backdrop-blur-md hover:scale-110 transition-transform duration-500 group">
+            <div className="md:col-start-2 md:col-span-2 md:row-start-2 flex justify-center items-center">
+              <div className="w-40 h-40 rounded-full border-4 border-dashed border-outline-variant/50 flex items-center justify-center bg-surface/50 backdrop-blur-md hover:scale-110 transition-transform duration-500 group relative z-20">
                 <span className="material-symbols-outlined text-4xl text-outline-variant group-hover:text-primary transition-colors">settings_input_component</span>
               </div>
             </div>
 
             {/* Dynamic Nodes from Database */}
             {techStacks.map((stack, index) => {
-              const posClass = nodeClasses[index % nodeClasses.length];
+              // Nodes 1-10 get fixed radial positions, Nodes 11+ flow naturally (though limited to 10 by admin)
+              const posClass = index < nodeClasses.length ? nodeClasses[index] : "";
               const color = colorMap[stack.color as string] || fallbackColors[index % fallbackColors.length];
 
               return (
