@@ -84,13 +84,8 @@ export interface ICertificateDoc extends ICertificate {
 // 3. TECH STACK
 // ─────────────────────────────────────────────────────────────
 
-/** Predefined categories for the technology topology view. */
-export type TechCategory =
-  | 'Frontend/UI'
-  | 'Backend/DSA'
-  | 'Data Store'
-  | 'Real-Time'
-  | 'DevOps/Infra';
+/** Any category string for the technology topology view. */
+export type TechCategory = string;
 
 /** A single technology entry within a stack category. */
 export interface ITechItem {

@@ -35,6 +35,16 @@ const DEVICONS = [
   { value: "devicon-tailwindcss-original", label: "Tailwind CSS" },
 ];
 
+const CATEGORY_PRESETS = [
+  { value: "Frontend/UI", label: "Frontend/UI" },
+  { value: "Backend/API", label: "Backend/API" },
+  { value: "Database", label: "Database" },
+  { value: "DevOps/Cloud", label: "DevOps/Cloud" },
+  { value: "Tools & Workflow", label: "Tools & Workflow" },
+  { value: "Mobile/App", label: "Mobile/App" },
+  { value: "AI & Machine Learning", label: "AI & Machine Learning" }
+];
+
 function CustomDropdown({ options, value, onChange, placeholder }: { options: {value: string, label: string}[], value: string, onChange: (v: string) => void, placeholder: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const isPreset = !value || options.some(o => o.value === value);
@@ -210,12 +220,11 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="admin-label-bold block mb-2 uppercase opacity-80 text-[var(--color-admin-text)]">Category</label>
-              <input 
-                required 
-                className="admin-input neo-shadow-xs" 
-                value={formData.category || ""} 
-                onChange={e => setFormData({ ...formData, category: e.target.value as any })} 
-                placeholder="e.g. Frontend/UI"
+              <CustomDropdown 
+                options={CATEGORY_PRESETS}
+                value={formData.category || ""}
+                onChange={(val) => setFormData({ ...formData, category: val as any })}
+                placeholder="-- Select Category --"
               />
             </div>
             <div>

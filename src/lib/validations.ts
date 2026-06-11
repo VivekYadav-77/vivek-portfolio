@@ -79,10 +79,7 @@ const techItemSchema = z.object({
 });
 
 export const techStackSchema = z.object({
-  category: z.enum(
-    ['Frontend/UI', 'Backend/DSA', 'Data Store', 'Real-Time', 'DevOps/Infra'],
-    { message: 'Invalid category. Must be one of: Frontend/UI, Backend/DSA, Data Store, Real-Time, DevOps/Infra' }
-  ),
+  category: requiredString.max(100, 'Category must be 100 characters or fewer'),
   icon: requiredString.max(60, 'Icon must be 60 characters or fewer'),
   color: z.enum(['primary', 'secondary', 'tertiary', 'accent', 'gold', 'emerald', 'rose']).default('primary'),
   items: z.array(techItemSchema).min(1, 'At least one technology item is required'),

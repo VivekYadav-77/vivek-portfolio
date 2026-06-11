@@ -32,24 +32,14 @@ export interface TechStackDocument extends Omit<ITechStack, '_id'>, Document {
 // ─────────────────────────────────────────────────────────────
 // Schema
 // ─────────────────────────────────────────────────────────────
-const VALID_CATEGORIES: TechCategory[] = [
-  'Frontend/UI',
-  'Backend/DSA',
-  'Data Store',
-  'Real-Time',
-  'DevOps/Infra',
-];
 
 const TechStackSchema = new Schema<TechStackDocument>(
   {
     category: {
       type: String,
       required: [true, 'Category is required'],
-      enum: {
-        values: VALID_CATEGORIES,
-        message: '{VALUE} is not a valid tech category',
-      },
-      unique: true,
+      trim: true,
+      maxlength: [100, 'Category cannot exceed 100 characters'],
     },
     icon: {
       type: String,
