@@ -128,6 +128,7 @@ export const achievementSchema = z.object({
   icon: requiredString.max(60, 'Icon name must be 60 characters or fewer'),
   order: sortOrder,
   isVisible: z.boolean().default(true),
+  imageUrl: z.string().trim().url('Must be a valid URL').or(z.literal('')).optional(),
 });
 
 export type AchievementInput = z.infer<typeof achievementSchema>;

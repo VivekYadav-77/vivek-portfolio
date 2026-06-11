@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { IAchievementDoc, IAchievement, ISiteConfigDoc } from "@/types";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
+import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
 
 export default function AchievementManager({ initialData, siteConfig }: { initialData: IAchievementDoc[], siteConfig?: ISiteConfigDoc }) {
   const { showAlert, showConfirm } = useAdminNotification();
@@ -11,6 +12,31 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<IAchievement>>({});
   const [isLoading, setIsLoading] = useState(false);
+
+  const handleRemoveProof = async () => {
+    const url = formData.imageUrl;
+    if (!url) return;
+    
+    try {
+      const parts = url.split('/upload/');
+      if (parts.length > 1) {
+        const path = parts[1].split('/').slice(1).join('/');
+        const publicId = path.substring(0, path.lastIndexOf('.')) || path;
+        if (publicId) {
+          await fetch('/api/admin/upload', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ publicId })
+          });
+        }
+      }
+    } catch (e) {
+      console.error("Failed to delete from Cloudinary", e);
+    }
+
+    setFormData({ ...formData, imageUrl: "" });
+    showAlert("Image removed! Click Save to apply changes.", "success");
+  };
 
   const resetForm = () => {
     setEditingId(null);
@@ -131,6 +157,23 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
               <label className="admin-label-bold block mb-2 uppercase">NODE INDEX (Order)</label>
               <input type="number" required className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={formData.order ?? 0} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
             </div>
+
+            <div className="col-span-1 md:col-span-2 mt-4 p-6 border-2 border-dashed border-[var(--color-admin-mint)] bg-[var(--color-admin-surface-container)] relative">
+              <label className="admin-label-bold block mb-4 uppercase text-[var(--color-admin-mint)]">ACHIEVEMENT IMAGE / PROOF (Optional)</label>
+              {formData.imageUrl ? (
+                <div className="flex flex-col sm:flex-row items-center gap-6">
+                  <div className="w-48 h-32 relative border-4 border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] overflow-hidden neo-shadow-sm group">
+                    <img src={formData.imageUrl} alt="Achievement Preview" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                  </div>
+                  <button type="button" onClick={handleRemoveProof} className="bg-[var(--color-admin-pink)] text-white px-6 py-2 admin-label-bold uppercase border-2 border-[var(--color-admin-border)] neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all flex items-center gap-2">
+                    <span className="material-symbols-outlined text-sm">delete</span> REMOVE PROOF
+                  </button>
+                </div>
+              ) : (
+                <CloudinaryUpload folder="achievements" onUploadSuccess={(url) => setFormData({ ...formData, imageUrl: url })} />
+              )}
+            </div>
+
             <div className="flex items-center">
               <label className="flex items-center gap-3 cursor-pointer mt-8 group">
                 <input type="checkbox" className="w-6 h-6 border-2 border-[var(--color-admin-border)] checked:bg-[var(--color-admin-mint)] appearance-none relative checked:after:content-[''] checked:after:absolute checked:after:w-2 checked:after:h-4 checked:after:border-r-4 checked:after:border-b-4 checked:after:border-[var(--color-admin-text)] checked:after:rotate-45 checked:after:left-[6px] checked:after:top-[-2px] bg-[var(--color-admin-surface-container)] cursor-pointer" checked={formData.isVisible ?? true} onChange={e => setFormData({ ...formData, isVisible: e.target.checked })} />

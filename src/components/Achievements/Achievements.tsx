@@ -54,10 +54,24 @@ export default function Achievements({ achievements }: AchievementsProps) {
                 </div>
               </div>
 
-              <div className="relative z-10 mt-auto">
+              <div className="relative z-10 mt-auto flex flex-col h-full justify-between">
                 <p className="text-on-surface/90 font-medium leading-relaxed text-sm md:text-base group-hover:text-white transition-colors">
                   {achievement.text}
                 </p>
+
+                {achievement.imageUrl && (
+                  <div className="mt-6">
+                    <a 
+                      href={achievement.imageUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 border border-gold/30 text-gold text-xs font-mono tracking-widest uppercase rounded hover:bg-gold/10 hover:border-gold transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">image</span>
+                      View Proof
+                    </a>
+                  </div>
+                )}
               </div>
 
               {/* Decor corners */}

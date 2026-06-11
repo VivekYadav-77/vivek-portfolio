@@ -198,6 +198,8 @@ export interface IAchievement {
   order: number;
   /** Soft-delete / visibility toggle */
   isVisible: boolean;
+  /** Optional URL for the achievement image/proof */
+  imageUrl?: string;
 }
 
 /** Full achievement document. */

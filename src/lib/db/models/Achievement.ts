@@ -42,6 +42,10 @@ const AchievementSchema = new Schema<AchievementDocument>(
       default: true,
       index: true,
     },
+    imageUrl: {
+      type: String,
+      default: "",
+    },
   },
   {
     timestamps: true,
@@ -58,8 +62,7 @@ AchievementSchema.index({ isVisible: 1, order: 1 });
 // ─────────────────────────────────────────────────────────────
 // Model
 // ─────────────────────────────────────────────────────────────
-const Achievement: Model<AchievementDocument> =
-  mongoose.models.Achievement ||
-  mongoose.model<AchievementDocument>('Achievement', AchievementSchema);
+delete mongoose.models.Achievement;
+const Achievement: Model<AchievementDocument> = mongoose.model<AchievementDocument>('Achievement', AchievementSchema);
 
 export default Achievement;
