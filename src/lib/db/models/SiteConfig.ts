@@ -47,6 +47,11 @@ const OwnerInfoSchema = new Schema(
       trim: true,
       default: '',
     },
+    mobile: {
+      type: String,
+      trim: true,
+      default: '',
+    },
   },
   { _id: false }
 );
@@ -196,8 +201,7 @@ SiteConfigSchema.pre('save', async function () {
 // ─────────────────────────────────────────────────────────────
 // Model
 // ─────────────────────────────────────────────────────────────
-const SiteConfig: Model<SiteConfigDocument> =
-  mongoose.models.SiteConfig ||
-  mongoose.model<SiteConfigDocument>('SiteConfig', SiteConfigSchema);
+delete mongoose.models.SiteConfig;
+const SiteConfig: Model<SiteConfigDocument> = mongoose.model<SiteConfigDocument>('SiteConfig', SiteConfigSchema);
 
 export default SiteConfig;

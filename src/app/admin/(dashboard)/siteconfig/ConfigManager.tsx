@@ -8,7 +8,7 @@ import { useAdminNotification } from "@/components/Admin/AdminNotificationContex
 export default function ConfigManager({ initialData }: { initialData: ISiteConfigDoc | null }) {
   const { showAlert } = useAdminNotification();
   const [formData, setFormData] = useState<Partial<ISiteConfig>>(initialData || {
-    owner: { name: "", role: "", email: "", linkedin: "", github: "", location: "", avatarUrl: "" },
+    owner: { name: "", role: "", email: "", linkedin: "", github: "", location: "", avatarUrl: "", mobile: "" },
     resumeUrl: "",
     aiResumeContext: "",
     devQuotes: [],
@@ -116,9 +116,15 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
                 <input className="w-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-lg focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" type="text" value={formData.owner?.location || ""} onChange={e => handleOwnerChange("location", e.target.value)} />
               </div>
             </div>
-            <div>
-              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Comms Channel (Email)</label>
-              <input required className="w-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-lg focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" type="email" value={formData.owner?.email || ""} onChange={e => handleOwnerChange("email", e.target.value)} />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+              <div>
+                <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Comms Channel (Email)</label>
+                <input required className="w-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-lg focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" type="email" value={formData.owner?.email || ""} onChange={e => handleOwnerChange("email", e.target.value)} />
+              </div>
+              <div>
+                <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Mobile Number</label>
+                <input className="w-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-lg focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" type="tel" value={formData.owner?.mobile || ""} onChange={e => handleOwnerChange("mobile", e.target.value)} />
+              </div>
             </div>
           </div>
         </section>
@@ -183,14 +189,14 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
             </div>
             <div className="flex flex-col gap-6">
               <div>
-                <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Cognitive Blueprint (PDF)</label>
+                <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Resume (PDF)</label>
                 <div className="border-4 border-dashed border-[var(--color-admin-border)] p-6 flex flex-col items-center justify-center bg-[var(--color-admin-surface-container-high)] hover:bg-[var(--color-admin-surface-container)] transition-colors min-h-40 group">
-                  <CloudinaryUpload folder="general" type="pdf" buttonText="UPLOAD SCHEMA.PDF" onUploadSuccess={(url) => setFormData({ ...formData, resumeUrl: url })} />
+                  <CloudinaryUpload folder="general" type="pdf" buttonText="UPLOAD RESUME" onUploadSuccess={(url) => setFormData({ ...formData, resumeUrl: url })} />
                   <p className="text-[10px] uppercase text-[var(--color-admin-muted)] mt-4 text-center admin-label-bold">MAX_CAPACITY: 15MB</p>
                 </div>
                 {formData.resumeUrl && (
                   <div className="mt-4 border-4 border-[var(--color-admin-border)] p-3 bg-[var(--color-admin-yellow)] text-black admin-label-bold uppercase text-xs flex justify-between items-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
-                    <span className="truncate mr-2">Current Schema</span>
+                    <span className="truncate mr-2">Current Resume</span>
                     <a href={formData.resumeUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-black/60 shrink-0">View PDF</a>
                   </div>
                 )}

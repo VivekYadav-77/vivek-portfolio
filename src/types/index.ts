@@ -249,6 +249,8 @@ export interface IOwnerInfo {
   location: string;
   /** Cloudinary URL of the profile / hero image */
   avatarUrl: string;
+  /** Mobile phone number */
+  mobile?: string;
 }
 
 /** Base site configuration fields. */

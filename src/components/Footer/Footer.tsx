@@ -6,9 +6,12 @@ import ContactForm from '../ContactForm/ContactForm';
 export default function Footer({ owner, resumeUrl }: any) {
   const [showResumeMenu, setShowResumeMenu] = useState(false);
   const [showEmailMenu, setShowEmailMenu] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [mobileCopied, setMobileCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const emailMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
   const phrases = [
     "VIVEK_YADAV.INIT()",
     `System.out.println("Let's collaborate on your next big project.");`,
@@ -30,6 +33,9 @@ export default function Footer({ owner, resumeUrl }: any) {
       if (emailMenuRef.current && !emailMenuRef.current.contains(event.target)) {
         setShowEmailMenu(false);
       }
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target)) {
+        setShowMobileMenu(false);
+      }
     }
 
     document.addEventListener("mousedown", handleClickOutside);
@@ -44,6 +50,15 @@ export default function Footer({ owner, resumeUrl }: any) {
     setTimeout(() => {
       setCopied(false);
       setShowEmailMenu(false);
+    }, 2000);
+  };
+
+  const handleCopyMobile = () => {
+    if(owner?.mobile) navigator.clipboard.writeText(owner.mobile);
+    setMobileCopied(true);
+    setTimeout(() => {
+      setMobileCopied(false);
+      setShowMobileMenu(false);
     }, 2000);
   };
 
@@ -143,6 +158,49 @@ export default function Footer({ owner, resumeUrl }: any) {
                 </div>
               )}
             </div>
+
+            {/* Mobile Dropdown Container */}
+            {owner?.mobile && (
+              <div className="relative" ref={mobileMenuRef}>
+                <button
+                  onClick={() => {
+                    setShowMobileMenu(!showMobileMenu);
+                    setShowEmailMenu(false);
+                    setShowResumeMenu(false);
+                  }}
+                  className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showMobileMenu ? 'text-cyan-400' : 'text-stone-400 hover:text-cyan-400'}`}
+                >
+                  <span className="material-symbols-outlined text-base">phone_iphone</span> MOBILE
+                </button>
+
+                {/* Mobile Popup Menu */}
+                {showMobileMenu && (
+                  <div className="absolute bottom-full left-0 mb-4 bg-[#111] border border-white/10 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[220px] transform transition-all z-50">
+                    <div className="px-5 py-4 border-b border-white/5 flex items-center justify-center bg-black/20">
+                      <span className="text-stone-300 text-sm font-mono tracking-normal normal-case whitespace-nowrap">
+                        {owner?.mobile}
+                      </span>
+                    </div>
+                    <button
+                      onClick={handleCopyMobile}
+                      className="px-5 py-4 text-stone-300 hover:text-cyan-400 hover:bg-white/5 transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">
+                        {mobileCopied ? 'check' : 'content_copy'}
+                      </span>
+                      {mobileCopied ? 'COPIED!' : 'COPY NUMBER'}
+                    </button>
+                    <a
+                      href={`tel:${owner?.mobile.replace(/\s/g, '')}`}
+                      className="px-5 py-4 text-stone-300 hover:text-cyan-400 hover:bg-white/5 transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full border-t border-white/5"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">call</span>
+                      CALL NOW
+                    </a>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
 
