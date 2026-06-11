@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { ITechStackDoc } from "@/types";
 
 interface StackProps {
@@ -5,6 +8,7 @@ interface StackProps {
 }
 
 export default function Stack({ techStacks }: StackProps) {
+  const [selectedStack, setSelectedStack] = useState<ITechStackDoc | null>(null);
 
 
   const colorMap: Record<string, { text: string; border: string; shadow: string; hoverShadow: string; badge: string; icon: string }> = {
@@ -27,8 +31,9 @@ export default function Stack({ techStacks }: StackProps) {
 
   const CardContent = ({ stack, color, colorName }: { stack: typeof techStacks[0], color: typeof fallbackColors[0], colorName: string }) => (
     <div 
-      className="relative w-full rounded-xl overflow-hidden tech-glass group transition-all duration-500 hover:scale-[1.03]"
+      className="relative w-full h-[140px] rounded-xl overflow-hidden tech-glass group transition-all duration-500 hover:scale-[1.03] cursor-pointer flex flex-col"
       style={{ '--glow-color': `var(--color-${colorName})` } as React.CSSProperties}
+      onClick={() => setSelectedStack(stack)}
     >
       {/* Animated glow on hover */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-[0.15] transition-opacity duration-700 pointer-events-none"
@@ -53,25 +58,32 @@ export default function Stack({ techStacks }: StackProps) {
            </div>
         </div>
         
-        <div className="flex flex-wrap gap-2 md:gap-2.5 mt-auto">
-          {stack.items.map(item => (
-            <span 
-              key={item.name} 
-              className="flex items-center gap-1.5 px-3 py-1.5 text-[10px] md:text-[11px] font-bold rounded bg-black/30 hover:bg-black/60 text-on-surface cursor-default transition-all duration-300 uppercase tracking-wider border border-white/5 group-hover:border-[var(--glow-color)]/30 relative overflow-hidden group/item"
-            >
-              {/* Subtle item hover effect */}
-              <div className="absolute inset-0 opacity-0 group-hover/item:opacity-20 transition-opacity duration-300 pointer-events-none" style={{ backgroundColor: 'var(--glow-color)' }}></div>
-              
-              {item.icon && (
-                item.icon.startsWith("http") || item.icon.startsWith("/") ? (
-                  <img src={item.icon} alt={item.name} className="w-3.5 h-3.5 object-contain relative z-10 drop-shadow-md group-hover/item:scale-110 transition-transform" />
-                ) : (
-                  <i className={`${item.icon} colored text-[14px] relative z-10 group-hover/item:scale-110 transition-transform`}></i>
-                )
-              )}
-              <span className="relative z-10 group-hover/item:text-white">{item.name}</span>
-            </span>
-          ))}
+        <div className="overflow-hidden mt-auto relative w-full pb-2">
+          {/* Gradient masks for smooth fading at edges */}
+          <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[rgba(var(--color-surface-container-rgb),1)] to-transparent z-10 pointer-events-none"></div>
+          <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[rgba(var(--color-surface-container-low-rgb),1)] to-transparent z-10 pointer-events-none"></div>
+          
+          <div className="flex gap-2 w-max animate-[marquee_15s_linear_infinite] hover:[animation-play-state:paused]">
+            {/* Render array three times to create a seamless infinite loop */}
+            {[...stack.items, ...stack.items, ...stack.items].map((item, idx) => (
+              <span 
+                key={`${item.name}-${idx}`} 
+                className="flex items-center gap-1.5 px-3 py-1.5 text-[10px] md:text-[11px] font-bold rounded bg-black/30 hover:bg-black/60 text-on-surface cursor-pointer transition-all duration-300 uppercase tracking-wider border border-white/5 group-hover:border-[var(--glow-color)]/30 relative overflow-hidden group/item whitespace-nowrap shrink-0"
+              >
+                {/* Subtle item hover effect */}
+                <div className="absolute inset-0 opacity-0 group-hover/item:opacity-20 transition-opacity duration-300 pointer-events-none" style={{ backgroundColor: 'var(--glow-color)' }}></div>
+                
+                {item.icon && (
+                  item.icon.startsWith("http") || item.icon.startsWith("/") ? (
+                    <img src={item.icon} alt={item.name} className="w-3.5 h-3.5 object-contain relative z-10 drop-shadow-md group-hover/item:scale-110 transition-transform" />
+                  ) : (
+                    <i className={`${item.icon} colored text-[14px] relative z-10 group-hover/item:scale-110 transition-transform`}></i>
+                  )
+                )}
+                <span className="relative z-10 group-hover/item:text-white">{item.name}</span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
       
@@ -85,6 +97,10 @@ export default function Stack({ techStacks }: StackProps) {
     <section className="py-24 bg-surface-container-low px-4 md:px-8 relative overflow-hidden" id="stack">
       {/* Custom Animations */}
       <style>{`
+        @keyframes marquee {
+          0% { transform: translateX(0%); }
+          100% { transform: translateX(-33.3333%); }
+        }
         @keyframes scanline {
           0% { transform: translateY(-100%); opacity: 0; }
           20% { opacity: 1; }
@@ -275,6 +291,72 @@ export default function Stack({ techStacks }: StackProps) {
         </div>
 
       </div>
+
+      {/* Interactive Modal Popup */}
+      {selectedStack && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div 
+            className="absolute inset-0 bg-black/60 backdrop-blur-md" 
+            onClick={() => setSelectedStack(null)}
+          ></div>
+          
+          <div 
+            className="relative w-full max-w-2xl max-h-[80vh] flex flex-col rounded-2xl tech-glass border-2 border-[var(--glow-color)]/30 overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)] animate-[slide-up-stagger_0.3s_ease-out_forwards]"
+            style={{ 
+              '--glow-color': `var(--color-${selectedStack.color && colorKeys.includes(selectedStack.color as string) ? selectedStack.color : 'primary'})` 
+            } as React.CSSProperties}
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between p-6 border-b border-white/10 bg-black/20">
+              <div className="flex items-center gap-4">
+                <span className="material-symbols-outlined text-[var(--glow-color)] text-4xl drop-shadow-[0_0_15px_var(--glow-color)]">
+                  {selectedStack.icon || 'hub'}
+                </span>
+                <div>
+                  <h2 className="font-headline font-bold text-2xl tracking-widest uppercase text-white">
+                    {selectedStack.category}
+                  </h2>
+                  <div className="font-mono text-xs text-[var(--glow-color)]/70 uppercase tracking-widest mt-1">
+                    SYS.N_{selectedStack.order?.toString().padStart(2, '0') || '00'} // ALL SYNAPSES
+                  </div>
+                </div>
+              </div>
+              <button 
+                onClick={() => setSelectedStack(null)}
+                className="text-white/50 hover:text-white transition-colors p-2 rounded-full hover:bg-white/5"
+              >
+                <span className="material-symbols-outlined text-3xl">close</span>
+              </button>
+            </div>
+            
+            {/* Modal Body */}
+            <div className="p-6 md:p-8 overflow-y-auto">
+              <div className="flex flex-wrap gap-3 md:gap-4 justify-center md:justify-start">
+                {selectedStack.items.map((item, index) => (
+                  <span 
+                    key={`${item.name}-${index}`} 
+                    className="flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-bold rounded-lg bg-black/40 text-white uppercase tracking-wider border border-[var(--glow-color)]/20 hover:border-[var(--glow-color)] hover:bg-[var(--glow-color)]/10 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_var(--glow-color)]"
+                  >
+                    {item.icon && (
+                      item.icon.startsWith("http") || item.icon.startsWith("/") ? (
+                        <img src={item.icon} alt={item.name} className="w-5 h-5 object-contain" />
+                      ) : (
+                        <i className={`${item.icon} colored text-lg md:text-xl`}></i>
+                      )
+                    )}
+                    {item.name}
+                  </span>
+                ))}
+                {selectedStack.items.length === 0 && (
+                  <div className="w-full text-center py-8 opacity-50 font-mono text-sm uppercase">
+                    No active synapses installed.
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -273,6 +273,7 @@ const CATEGORY_PRESETS = [
 
 function CustomDropdown({ options, value, onChange, placeholder }: { options: {value: string, label: string}[], value: string, onChange: (v: string) => void, placeholder: string }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const isPreset = !value || options.some(o => o.value === value);
   const [isCustom, setIsCustom] = useState(!isPreset);
 
@@ -298,6 +299,11 @@ function CustomDropdown({ options, value, onChange, placeholder }: { options: {v
     );
   }
 
+  const filteredOptions = options.filter(o => 
+    o.label.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    o.value.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div className="relative w-full">
        <div 
@@ -313,27 +319,45 @@ function CustomDropdown({ options, value, onChange, placeholder }: { options: {v
        
        {isOpen && (
          <>
-           <div className="fixed inset-0 z-[100]" onClick={() => setIsOpen(false)}></div>
-           <div className="absolute z-[101] mt-2 w-full max-h-64 overflow-y-auto bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] neo-shadow">
-              <div 
-                className="p-3 border-b-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-surface-dim)] cursor-pointer admin-label-bold transition-colors opacity-70"
-                onClick={() => { onChange(""); setIsOpen(false); setIsCustom(false); }}
-              >
-                (Blank / Clear)
+           <div className="fixed inset-0 z-[100]" onClick={() => { setIsOpen(false); setSearchQuery(""); }}></div>
+           <div className="absolute z-[101] mt-2 w-full max-h-80 flex flex-col bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] neo-shadow">
+              <div className="p-2 border-b-4 border-[var(--color-admin-border)] sticky top-0 bg-[var(--color-admin-surface)] z-10">
+                 <input 
+                   autoFocus
+                   type="text" 
+                   placeholder="Type to search options..." 
+                   className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] p-2 text-[var(--color-admin-text)] admin-body-md outline-none focus:border-[var(--color-admin-primary)] transition-colors"
+                   value={searchQuery}
+                   onChange={e => setSearchQuery(e.target.value)}
+                   onClick={e => e.stopPropagation()}
+                 />
               </div>
-              {options.map(o => (
-                 <div 
-                   key={o.value} 
-                   className="p-3 border-b-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-primary-container)] hover:text-black cursor-pointer admin-label-bold transition-colors flex items-center gap-3"
-                   onClick={() => { onChange(o.value); setIsOpen(false); }}
-                 >
-                   {o.value.startsWith("devicon-") && <i className={`${o.value} colored text-xl`}></i>}
-                   {o.label}
-                 </div>
-              ))}
+              
+              <div className="overflow-y-auto flex-1">
+                <div 
+                  className="p-3 border-b-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-surface-dim)] cursor-pointer admin-label-bold transition-colors opacity-70"
+                  onClick={() => { onChange(""); setIsOpen(false); setIsCustom(false); setSearchQuery(""); }}
+                >
+                  (Blank / Clear)
+                </div>
+                {filteredOptions.map(o => (
+                   <div 
+                     key={o.value} 
+                     className="p-3 border-b-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-primary-container)] hover:text-black cursor-pointer admin-label-bold transition-colors flex items-center gap-3"
+                     onClick={() => { onChange(o.value); setIsOpen(false); setSearchQuery(""); }}
+                   >
+                     {o.value.startsWith("devicon-") && <i className={`${o.value} colored text-xl`}></i>}
+                     {o.label}
+                   </div>
+                ))}
+                {filteredOptions.length === 0 && (
+                   <div className="p-4 text-center opacity-50 italic admin-body-md">No matching options found.</div>
+                )}
+              </div>
+              
               <div 
-                className="p-3 bg-[var(--color-admin-surface-container)] hover:bg-[var(--color-admin-mint)] hover:text-black cursor-pointer admin-label-bold transition-colors text-center uppercase"
-                onClick={() => { setIsCustom(true); setIsOpen(false); onChange(""); }}
+                className="p-3 bg-[var(--color-admin-surface-container)] hover:bg-[var(--color-admin-mint)] hover:text-black cursor-pointer admin-label-bold transition-colors text-center uppercase border-t-4 border-[var(--color-admin-border)] z-10 shrink-0"
+                onClick={() => { setIsCustom(true); setIsOpen(false); onChange(searchQuery); setSearchQuery(""); }}
               >
                 + Type Custom Value
               </div>
