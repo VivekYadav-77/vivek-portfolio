@@ -229,16 +229,22 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
             </div>
             <div>
               <label className="admin-label-bold block mb-2 uppercase opacity-80 text-[var(--color-admin-text)]">Theme Color</label>
-              <select 
-                className="admin-input neo-shadow-xs" 
-                value={formData.color || "primary"} 
-                onChange={e => setFormData({ ...formData, color: e.target.value as any })}
-              >
-                <option value="primary">Theme Primary (Layer 1)</option>
-                <option value="secondary">Theme Secondary (Layer 2)</option>
-                <option value="tertiary">Theme Tertiary (Layer 3)</option>
-                <option value="accent">Theme Accent (Layer 4)</option>
-              </select>
+              <div className="flex gap-3 items-center">
+                <div className="w-8 h-8 border-2 border-[var(--color-admin-border)] shrink-0" style={{ backgroundColor: `var(--color-${formData.color || 'primary'})` }} title="Live Preview"></div>
+                <select 
+                  className="admin-input neo-shadow-xs flex-1" 
+                  value={formData.color || "primary"} 
+                  onChange={e => setFormData({ ...formData, color: e.target.value as any })}
+                >
+                  <option value="primary">Theme Primary (Layer 1)</option>
+                  <option value="secondary">Theme Secondary (Layer 2)</option>
+                  <option value="tertiary">Theme Tertiary (Layer 3)</option>
+                  <option value="accent">Theme Accent (Layer 4)</option>
+                </select>
+              </div>
+              <p className="text-xs mt-2 opacity-70 italic text-[var(--color-admin-text)]">
+                * Live color preview based on active global frontend theme.
+              </p>
             </div>
             <div>
               <label className="admin-label-bold block mb-2 uppercase opacity-80 text-[var(--color-admin-text)]">Order (Sort Number)</label>

@@ -196,12 +196,18 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
                 <label className="admin-label-bold uppercase text-xs">Theme Color</label>
-                <select className="admin-input" value={formData.color || "primary"} onChange={e => setFormData({ ...formData, color: e.target.value as any })}>
-                  <option value="primary">Theme Primary (Layer 1)</option>
-                  <option value="secondary">Theme Secondary (Layer 2)</option>
-                  <option value="tertiary">Theme Tertiary (Layer 3)</option>
-                  <option value="accent">Theme Accent (Layer 4)</option>
-                </select>
+                <div className="flex gap-3 items-center">
+                  <div className="w-8 h-8 border-2 border-[var(--color-admin-border)] shrink-0" style={{ backgroundColor: `var(--color-${formData.color || 'primary'})` }} title="Live Preview"></div>
+                  <select className="admin-input flex-1" value={formData.color || "primary"} onChange={e => setFormData({ ...formData, color: e.target.value as any })}>
+                    <option value="primary">Theme Primary (Layer 1)</option>
+                    <option value="secondary">Theme Secondary (Layer 2)</option>
+                    <option value="tertiary">Theme Tertiary (Layer 3)</option>
+                    <option value="accent">Theme Accent (Layer 4)</option>
+                  </select>
+                </div>
+                <p className="text-[10px] mt-1 opacity-70 italic">
+                  * Live color preview based on frontend global theme.
+                </p>
               </div>
             </div>
             
