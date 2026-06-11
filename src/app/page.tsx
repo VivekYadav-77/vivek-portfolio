@@ -71,10 +71,10 @@ export default async function Home() {
       <main>
         <Hero owner={siteConfig.owner} />
         <Stack techStacks={activeTechStacks} />
-        <ExperienceSection experiences={activeExperiences} />
-        <EducationSection educationList={activeEducation} />
+        {siteConfig.showExperience !== false && <ExperienceSection experiences={activeExperiences} />}
+        {siteConfig.showEducation !== false && <EducationSection educationList={activeEducation} />}
         <Projects projects={activeProjects} />
-        <AchievementsSection achievements={activeAchievements} />
+        {siteConfig.showAchievements !== false && <AchievementsSection achievements={activeAchievements} />}
         <Certs certificates={activeCertificates} />
         <DevPipeline isDark={true} />
       </main>

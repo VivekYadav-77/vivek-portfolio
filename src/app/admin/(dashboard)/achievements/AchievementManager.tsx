@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { IAchievementDoc, IAchievement } from "@/types";
+import { IAchievementDoc, IAchievement, ISiteConfigDoc } from "@/types";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
-export default function AchievementManager({ initialData }: { initialData: IAchievementDoc[] }) {
+export default function AchievementManager({ initialData, siteConfig }: { initialData: IAchievementDoc[], siteConfig?: ISiteConfigDoc }) {
   const { showAlert, showConfirm } = useAdminNotification();
   const [data, setData] = useState<IAchievementDoc[]>(initialData);
+  const [isSectionVisible, setIsSectionVisible] = useState(siteConfig?.showAchievements !== false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<IAchievement>>({});
   const [isLoading, setIsLoading] = useState(false);
@@ -46,6 +47,26 @@ export default function AchievementManager({ initialData }: { initialData: IAchi
         showAlert("Error deleting entry.", "error");
       }
     });
+  };
+
+  const handleToggleSectionVisibility = async () => {
+    const newValue = !isSectionVisible;
+    setIsSectionVisible(newValue);
+    try {
+      const res = await fetch('/api/admin/siteconfig', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ showAchievements: newValue })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || "Failed to update site config");
+      }
+      showAlert(`Achievements section ${newValue ? 'visible' : 'hidden'} on frontend.`, 'success');
+    } catch (e: any) {
+      showAlert('Failed: ' + e.message, 'error');
+      setIsSectionVisible(!newValue);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -156,9 +177,15 @@ export default function AchievementManager({ initialData }: { initialData: IAchi
             <h2 className="font-display-lg text-[48px] lg:text-[64px] uppercase leading-none tracking-tighter text-[var(--color-admin-text)]">
               NEURAL<br/><span className="text-[var(--color-admin-pink)]">ACHIEVEMENTS</span>
             </h2>
-            <button onClick={handleAdd} className="bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase flex items-center gap-2 mt-4 md:mt-0">
-              <span className="material-symbols-outlined">add</span> Decode New
-            </button>
+            <div className="flex flex-col items-end gap-4 mt-4 md:mt-0">
+              <button onClick={handleAdd} className="bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase flex items-center gap-2">
+                <span className="material-symbols-outlined">add</span> Decode New
+              </button>
+              <label className="flex items-center gap-3 cursor-pointer group bg-[var(--color-admin-surface)] p-2 border-2 border-[var(--color-admin-border)] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all">
+                <input type="checkbox" className="w-5 h-5 border-2 border-[var(--color-admin-border)] checked:bg-[var(--color-admin-pink)] appearance-none relative checked:after:content-[''] checked:after:absolute checked:after:w-1.5 checked:after:h-3 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:left-[5px] checked:after:top-[-1px] bg-[var(--color-admin-surface-container)] cursor-pointer" checked={isSectionVisible} onChange={handleToggleSectionVisibility} />
+                <span className="admin-label-bold uppercase text-xs group-hover:text-[var(--color-admin-pink)] transition-colors">SHOW SECTION ON FRONTEND</span>
+              </label>
+            </div>
           </div>
 
           {/* Dashboard Stats */}

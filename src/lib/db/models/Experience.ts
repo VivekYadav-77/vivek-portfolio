@@ -60,6 +60,10 @@ const ExperienceSchema = new Schema<ExperienceDocument>(
       default: true,
       index: true,
     },
+    offerLetterUrl: {
+      type: String,
+      default: "",
+    },
   },
   {
     timestamps: true,
@@ -76,8 +80,7 @@ ExperienceSchema.index({ isVisible: 1, order: 1 });
 // ─────────────────────────────────────────────────────────────
 // Model
 // ─────────────────────────────────────────────────────────────
-const Experience: Model<ExperienceDocument> =
-  mongoose.models.Experience ||
-  mongoose.model<ExperienceDocument>('Experience', ExperienceSchema);
+delete mongoose.models.Experience;
+const Experience: Model<ExperienceDocument> = mongoose.model<ExperienceDocument>('Experience', ExperienceSchema);
 
 export default Experience;

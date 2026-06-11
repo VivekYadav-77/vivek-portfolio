@@ -90,6 +90,20 @@ export default function Experience({ experiences }: ExperienceProps) {
                             ))}
                           </div>
                         )}
+
+                        {exp.offerLetterUrl && (
+                          <div className="mt-6">
+                            <a 
+                              href={exp.offerLetterUrl} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 px-4 py-2 border border-secondary/30 text-secondary text-xs font-mono tracking-widest uppercase rounded hover:bg-secondary/10 hover:border-secondary transition-colors"
+                            >
+                              <span className="material-symbols-outlined text-[16px]">description</span>
+                              View Offer Letter
+                            </a>
+                          </div>
+                        )}
                       </div>
                       
                       {/* Cyber Decor */}

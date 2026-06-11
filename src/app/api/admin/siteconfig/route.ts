@@ -63,7 +63,6 @@ export async function PATCH(request: NextRequest) {
       {
         returnDocument: 'after',          // return updated doc
         runValidators: true,
-        upsert: true,       // create if none exists
       }
     ).lean();
 

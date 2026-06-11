@@ -158,6 +158,18 @@ const SiteConfigSchema = new Schema<SiteConfigDocument>(
       type: [SocialLinkSchema],
       default: [],
     },
+    showExperience: {
+      type: Boolean,
+      default: true,
+    },
+    showEducation: {
+      type: Boolean,
+      default: true,
+    },
+    showAchievements: {
+      type: Boolean,
+      default: true,
+    },
   },
   {
     timestamps: true,

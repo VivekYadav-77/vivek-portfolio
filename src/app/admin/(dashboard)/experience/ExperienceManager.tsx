@@ -1,17 +1,44 @@
 "use client";
 
 import { useState } from "react";
-import { IExperienceDoc, IExperience } from "@/types";
+import { IExperienceDoc, IExperience, ISiteConfigDoc } from "@/types";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
+import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
 
-export default function ExperienceManager({ initialData }: { initialData: IExperienceDoc[] }) {
+export default function ExperienceManager({ initialData, siteConfig }: { initialData: IExperienceDoc[], siteConfig?: ISiteConfigDoc }) {
   const { showAlert, showConfirm } = useAdminNotification();
   const [data, setData] = useState<IExperienceDoc[]>(initialData);
+  const [isSectionVisible, setIsSectionVisible] = useState(siteConfig?.showExperience !== false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<IExperience>>({});
   const [pointsText, setPointsText] = useState("");
   const [techText, setTechText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  const handleRemoveProof = async () => {
+    const url = formData.offerLetterUrl;
+    if (!url) return;
+    
+    try {
+      const parts = url.split('/upload/');
+      if (parts.length > 1) {
+        const path = parts[1].split('/').slice(1).join('/');
+        const publicId = path.substring(0, path.lastIndexOf('.')) || path;
+        if (publicId) {
+          await fetch('/api/admin/upload', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ publicId })
+          });
+        }
+      }
+    } catch (e) {
+      console.error("Failed to delete from Cloudinary", e);
+    }
+
+    setFormData({ ...formData, offerLetterUrl: "" });
+    showAlert("Proof removed! Click Save to apply changes.", "success");
+  };
 
   const resetForm = () => {
     setEditingId(null);
@@ -57,6 +84,26 @@ export default function ExperienceManager({ initialData }: { initialData: IExper
         showAlert("Error deleting entry.", "error");
       }
     });
+  };
+
+  const handleToggleSectionVisibility = async () => {
+    const newValue = !isSectionVisible;
+    setIsSectionVisible(newValue);
+    try {
+      const res = await fetch('/api/admin/siteconfig', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ showExperience: newValue })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || "Failed to update site config");
+      }
+      showAlert(`Experience section ${newValue ? 'visible' : 'hidden'} on frontend.`, 'success');
+    } catch (e: any) {
+      showAlert('Failed: ' + e.message, 'error');
+      setIsSectionVisible(!newValue);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -136,6 +183,23 @@ export default function ExperienceManager({ initialData }: { initialData: IExper
               <label className="admin-label-bold block mb-2 uppercase">NODE INDEX (Order)</label>
               <input type="number" required className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={formData.order ?? 0} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
             </div>
+            
+            <div className="col-span-1 md:col-span-2 mt-4 p-6 border-2 border-dashed border-[var(--color-admin-mint)] bg-[var(--color-admin-surface-container)] relative">
+              <label className="admin-label-bold block mb-4 uppercase text-[var(--color-admin-mint)]">OFFER LETTER / PROOF OF SYNC (Optional)</label>
+              {formData.offerLetterUrl ? (
+                <div className="flex flex-col sm:flex-row items-center gap-6">
+                  <div className="w-48 h-32 relative border-4 border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] overflow-hidden neo-shadow-sm group">
+                    <img src={formData.offerLetterUrl} alt="Offer Letter Preview" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                  </div>
+                  <button type="button" onClick={handleRemoveProof} className="bg-[var(--color-admin-pink)] text-white px-6 py-2 admin-label-bold uppercase border-2 border-[var(--color-admin-border)] neo-shadow-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all flex items-center gap-2">
+                    <span className="material-symbols-outlined text-sm">delete</span> REMOVE PROOF
+                  </button>
+                </div>
+              ) : (
+                <CloudinaryUpload folder="experience" onUploadSuccess={(url) => setFormData({ ...formData, offerLetterUrl: url })} />
+              )}
+            </div>
+
             <div className="flex items-center">
               <label className="flex items-center gap-3 cursor-pointer mt-8 group">
                 <input type="checkbox" className="w-6 h-6 border-2 border-[var(--color-admin-border)] checked:bg-[var(--color-admin-mint)] appearance-none relative checked:after:content-[''] checked:after:absolute checked:after:w-2 checked:after:h-4 checked:after:border-r-4 checked:after:border-b-4 checked:after:border-[var(--color-admin-text)] checked:after:rotate-45 checked:after:left-[6px] checked:after:top-[-2px] bg-[var(--color-admin-surface-container)] cursor-pointer" checked={formData.isVisible ?? true} onChange={e => setFormData({ ...formData, isVisible: e.target.checked })} />
@@ -180,13 +244,17 @@ export default function ExperienceManager({ initialData }: { initialData: IExper
           <p className="admin-body-lg text-[var(--color-admin-muted)] max-w-2xl">
             Mapping the growth cycles and neural expansions of the professional matrix. Each node represents a successful bio-integration and architectural deployment.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap gap-4 items-center">
             <button className="bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">
               Generate Report
             </button>
             <button onClick={handleAdd} className="bg-[var(--color-admin-yellow)] text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase flex items-center gap-2">
               <span className="material-symbols-outlined">add</span> New Node
             </button>
+            <label className="flex items-center gap-3 cursor-pointer group bg-[var(--color-admin-surface)] p-2 border-2 border-[var(--color-admin-border)] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all ml-auto">
+              <input type="checkbox" className="w-5 h-5 border-2 border-[var(--color-admin-border)] checked:bg-[var(--color-admin-pink)] appearance-none relative checked:after:content-[''] checked:after:absolute checked:after:w-1.5 checked:after:h-3 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:left-[5px] checked:after:top-[-1px] bg-[var(--color-admin-surface-container)] cursor-pointer" checked={isSectionVisible} onChange={handleToggleSectionVisibility} />
+              <span className="admin-label-bold uppercase text-xs group-hover:text-[var(--color-admin-pink)] transition-colors">SHOW SECTION ON FRONTEND</span>
+            </label>
           </div>
         </div>
 

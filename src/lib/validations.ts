@@ -115,6 +115,7 @@ export const experienceSchema = z.object({
   icon: requiredString.max(60, 'Icon must be 60 characters or fewer'),
   order: sortOrder,
   isVisible: z.boolean().default(true),
+  offerLetterUrl: z.string().trim().url('Must be a valid URL').or(z.literal('')).optional(),
 });
 
 export type ExperienceInput = z.infer<typeof experienceSchema>;

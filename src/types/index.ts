@@ -171,6 +171,8 @@ export interface IExperience {
   order: number;
   /** Soft-delete / visibility toggle */
   isVisible: boolean;
+  /** Optional URL for the offer letter image/document */
+  offerLetterUrl?: string;
 }
 
 /** Full experience document. */
@@ -264,6 +266,12 @@ export interface ISiteConfig {
   navLinks: INavLink[];
   /** Social / professional links shown in the footer */
   socialLinks: ISocialLink[];
+  /** Visibility toggle for Experience section */
+  showExperience?: boolean;
+  /** Visibility toggle for Education section */
+  showEducation?: boolean;
+  /** Visibility toggle for Achievements section */
+  showAchievements?: boolean;
 }
 
 /** Full site-config document (singleton — only one doc exists). */
