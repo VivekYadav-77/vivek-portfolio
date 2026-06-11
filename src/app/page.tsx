@@ -1,10 +1,13 @@
 import { connectDB } from "@/lib/db/connection";
-import { SiteConfig, Project, TechStack, Certificate } from "@/lib/db/models";
+import { SiteConfig, Project, TechStack, Certificate, Experience, Education, Achievement } from "@/lib/db/models";
 import Navbar from "@/components/Navbar/Navbar";
 import Hero from "@/components/Hero/Hero";
 import HelpWidget from "@/components/HelpWidget/HelpWidget";
 import Stack from "@/components/Stack/Stack";
+import ExperienceSection from "@/components/Experience/Experience";
+import EducationSection from "@/components/Education/Education";
 import Projects from "@/components/Projects/Projects";
+import AchievementsSection from "@/components/Achievements/Achievements";
 import Certs from "@/components/Certs/Certs";
 import DevPipeline from "@/components/DevPipeline/DevPipeline";
 import Footer from "@/components/Footer/Footer";
@@ -14,12 +17,15 @@ export const dynamic = "force-dynamic";
 export default async function Home() {
   await connectDB();
   
-  // Fetch SiteConfig, Active Projects, TechStack, and Certificates
-  const [siteConfigDoc, activeProjectsDoc, techStacksDoc, certsDoc] = await Promise.all([
+  // Fetch SiteConfig, Active Projects, TechStack, Certificates, and new sections
+  const [siteConfigDoc, activeProjectsDoc, techStacksDoc, certsDoc, experienceDoc, educationDoc, achievementsDoc] = await Promise.all([
     SiteConfig.findOne().lean(),
     Project.find({ isVisible: true }).sort({ order: 1 }).lean(),
     TechStack.find().sort({ order: 1 }).lean(),
     Certificate.find().sort({ order: 1 }).lean(),
+    Experience.find({ isVisible: true }).sort({ order: 1 }).lean(),
+    Education.find({ isVisible: true }).sort({ order: 1 }).lean(),
+    Achievement.find({ isVisible: true }).sort({ order: 1 }).lean(),
   ]);
   
   let config = siteConfigDoc;
@@ -54,6 +60,9 @@ export default async function Home() {
   const activeProjects = JSON.parse(JSON.stringify(activeProjectsDoc));
   const activeTechStacks = JSON.parse(JSON.stringify(techStacksDoc));
   const activeCertificates = JSON.parse(JSON.stringify(certsDoc));
+  const activeExperiences = JSON.parse(JSON.stringify(experienceDoc));
+  const activeEducation = JSON.parse(JSON.stringify(educationDoc));
+  const activeAchievements = JSON.parse(JSON.stringify(achievementsDoc));
   const siteConfig = JSON.parse(JSON.stringify(config));
 
   return (
@@ -62,7 +71,10 @@ export default async function Home() {
       <main>
         <Hero owner={siteConfig.owner} />
         <Stack techStacks={activeTechStacks} />
+        <ExperienceSection experiences={activeExperiences} />
+        <EducationSection educationList={activeEducation} />
         <Projects projects={activeProjects} />
+        <AchievementsSection achievements={activeAchievements} />
         <Certs certificates={activeCertificates} />
         <DevPipeline isDark={true} />
       </main>
