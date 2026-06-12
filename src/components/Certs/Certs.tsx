@@ -57,7 +57,7 @@ export default function Certs({ certificates }: CertsProps) {
                   {/* Since image sizing might vary based on row-span, we adapt slightly */}
                   {gridStyle.includes('row-span-2') ? (
                     <>
-                      <img alt={cert.title} className="w-12 h-12 mb-8 grayscale group-hover:grayscale-0 transition-all object-cover rounded" src={cert.imageUrl} />
+                      <img alt={cert.title} className="w-12 h-12 mb-8 grayscale group-hover:grayscale-0 transition-all object-cover rounded" src={cert.imageUrl || undefined} />
                       <h4 className="font-headline font-black text-xl mb-1 tracking-tight leading-none uppercase text-on-surface">{cert.title}</h4>
                       <p className="font-label text-[10px] text-on-surface-variant uppercase tracking-[0.2em] mb-4">{cert.issuer}</p>
                       
@@ -80,7 +80,7 @@ export default function Certs({ certificates }: CertsProps) {
                   ) : (
                     <>
                       <div className="flex items-start gap-6">
-                        <img alt={cert.title} className="w-10 h-10 grayscale group-hover:grayscale-0 transition-all object-cover rounded" src={cert.imageUrl} />
+                        <img alt={cert.title} className="w-10 h-10 grayscale group-hover:grayscale-0 transition-all object-cover rounded" src={cert.imageUrl || undefined} />
                         <div>
                           <h4 className="font-headline font-bold text-lg leading-tight uppercase text-on-surface">{cert.title}</h4>
                           <p className="font-label text-[8px] text-on-surface-variant uppercase tracking-widest">{cert.issuer} • {cert.date}</p>

@@ -75,7 +75,7 @@ export default function Stack({ techStacks }: StackProps) {
                 
                 {item.icon && (
                   item.icon.startsWith("http") || item.icon.startsWith("/") ? (
-                    <img src={item.icon} alt={item.name} className="w-3.5 h-3.5 object-contain relative z-10 drop-shadow-md group-hover/item:scale-110 transition-transform" />
+                    <img src={item.icon || undefined} alt={item.name} className="w-3.5 h-3.5 object-contain relative z-10 drop-shadow-md group-hover/item:scale-110 transition-transform" />
                   ) : (
                     <i className={`${item.icon} colored text-[14px] relative z-10 group-hover/item:scale-110 transition-transform`}></i>
                   )
@@ -339,7 +339,7 @@ export default function Stack({ techStacks }: StackProps) {
                   >
                     {item.icon && (
                       item.icon.startsWith("http") || item.icon.startsWith("/") ? (
-                        <img src={item.icon} alt={item.name} className="w-5 h-5 object-contain" />
+                        <img src={item.icon || undefined} alt={item.name} className="w-5 h-5 object-contain" />
                       ) : (
                         <i className={`${item.icon} colored text-lg md:text-xl`}></i>
                       )

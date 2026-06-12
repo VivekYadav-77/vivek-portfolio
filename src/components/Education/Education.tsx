@@ -49,7 +49,7 @@ export default function Education({ educationList }: EducationProps) {
                 <div className="shrink-0 w-20 h-20 rounded-xl bg-background border border-tertiary/20 flex items-center justify-center shadow-[inset_0_0_20px_rgba(var(--color-tertiary-rgb),0.1)] group-hover:shadow-[inset_0_0_30px_rgba(var(--color-tertiary-rgb),0.3)] transition-shadow duration-500">
                   {edu.icon && (
                     edu.icon.startsWith("http") || edu.icon.startsWith("/") ? (
-                      <img src={edu.icon} alt={edu.institution} className="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.2)] group-hover:scale-110 transition-transform" />
+                      <img src={edu.icon || undefined} alt={edu.institution} className="w-10 h-10 object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.2)] group-hover:scale-110 transition-transform" />
                     ) : (
                       <i className={`material-symbols-outlined text-4xl text-tertiary drop-shadow-[0_0_12px_currentColor] group-hover:scale-110 transition-transform duration-300`}>{edu.icon}</i>
                     )

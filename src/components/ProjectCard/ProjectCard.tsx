@@ -81,7 +81,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         <div className="relative overflow-hidden cursor-pointer" onClick={() => setShowModal(true)}>
           <img
             className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-700"
-            src={imageUrl}
+            src={imageUrl || undefined}
             alt={title}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
@@ -161,7 +161,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             <div className="p-6 overflow-y-auto custom-scrollbar">
               {imageUrl && (
                 <div className="mb-8 border-2 border-outline/20 rounded overflow-hidden">
-                  <img src={imageUrl} alt={title} className="w-full h-auto object-cover max-h-[400px]" />
+                  <img src={imageUrl || undefined} alt={title} className="w-full h-auto object-cover max-h-[400px]" />
                 </div>
               )}
               

@@ -43,7 +43,7 @@ export default function Experience({ experiences }: ExperienceProps) {
                   <div className={`absolute left-0 md:left-1/2 md:-translate-x-1/2 top-0 md:top-1/2 md:-translate-y-1/2 w-14 h-14 rounded-full border-2 border-secondary/30 bg-background flex items-center justify-center shadow-[0_0_15px_rgba(var(--color-secondary-rgb),0.2)] group-hover:shadow-[0_0_30px_rgba(var(--color-secondary-rgb),0.6)] group-hover:border-secondary transition-all duration-500 z-20`}>
                     {exp.icon && (
                       exp.icon.startsWith("http") || exp.icon.startsWith("/") ? (
-                        <img src={exp.icon} alt={exp.company} className="w-6 h-6 object-contain" />
+                        <img src={exp.icon || undefined} alt={exp.company} className="w-6 h-6 object-contain" />
                       ) : (
                         <i className={`material-symbols-outlined text-2xl text-secondary drop-shadow-[0_0_8px_currentColor] group-hover:scale-110 transition-transform duration-300`}>{exp.icon}</i>
                       )

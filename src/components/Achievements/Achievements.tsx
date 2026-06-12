@@ -42,7 +42,7 @@ export default function Achievements({ achievements }: AchievementsProps) {
                 <div className="w-12 h-12 rounded-lg bg-black/40 border border-gold/20 flex items-center justify-center group-hover:bg-gold/10 group-hover:border-gold/50 transition-colors duration-500 shadow-[inset_0_0_15px_rgba(var(--color-gold-rgb),0.1)]">
                   {achievement.icon && (
                     achievement.icon.startsWith("http") || achievement.icon.startsWith("/") ? (
-                      <img src={achievement.icon} alt="Achievement" className="w-6 h-6 object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.3)] group-hover:scale-110 transition-transform" />
+                      <img src={achievement.icon || undefined} alt="Achievement" className="w-6 h-6 object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.3)] group-hover:scale-110 transition-transform" />
                     ) : (
                       <i className={`material-symbols-outlined text-2xl text-gold drop-shadow-[0_0_10px_currentColor] group-hover:scale-110 transition-transform duration-300`}>{achievement.icon}</i>
                     )
