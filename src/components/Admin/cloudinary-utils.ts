@@ -5,7 +5,7 @@ export const extractCloudinaryInfo = (url: string) => {
     if (parts.length < 2) return null;
     
     // Check resource type from the first part
-    const resourceType = parts[0].includes('/raw/') ? 'raw' : 'image';
+    const resourceType = parts[0].includes('/raw') ? 'raw' : 'image';
     
     // Second part is e.g. v1700000000/folder/file.ext
     let path = parts[1];

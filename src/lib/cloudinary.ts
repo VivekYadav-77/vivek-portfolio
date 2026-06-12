@@ -219,7 +219,7 @@ export function extractCloudinaryInfo(url: string) {
   try {
     const parts = url.split('/upload/');
     if (parts.length < 2) return null;
-    const resourceType = parts[0].includes('/raw/') ? 'raw' : 'image';
+    const resourceType = parts[0].includes('/raw') ? 'raw' : 'image';
     let path = parts[1].replace(/^v\d+\//, '');
     let publicId = path;
     const lastDotIndex = publicId.lastIndexOf('.');
