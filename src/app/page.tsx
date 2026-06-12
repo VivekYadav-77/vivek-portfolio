@@ -43,7 +43,7 @@ export default async function Home() {
         avatarUrl: "/images/VYimage.jpeg"
       },
       navLinks: [
-        { name: "Terminal", sectionId: "terminal" },
+        { name: "Home", sectionId: "home" },
         { name: "Stack", sectionId: "stack" },
         { name: "Projects", sectionId: "projects" },
         { name: "Certs", sectionId: "certs" },
@@ -67,7 +67,7 @@ export default async function Home() {
 
   // Dynamically compute nav links based on visibility flags
   const dynamicNavLinks = [
-    { name: "Terminal", sectionId: "terminal" },
+    { name: "Home", sectionId: "home" },
     { name: "Stack", sectionId: "stack" },
   ];
   if (siteConfig.showExperience !== false) dynamicNavLinks.push({ name: "Experience", sectionId: "experience" });

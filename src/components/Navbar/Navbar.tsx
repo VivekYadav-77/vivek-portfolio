@@ -11,38 +11,8 @@ interface NavbarProps {
 }
 
 export default function Navbar({ navLinks, resumeUrl }: NavbarProps) {
-  const [activeSection, setActiveSection] = useState('terminal');
+  const [activeSection, setActiveSection] = useState('home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  // Typing effect state
-  const [text, setText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(150);
-  const fullText = "Vivek_Yadav";
-
-  useEffect(() => {
-    const handleTyping = () => {
-      if (!isDeleting && text === fullText) {
-        setTimeout(() => setIsDeleting(true), 2000);
-      } else if (isDeleting && text === "") {
-        setIsDeleting(false);
-        setTypingSpeed(150);
-      } else {
-        const nextText = isDeleting
-          ? fullText.substring(0, text.length - 1)
-          : fullText.substring(0, text.length + 1);
-
-        setText(nextText);
-        setTypingSpeed(isDeleting ? 50 : 150);
-      }
-    };
-
-    const timer = setTimeout(handleTyping, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [text, isDeleting, typingSpeed]);
-
-  const firstPart = text.substring(0, 5); // "Vivek"
-  const secondPart = text.substring(5);   // "_Yadav"
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -80,11 +50,9 @@ export default function Navbar({ navLinks, resumeUrl }: NavbarProps) {
       `}
     >
       <div className="text-xl sm:text-2xl font-black text-primary tracking-tighter font-headline">
-        <a href="#" className="text-xl sm:text-2xl font-black tracking-tighter font-mono group flex items-center min-w-[140px] sm:min-w-[180px]">
-          <span className="text-on-surface-variant mr-1 sm:mr-2 group-hover:text-primary transition-colors">~/</span>
-          <span className="text-on-surface">{firstPart}</span>
-          <span className="text-primary">{secondPart}</span>
-          <span className="w-2 sm:w-2.5 h-5 sm:h-6 bg-primary ml-1 animate-pulse"></span>
+        <a href="#" className="text-xl sm:text-2xl font-black tracking-tighter font-headline group flex items-center">
+          <span className="text-on-surface">Vivek</span>
+          <span className="text-primary">Yadav</span>
         </a>
       </div>
 

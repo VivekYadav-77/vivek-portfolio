@@ -534,7 +534,7 @@ export default function HelpWidget({
       <div className="fixed z-[9999]" style={{ bottom: '24px', right: '24px' }}>
         <button
           onClick={handleClick}
-          aria-label="Terminal Help"
+          aria-label="AI Assistant"
           className="w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold shadow-lg cursor-pointer select-none pointer-events-auto flex-col hover:scale-105 transition-transform"
           style={{
             boxShadow: '0 0 20px var(--clr-primary)',
@@ -542,7 +542,7 @@ export default function HelpWidget({
             color: dark ? '#0f172a' : '#ffffff',
           }}
         >
-          <span className="tracking-tighter">&gt;_</span>
+          <span className="material-symbols-outlined text-[24px]">smart_toy</span>
         </button>
         <button
           onClick={(e) => {

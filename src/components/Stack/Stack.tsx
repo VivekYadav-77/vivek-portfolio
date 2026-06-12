@@ -54,7 +54,7 @@ export default function Stack({ techStacks }: StackProps) {
              </h3>
            </div>
            <div className="font-mono text-[10px] opacity-30 group-hover:opacity-80 transition-opacity duration-500 text-[var(--glow-color)] hidden md:block border border-[var(--glow-color)]/30 px-2 py-0.5 rounded backdrop-blur-sm">
-             SYS.N_{stack.order?.toString().padStart(2, '0') || '00'}
+             NO_{stack.order?.toString().padStart(2, '0') || '00'}
            </div>
         </div>
         
@@ -148,10 +148,10 @@ export default function Stack({ techStacks }: StackProps) {
         <div className="mb-20 flex flex-col items-center md:items-start gap-4 text-center md:text-left relative">
           <div className="font-mono text-xs tracking-[0.3em] text-primary uppercase flex items-center gap-2">
             <span className="w-2 h-2 bg-primary animate-pulse"></span>
-            SYS.TOPOLOGY_ACTIVE
+            CORE TECHNOLOGIES
           </div>
           <h2 className="font-headline font-black text-5xl md:text-7xl tracking-tighter uppercase text-on-surface drop-shadow-sm">
-            ARCHITECTURE
+            TECH STACK
           </h2>
           <div className="h-[2px] w-full max-w-md bg-gradient-to-r from-primary via-secondary to-transparent mt-2"></div>
         </div>
@@ -317,7 +317,7 @@ export default function Stack({ techStacks }: StackProps) {
                     {selectedStack.category}
                   </h2>
                   <div className="font-mono text-xs text-[var(--glow-color)]/70 uppercase tracking-widest mt-1">
-                    SYS.N_{selectedStack.order?.toString().padStart(2, '0') || '00'} // ALL SYNAPSES
+                    NO_{selectedStack.order?.toString().padStart(2, '0') || '00'} // ALL TECHNOLOGIES
                   </div>
                 </div>
               </div>
@@ -349,7 +349,7 @@ export default function Stack({ techStacks }: StackProps) {
                 ))}
                 {selectedStack.items.length === 0 && (
                   <div className="w-full text-center py-8 opacity-50 font-mono text-sm uppercase">
-                    No active synapses installed.
+                    No active technologies listed.
                   </div>
                 )}
               </div>

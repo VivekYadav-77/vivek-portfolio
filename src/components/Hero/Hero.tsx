@@ -6,7 +6,7 @@ interface HeroProps {
 
 export default function Hero({ owner }: HeroProps) {
   return (
-    <section className="relative min-h-screen flex flex-col justify-center px-8 md:px-24 overflow-hidden pt-32 lg:pt-24" id="terminal">
+    <section className="relative min-h-screen flex flex-col justify-center px-8 md:px-24 overflow-hidden pt-32 lg:pt-24" id="home">
       
       {/* Background Marquee */}
       <div className="absolute inset-0 z-0 flex flex-col justify-center opacity-20 pointer-events-none select-none">
