@@ -58,9 +58,9 @@ export default function ContactForm({ email: myEmail }: any) {
       <form className="space-y-8 relative z-10" id="contact-form" onSubmit={handleSubmit}>
         
         <div>
-          <label className="font-label text-[10px] tracking-[0.2em] uppercase text-on-surface-variant block mb-2">INPUT_SENDER_NAME</label>
+          <label className="font-label font-black text-sm tracking-[0.15em] uppercase text-stone-800 dark:text-stone-200 block mb-3">INPUT_SENDER_NAME</label>
           <input
-            className="w-full bg-transparent border-0 border-b border-black/10 dark:border-white/10 pb-2 focus:ring-0 focus:border-primary transition-colors font-mono text-on-surface placeholder:text-black/20 dark:placeholder:text-white/10 outline-none"
+            className="w-full bg-transparent border-0 border-b-2 border-black/30 dark:border-white/30 pb-3 focus:ring-0 focus:border-primary transition-colors font-mono font-bold text-base md:text-lg text-stone-900 dark:text-white placeholder:text-stone-500 dark:placeholder:text-stone-400 outline-none"
             placeholder="Recruiter_Name"
             required
             type="text"
@@ -70,9 +70,9 @@ export default function ContactForm({ email: myEmail }: any) {
         </div>
 
         <div>
-          <label className="font-label text-[10px] tracking-[0.2em] uppercase text-on-surface-variant block mb-2">INPUT_EMAIL_ADDRESS</label>
+          <label className="font-label font-black text-sm tracking-[0.15em] uppercase text-stone-800 dark:text-stone-200 block mb-3">INPUT_EMAIL_ADDRESS</label>
           <input
-            className="w-full bg-transparent border-0 border-b border-black/10 dark:border-white/10 pb-2 focus:ring-0 focus:border-primary transition-colors font-mono text-on-surface placeholder:text-black/20 dark:placeholder:text-white/10 outline-none"
+            className="w-full bg-transparent border-0 border-b-2 border-black/30 dark:border-white/30 pb-3 focus:ring-0 focus:border-primary transition-colors font-mono font-bold text-base md:text-lg text-stone-900 dark:text-white placeholder:text-stone-500 dark:placeholder:text-stone-400 outline-none"
             placeholder="hello@company.com"
             required
             type="email"
@@ -82,9 +82,9 @@ export default function ContactForm({ email: myEmail }: any) {
         </div>
 
         <div>
-          <label className="font-label text-[10px] tracking-[0.2em] uppercase text-on-surface-variant block mb-2">INPUT_SUBJECT_LINE</label>
+          <label className="font-label font-black text-sm tracking-[0.15em] uppercase text-stone-800 dark:text-stone-200 block mb-3">INPUT_SUBJECT_LINE</label>
           <input
-            className="w-full bg-transparent border-0 border-b border-black/10 dark:border-white/10 pb-2 focus:ring-0 focus:border-primary transition-colors font-mono text-on-surface placeholder:text-black/20 dark:placeholder:text-white/10 outline-none"
+            className="w-full bg-transparent border-0 border-b-2 border-black/30 dark:border-white/30 pb-3 focus:ring-0 focus:border-primary transition-colors font-mono font-bold text-base md:text-lg text-stone-900 dark:text-white placeholder:text-stone-500 dark:placeholder:text-stone-400 outline-none"
             placeholder="Opportunity_Type"
             required
             type="text"
@@ -94,9 +94,9 @@ export default function ContactForm({ email: myEmail }: any) {
         </div>
 
         <div>
-          <label className="font-label text-[10px] tracking-[0.2em] uppercase text-on-surface-variant block mb-2">INPUT_MESSAGE_STRING</label>
+          <label className="font-label font-black text-sm tracking-[0.15em] uppercase text-stone-800 dark:text-stone-200 block mb-3">INPUT_MESSAGE_STRING</label>
           <textarea
-            className="w-full bg-transparent border-0 border-b border-black/10 dark:border-white/10 pb-2 focus:ring-0 focus:border-primary transition-colors font-mono text-on-surface placeholder:text-black/20 dark:placeholder:text-white/10 outline-none"
+            className="w-full bg-transparent border-0 border-b-2 border-black/30 dark:border-white/30 pb-3 focus:ring-0 focus:border-primary transition-colors font-mono font-bold text-base md:text-lg text-stone-900 dark:text-white placeholder:text-stone-500 dark:placeholder:text-stone-400 outline-none"
             placeholder="Describe_the_role_or_project..."
             required
             rows={4}
@@ -107,9 +107,9 @@ export default function ContactForm({ email: myEmail }: any) {
 
         {/* --- NEW REGARD INPUT FIELD --- */}
         <div>
-          <label className="font-label text-[10px] tracking-[0.2em] uppercase text-on-surface-variant block mb-2">INPUT_SIGN_OFF</label>
+          <label className="font-label font-black text-sm tracking-[0.15em] uppercase text-stone-800 dark:text-stone-200 block mb-3">INPUT_SIGN_OFF</label>
           <input
-            className="w-full bg-transparent border-0 border-b border-black/10 dark:border-white/10 pb-2 focus:ring-0 focus:border-primary transition-colors font-mono text-on-surface placeholder:text-black/20 dark:placeholder:text-white/10 outline-none"
+            className="w-full bg-transparent border-0 border-b-2 border-black/30 dark:border-white/30 pb-3 focus:ring-0 focus:border-primary transition-colors font-mono font-bold text-base md:text-lg text-stone-900 dark:text-white placeholder:text-stone-500 dark:placeholder:text-stone-400 outline-none"
             placeholder="Best regards,"
             required
             type="text"
