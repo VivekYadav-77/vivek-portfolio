@@ -39,8 +39,8 @@ function ProjectAppIframe({ app, dark }: any) {
   );
 }
 
-export default function HelpWidget({ isDark, projects = [], navLinks = [], resumeUrl }: any) {
-  const AVAILABLE_COMMANDS = ['/apps', '/resume', '/clear', '/c', '/help', ...navLinks.map((r: any) => `/${r.sectionId}`)];
+export default function HelpWidget({ isDark, projects = [], navLinks = [], resumeUrl, owner = {} }: any) {
+  const AVAILABLE_COMMANDS = ['/apps', '/resume', '/contact', '/clear', '/c', '/help', ...navLinks.map((r: any) => `/${r.sectionId}`)];
   const ROUTES = navLinks.reduce((acc: any, link: any) => {
     acc[link.sectionId] = link.sectionId;
     return acc;
@@ -54,6 +54,13 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [], resum
   const SECTION_IDS = navLinks.map((r: any) => r.sectionId);
 
   const launchableApps = useMemo(() => projects.filter((p: any) => p.liveUrl), [projects]);
+
+  const QUICK_ACTIONS = [
+    "Summarize Vivek's experience",
+    "What are Vivek's top skills?",
+    "/resume",
+    "/contact"
+  ];
 
   const helpTextLines = useMemo(() => {
     const boxWidth = 54;
@@ -74,6 +81,7 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [], resum
       '├─ Terminal ' + '─'.repeat(boxWidth - 11) + '┤',
       `│${pad('  /apps        → open interactive app launcher')}│`,
       `│${pad('  /resume      → open/download resume')}│`,
+      `│${pad('  /contact     → show contact info')}│`,
       `│${pad('  /clear       → clear terminal output')}│`,
       `│${pad('  /c           → close terminal window')}│`,
       `│${pad('  /help        → show this help')}│`,
@@ -205,6 +213,13 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [], resum
         setBooting(false);
         setBootDone(true);
         bootedRef.current = true;
+        setLines(prev => [
+          ...prev, 
+          '[VYP]', 
+          '  Hi! I\'m Vivek\'s AI Assistant.', 
+          '  I can answer any questions about his experience, projects, or skills.', 
+          '  Click a suggestion below or type a question!'
+        ]);
         return;
       }
       const currentLine = bootLines[lineIdx];
@@ -320,6 +335,22 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [], resum
         setLines((p) => [...p, echoLine, '> Opening resume...']);
         window.open(resumeUrl, '_blank');
         setTimeout(killTerminal, 500);
+        return;
+      }
+      if (cmd === 'contact') {
+        const emailLine = owner?.email ? `> Email: ${owner.email}` : '> Email: Not provided';
+        const linkLine = owner?.linkedin ? `> LinkedIn: ${owner.linkedin}` : '';
+        const gitLine = owner?.github ? `> GitHub: ${owner.github}` : '';
+        setLines((p) => [
+          ...p, 
+          echoLine, 
+          emailLine,
+          ...(linkLine ? [linkLine] : []),
+          ...(gitLine ? [gitLine] : [])
+        ]);
+        if (owner?.email) {
+          setTimeout(() => window.location.href = `mailto:${owner.email}`, 500);
+        }
         return;
       }
       if (cmd === 'help') {
@@ -551,9 +582,20 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [], resum
               else if (isAIReply) color = 'var(--clr-on-surface)';
               else if (isBorder || isHelp) color = 'var(--clr-emerald)';
 
+              const renderLine = (text: string) => {
+                if (isAITag) return '▸ VYP assistant';
+                const parts = text.split(/(\*\*.*?\*\*)/g);
+                return parts.map((part, idx) => {
+                  if (part.startsWith('**') && part.endsWith('**')) {
+                    return <strong key={idx} style={{ color: 'var(--clr-primary)' }}>{part.slice(2, -2)}</strong>;
+                  }
+                  return <span key={idx}>{part}</span>;
+                });
+              };
+
               return (
                 <p key={i} style={{ whiteSpace: 'pre-wrap', margin: 0, color }}>
-                  {isAITag ? '▸ VYP assistant' : line}
+                  {renderLine(line)}
                 </p>
               );
             })}
@@ -566,13 +608,38 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [], resum
 
             {bootDone && !isThinking && !appsMode && (
               <div style={{ display: 'flex', flexDirection: 'column', marginTop: 8 }}>
+                {/* Quick Action Chips */}
+                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '8px', marginTop: '8px' }}>
+                  {QUICK_ACTIONS.map((action, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => executeCommand(action)}
+                      style={{
+                        padding: '4px 10px',
+                        fontSize: '12px',
+                        background: 'var(--clr-surface-container-high)',
+                        color: 'var(--clr-primary)',
+                        border: '1px solid var(--clr-outline)',
+                        borderRadius: '12px',
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap',
+                        transition: 'background 0.2s'
+                      }}
+                      onMouseOver={(e) => e.currentTarget.style.background = 'var(--clr-surface-container-highest)'}
+                      onMouseOut={(e) => e.currentTarget.style.background = 'var(--clr-surface-container-high)'}
+                    >
+                      {action}
+                    </button>
+                  ))}
+                </div>
+
                 <div style={{ display: 'flex', alignItems: 'center', margin: 0 }}>
                   <span style={{ color: 'var(--clr-primary)', flexShrink: 0, userSelect: 'none' }}>vyp:\{activeSection}&gt;&nbsp;</span>
                   <input
                     ref={inputRef} value={input}
                     onChange={handleInputChange}
                     onKeyDown={handleKey}
-                    placeholder={input === '' ? 'type /help or ask me anything…' : ''}
+                    placeholder={input === '' ? 'Ask me anything (e.g. "What are your skills?")...' : ''}
                     style={{
                       flex: 1, background: 'transparent', border: 'none', outline: 'none', boxShadow: 'none',
                       color: 'var(--clr-on-surface)', fontFamily: 'inherit', fontSize: 'inherit',
