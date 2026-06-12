@@ -39,8 +39,17 @@ function ProjectAppIframe({ app, dark }: any) {
   );
 }
 
-export default function HelpWidget({ isDark, projects = [], navLinks = [], resumeUrl, owner = {} }: any) {
-  const AVAILABLE_COMMANDS = ['/apps', '/resume', '/contact', '/clear', '/c', '/help', ...navLinks.map((r: any) => `/${r.sectionId}`)];
+export default function HelpWidget({ 
+  isDark, 
+  projects = [], 
+  navLinks = [], 
+  resumeUrl, 
+  owner = {},
+  showExperience,
+  showEducation,
+  showAchievements
+}: any) {
+  const AVAILABLE_COMMANDS = Array.from(new Set(['/apps', '/resume', '/contact', '/clear', '/c', '/help', ...navLinks.map((r: any) => `/${r.sectionId}`)]));
   const ROUTES = navLinks.reduce((acc: any, link: any) => {
     acc[link.sectionId] = link.sectionId;
     return acc;
@@ -55,12 +64,17 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [], resum
 
   const launchableApps = useMemo(() => projects.filter((p: any) => p.liveUrl), [projects]);
 
-  const QUICK_ACTIONS = [
-    "Summarize Vivek's experience",
-    "What are Vivek's top skills?",
-    "/resume",
-    "/contact"
-  ];
+  const QUICK_ACTIONS = useMemo(() => {
+    const ownerFirstName = owner?.name ? owner.name.split(' ')[0] : 'Vivek';
+    const actions = [];
+    if (showExperience !== false) actions.push(`Summarize ${ownerFirstName}'s experience`);
+    if (showEducation !== false) actions.push(`Where did ${ownerFirstName} study?`);
+    actions.push(`What are ${ownerFirstName}'s top skills?`);
+    if (showAchievements !== false) actions.push(`What are ${ownerFirstName}'s achievements?`);
+    actions.push("/resume");
+    actions.push("/contact");
+    return actions;
+  }, [showExperience, showEducation, showAchievements, owner]);
 
   const helpTextLines = useMemo(() => {
     const boxWidth = 54;

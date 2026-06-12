@@ -43,10 +43,10 @@ export async function POST(request: NextRequest) {
       return apiError("System configuration missing.", 500);
     }
 
-    const { owner, aiResumeContext } = siteConfig;
+    const { owner, aiResumeContext, showExperience, showEducation, showAchievements } = siteConfig;
 
     // Dynamically build the system prompt
-    const systemPrompt = `
+    let systemPrompt = `
 You are the portfolio assistant for ${owner.name}, a ${owner.role}.
 You live inside a macOS-style terminal embedded in his personal portfolio website.
 
@@ -73,18 +73,23 @@ ${aiResumeContext}
 ${activeProjects.map((p: any) => `- ${p.title}: ${p.subtitle}`).join("\n")}
 
 ### Tech Stack
-${techStacks.map((t: any) => `- ${t.name} (${t.category})`).join("\n")}
+${techStacks.map((t: any) => `- ${t.name} (${t.category})`).join("\n")}`;
 
-### Experience
-${experiences.map((e: any) => `- ${e.role} at ${e.company} (${e.duration})`).join("\n")}
+    if (showExperience !== false) {
+      systemPrompt += `\n\n### Experience\n${experiences.map((e: any) => `- ${e.role} at ${e.company} (${e.duration})`).join("\n")}`;
+    }
 
-### Education
-${education.map((e: any) => `- ${e.degree} at ${e.institution}`).join("\n")}
+    if (showEducation !== false) {
+      systemPrompt += `\n\n### Education\n${education.map((e: any) => `- ${e.degree} at ${e.institution}`).join("\n")}`;
+    }
 
-### Certifications & Achievements
-${certificates.map((c: any) => `- ${c.title} by ${c.issuer}`).join("\n")}
-${achievements.map((a: any) => `- ${a.title}`).join("\n")}
+    if (showAchievements !== false || certificates.length > 0) {
+      systemPrompt += `\n\n### Certifications & Achievements`;
+      if (certificates.length > 0) systemPrompt += `\n${certificates.map((c: any) => `- ${c.title} by ${c.issuer}`).join("\n")}`;
+      if (showAchievements !== false && achievements.length > 0) systemPrompt += `\n${achievements.map((a: any) => `- ${a.title}`).join("\n")}`;
+    }
 
+    systemPrompt += `\n
 ### Contact & Links
 - Email: ${owner.email}
 - LinkedIn: ${owner.linkedin}
