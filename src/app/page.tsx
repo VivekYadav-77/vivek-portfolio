@@ -52,7 +52,7 @@ export default async function Home() {
       socialLinks: [],
       devQuotes: [],
       aiResumeContext: "I am a full stack developer.",
-      resumeUrl: "/Vivek_Yadav_Resume.pdf"
+      resumeUrl: "/documents/Vivek_Yadav_Resume.pdf"
     } as any;
   }
 

@@ -49,7 +49,7 @@ export default function HelpWidget({
   showEducation,
   showAchievements
 }: any) {
-  const AVAILABLE_COMMANDS = Array.from(new Set(['/apps', '/resume', '/contact', '/clear', '/c', '/help', ...navLinks.map((r: any) => `/${r.sectionId}`)]));
+  const AVAILABLE_COMMANDS = Array.from(new Set(['/apps', '/resume', '/email', '/clear', '/c', '/help', ...navLinks.map((r: any) => `/${r.sectionId}`)]));
   const ROUTES = navLinks.reduce((acc: any, link: any) => {
     acc[link.sectionId] = link.sectionId;
     return acc;
@@ -95,7 +95,7 @@ export default function HelpWidget({
       '├─ Terminal ' + '─'.repeat(boxWidth - 11) + '┤',
       `│${pad('  /apps        → open interactive app launcher')}│`,
       `│${pad('  /resume      → open/download resume')}│`,
-      `│${pad('  /contact     → show contact info')}│`,
+      `│${pad('  /email       → open email client')}│`,
       `│${pad('  /clear       → clear terminal output')}│`,
       `│${pad('  /c           → close terminal window')}│`,
       `│${pad('  /help        → show this help')}│`,
@@ -144,7 +144,6 @@ export default function HelpWidget({
 
   const [open, setOpen] = useState(false);
   const [hasClicked, setHasClicked] = useState(false);
-  const [currentBtnLeft, setCurrentBtnLeft] = useState(btnPos.left);
 
   // Focus & App state
   const [activeWindowId, setActiveWindowId] = useState('terminal');
@@ -297,7 +296,6 @@ export default function HelpWidget({
     if (open) {
       killTerminal();
     } else {
-      if (!hasClicked) setCurrentBtnLeft(1.5);
       openTerminal();
     }
   }, [hasClicked, open, openTerminal, killTerminal]);
@@ -348,7 +346,7 @@ export default function HelpWidget({
         setTimeout(killTerminal, 500);
         return;
       }
-      if (cmd === 'contact') {
+      if (cmd === 'email') {
         const emailLine = owner?.email ? `> Email: ${owner.email}` : '> Email: Not provided';
         const linkLine = owner?.linkedin ? `> LinkedIn: ${owner.linkedin}` : '';
         const gitLine = owner?.github ? `> GitHub: ${owner.github}` : '';

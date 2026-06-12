@@ -251,6 +251,8 @@ export interface IOwnerInfo {
   avatarUrl: string;
   /** Mobile phone number */
   mobile?: string;
+  /** Resume URL */
+  resumeUrl?: string;
 }
 
 /** Base site configuration fields. */
