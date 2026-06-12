@@ -29,9 +29,10 @@ export default function Certs({ certificates }: CertsProps) {
     <>
       <section className="py-24 bg-surface-container-low border-y border-outline/10 relative overflow-hidden" id="certs">
         {/* Watermark Background */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none select-none -rotate-12">
-          <div className="text-[20vw] text-on-surface font-headline">
-            CERTIFIED CERTIFIED CERTIFIED
+        <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none select-none -rotate-12 overflow-hidden w-full h-full">
+          <div className="flex animate-marquee [animation-direction:reverse] whitespace-nowrap min-w-max">
+            <span className="text-[20vw] text-on-surface font-headline px-8">CERTIFIED CERTIFIED CERTIFIED CERTIFIED</span>
+            <span className="text-[20vw] text-on-surface font-headline px-8">CERTIFIED CERTIFIED CERTIFIED CERTIFIED</span>
           </div>
         </div>
         

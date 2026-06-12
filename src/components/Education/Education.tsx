@@ -11,6 +11,14 @@ export default function Education({ educationList }: EducationProps) {
 
   return (
     <section className="py-24 bg-surface-container-low relative overflow-hidden" id="education">
+      {/* Watermark Background */}
+      <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none select-none -rotate-12 overflow-hidden w-full h-full">
+        <div className="flex animate-marquee [animation-direction:reverse] whitespace-nowrap min-w-max">
+          <span className="text-[20vw] text-on-surface font-headline px-8">EDUCATION EDUCATION EDUCATION EDUCATION</span>
+          <span className="text-[20vw] text-on-surface font-headline px-8">EDUCATION EDUCATION EDUCATION EDUCATION</span>
+        </div>
+      </div>
+      
       {/* Abstract Background Elements */}
       <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-tertiary/10 blur-[150px] pointer-events-none rounded-full -translate-y-1/2 translate-x-1/4"></div>
       

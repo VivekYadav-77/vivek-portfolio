@@ -465,12 +465,16 @@ export default function HelpWidget({
       }
       if (e.key === 'ArrowUp') {
         e.preventDefault();
-        setSuggestionIndex(prev => (prev > 0 ? prev - 1 : suggestions.length - 1));
+        const nextIdx = suggestionIndex > 0 ? suggestionIndex - 1 : suggestions.length - 1;
+        setSuggestionIndex(nextIdx);
+        setInput(suggestions[nextIdx]);
         return;
       }
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        setSuggestionIndex(prev => (prev < suggestions.length - 1 ? prev + 1 : 0));
+        const nextIdx = suggestionIndex < suggestions.length - 1 ? suggestionIndex + 1 : 0;
+        setSuggestionIndex(nextIdx);
+        setInput(suggestions[nextIdx]);
         return;
       }
       if (e.key === 'Enter') {
