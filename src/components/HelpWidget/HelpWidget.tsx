@@ -1,22 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { rand, clampVW, clampVH, getBootLines } from '@/utils/helpers';
 import DraggableWindow from './DraggableWindow';
 
-const HELP_TEXT = [
-  "Available Commands:",
-  "  /about      - Scroll to About section",
-  "  /stack      - Scroll to Skills/Stack section",
-  "  /projects   - Scroll to Projects section",
-  "  /contact    - Scroll to Contact section",
-  "  /apps       - Open the App Launcher",
-  "  /clear      - Clear the terminal output",
-  "  /c          - Close the terminal",
-  "  /help       - Show this help message",
-  "",
-  "Or just chat with VYP in natural language!"
-];
+
 function ProjectAppIframe({ app, dark }: any) {
   const [showFallback, setShowFallback] = useState(true);
   
@@ -37,12 +25,12 @@ function ProjectAppIframe({ app, dark }: any) {
         display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: showFallback ? 'auto' : 'none'
       }}>
         <span style={{ color: dark ? '#ccc' : '#444' }}>If this app doesn't load,&nbsp;</span>
-        <a href={app.liveLink} target="_blank" rel="noopener noreferrer" style={{ color: '#60a5fa', textDecoration: 'underline' }}>
+        <a href={app.liveUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#60a5fa', textDecoration: 'underline' }}>
           open it in a new tab
         </a>.
       </div>
       <iframe 
-        src={app.liveLink} 
+        src={app.liveUrl} 
         style={{ flex: 1, width: '100%', height: '100%', border: 'none', background: '#fff' }}
         title={app.title}
         sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
@@ -64,6 +52,38 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
   }, {} as any);
   
   const SECTION_IDS = navLinks.map((r: any) => r.sectionId);
+
+  const launchableApps = useMemo(() => projects.filter((p: any) => p.liveUrl), [projects]);
+
+  const helpTextLines = useMemo(() => {
+    const boxWidth = 54;
+    const pad = (str: string) => str.padEnd(boxWidth, ' ');
+    
+    const lines = [
+      '┌─ Navigation (/command to jump to section) ' + '─'.repeat(boxWidth - 43) + '┐',
+    ];
+
+    navLinks.forEach((link: any) => {
+      const cmd = `/${link.sectionId}`;
+      const desc = `scroll to ${link.name}`;
+      const line = `  ${cmd.padEnd(13, ' ')}→ ${desc}`;
+      lines.push(`│${pad(line)}│`);
+    });
+
+    lines.push(
+      '├─ Terminal ' + '─'.repeat(boxWidth - 11) + '┤',
+      `│${pad('  /apps        → open interactive app launcher')}│`,
+      `│${pad('  /clear       → clear terminal output')}│`,
+      `│${pad('  /c           → close terminal window')}│`,
+      `│${pad('  /help        → show this help')}│`,
+      '├─ AI Assistant ' + '─'.repeat(boxWidth - 15) + '┤',
+      `│${pad('  Type anything without / → ask the AI about Vivek')}│`,
+      `│${pad('  e.g.  what projects has vivek built?')}│`,
+      `│${pad('  e.g.  how can i contact vivek?')}│`,
+      '└' + '─'.repeat(boxWidth) + '┘'
+    );
+    return lines;
+  }, [navLinks]);
 
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -228,20 +248,20 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
 
   const openAppWindow = useCallback((project: any) => {
     setOpenAppWindows(prev => {
-      const exists = prev.find(w => w.id === project.id);
+      const exists = prev.find(w => w._id === project._id);
       if (exists) {
-        setActiveWindowId(project.id);
+        setActiveWindowId(project._id);
         return prev;
       }
       const topZ = prev.length > 0 ? Math.max(...prev.map(w => w.zIndex)) : 0;
       const newWin = { ...project, zIndex: topZ + 1 };
-      setActiveWindowId(project.id);
+      setActiveWindowId(project._id);
       return [...prev, newWin];
     });
   }, []);
 
   const closeAppWindow = useCallback((id: any) => {
-    setOpenAppWindows(prev => prev.filter(w => w.id !== id));
+    setOpenAppWindows(prev => prev.filter(w => w._id !== id));
     if (activeWindowId === id) setActiveWindowId('terminal');
   }, [activeWindowId]);
 
@@ -282,13 +302,17 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
         return;
       }
       if (cmd === 'apps') {
+        if (launchableApps.length === 0) {
+          setLines((p) => [...p, echoLine, '> No interactive apps available right now.']);
+          return;
+        }
         setLines((p) => [...p, echoLine]);
         setAppsMode(true);
         setAppSelectedIndex(0);
         return;
       }
       if (cmd === 'help') {
-        setLines((p) => [...p, echoLine, ...HELP_TEXT]);
+        setLines((p) => [...p, echoLine, ...helpTextLines]);
         return;
       }
       if (cmd in ROUTES) {
@@ -340,7 +364,7 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
         if (!appsMode) inputRef.current?.focus();
       }, 10);
     }
-  }, [activeSection, killTerminal, isThinking, appsMode]);
+  }, [activeSection, killTerminal, isThinking, appsMode, launchableApps]);
 
   const handleKey = useCallback((e: any) => {
     // 1. Apps Mode shortcut overrides
@@ -353,17 +377,17 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
       }
       if (e.key === 'ArrowUp') {
         e.preventDefault();
-        setAppSelectedIndex(prev => (prev > 0 ? prev - 1 : projects.length - 1));
+        setAppSelectedIndex(prev => (prev > 0 ? prev - 1 : launchableApps.length - 1));
         return;
       }
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        setAppSelectedIndex(prev => (prev < projects.length - 1 ? prev + 1 : 0));
+        setAppSelectedIndex(prev => (prev < launchableApps.length - 1 ? prev + 1 : 0));
         return;
       }
       if (e.key === 'Enter') {
         e.preventDefault();
-        const selectedProj = projects[appSelectedIndex];
+        const selectedProj = launchableApps[appSelectedIndex];
         if (selectedProj) {
           setLines(p => [...p, `> Launched ${selectedProj.title}`]);
           openAppWindow(selectedProj);
@@ -433,7 +457,7 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
       e.preventDefault();
       executeCommand(input);
     }
-  }, [appsMode, appSelectedIndex, openAppWindow, suggestions, suggestionIndex, hideSuggestions, input, executeCommand]);
+  }, [appsMode, appSelectedIndex, openAppWindow, suggestions, suggestionIndex, hideSuggestions, input, executeCommand, launchableApps]);
 
   const outputFontSize = isMobile ? 12 : 13;
 
@@ -506,7 +530,7 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
               const isAITag = line === '[VYP]';
               const isAIReply = line.startsWith('  ') && !isPrompt;
               const isBorder = line.startsWith('┌') || line.startsWith('│') || line.startsWith('├') || line.startsWith('└');
-              const isHelp = HELP_TEXT.includes(line);
+              const isHelp = helpTextLines.includes(line);
 
               let color = '#9ca3af';
               if (isError) color = '#f87171';
@@ -578,9 +602,9 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
               <div style={{ marginTop: '8px', color: '#e5e7eb', border: `1px solid ${dark ? '#333' : '#555'}`, padding: '8px', borderRadius: '4px' }}>
                 <p style={{ margin: '0 0 8px 0', color: '#34d399', fontWeight: 'bold' }}>App Launcher (↑/↓ to navigate, Enter to select, Esc to exit)</p>
                 <div style={{ display: 'flex', flexDirection: 'column', outline: 'none' }} tabIndex={0} onKeyDown={handleKey} ref={(el) => { if(el) el.focus(); }}>
-                  {projects.map((proj: any, idx: number) => (
+                  {launchableApps.map((proj: any, idx: number) => (
                     <div 
-                      key={proj.id} 
+                      key={proj._id} 
                       style={{
                         padding: '4px 8px',
                         cursor: 'pointer',
@@ -617,12 +641,12 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
 
       {openAppWindows.map((app) => (
         <DraggableWindow
-          key={app.id}
-          id={app.id}
+          key={app._id}
+          id={app._id}
           title={app.title}
-          onClose={() => closeAppWindow(app.id)}
-          isActive={activeWindowId === app.id}
-          onFocus={() => setActiveWindowId(app.id)}
+          onClose={() => closeAppWindow(app._id)}
+          isActive={activeWindowId === app._id}
+          onFocus={() => setActiveWindowId(app._id)}
           isMobile={isMobile}
           dark={dark}
           zIndexOffset={app.zIndex}
