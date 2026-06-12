@@ -19,7 +19,7 @@ export default function Experience({ experiences }: ExperienceProps) {
         <div className="mb-20 flex flex-col items-center md:items-start gap-4 text-center md:text-left relative">
           <div className="font-mono text-xs tracking-[0.3em] text-secondary uppercase flex items-center gap-2">
             <span className="w-2 h-2 bg-secondary animate-pulse"></span>
-            CAREER_LOGS
+            CAREER PATH
           </div>
           <h2 className="font-headline font-black text-5xl md:text-7xl tracking-tighter uppercase text-on-surface drop-shadow-sm">
             EXPERIENCE
