@@ -64,7 +64,7 @@ export default function Footer({ owner, resumeUrl }: any) {
 
   return (
     <footer className="py-32 px-12 bg-[#050505] text-on-surface relative border-t border-white/5" id="contact">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
         <div className="flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-8 h-8">
@@ -82,7 +82,7 @@ export default function Footer({ owner, resumeUrl }: any) {
             </h3>
           </div>
 
-          <div className="flex flex-wrap gap-8 text-sm font-label tracking-widest uppercase items-center relative z-20">
+          <div className="flex flex-wrap lg:flex-nowrap gap-4 sm:gap-5 md:gap-6 text-[11px] sm:text-xs xl:text-sm font-label tracking-wider xl:tracking-widest uppercase items-center relative z-20">
             {owner?.github && (
               <a className="text-stone-400 hover:text-cyan-400 transition-colors flex items-center gap-2" href={owner.github} target="_blank" rel="noopener noreferrer">
                 <span className="material-symbols-outlined text-base">code</span> GITHUB
