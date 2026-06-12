@@ -65,9 +65,21 @@ export default async function Home() {
   const activeAchievements = JSON.parse(JSON.stringify(achievementsDoc));
   const siteConfig = JSON.parse(JSON.stringify(config));
 
+  // Dynamically compute nav links based on visibility flags
+  const dynamicNavLinks = [
+    { name: "Terminal", sectionId: "terminal" },
+    { name: "Stack", sectionId: "stack" },
+  ];
+  if (siteConfig.showExperience !== false) dynamicNavLinks.push({ name: "Experience", sectionId: "experience" });
+  if (siteConfig.showEducation !== false) dynamicNavLinks.push({ name: "Education", sectionId: "education" });
+  dynamicNavLinks.push({ name: "Projects", sectionId: "projects" });
+  if (siteConfig.showAchievements !== false) dynamicNavLinks.push({ name: "Achievements", sectionId: "achievements" });
+  dynamicNavLinks.push({ name: "Certs", sectionId: "certs" });
+  dynamicNavLinks.push({ name: "Contact", sectionId: "contact" });
+
   return (
     <div className="min-h-screen bg-background text-on-surface">
-      <Navbar navLinks={siteConfig.navLinks} />
+      <Navbar navLinks={dynamicNavLinks} />
       <main>
         <Hero owner={siteConfig.owner} />
         <Stack techStacks={activeTechStacks} />
@@ -81,7 +93,7 @@ export default async function Home() {
       <Footer owner={siteConfig.owner} resumeUrl={siteConfig.resumeUrl} />
       <HelpWidget 
         projects={activeProjects} 
-        navLinks={siteConfig.navLinks} 
+        navLinks={dynamicNavLinks} 
         resumeUrl={siteConfig.resumeUrl} 
         owner={siteConfig.owner}
         showExperience={siteConfig.showExperience !== false}
