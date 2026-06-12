@@ -26,9 +26,34 @@ export default function Hero({ owner }: HeroProps) {
         
         {/* Left Side: Name and Terminal */}
         <div className="flex-1">
-          <h1 className="font-headline font-black text-[clamp(2.5rem,11vw,10rem)] md:text-[clamp(4rem,10vw,10rem)] leading-[0.85] tracking-tighter text-on-surface mb-8 select-none relative z-20 uppercase">
+          <h1 className="font-headline font-black text-[clamp(2.5rem,11vw,10rem)] md:text-[clamp(4rem,10vw,10rem)] leading-[0.85] tracking-tighter text-on-surface mb-4 select-none relative z-20 uppercase">
             {owner.name}
           </h1>
+          
+          <h2 className="font-body text-xl md:text-2xl text-on-surface-variant font-medium mb-8 max-w-xl leading-relaxed relative z-20">
+            Full-Stack Software Engineer specializing in scalable web applications and intuitive interfaces.
+          </h2>
+
+          <div className="flex flex-wrap gap-4 mb-10 relative z-20">
+            {owner.resumeUrl && (
+              <a 
+                href={owner.resumeUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-primary text-on-primary hover:bg-primary/90 px-8 py-3.5 rounded-full font-bold transition-all shadow-lg hover:shadow-primary/25 hover:-translate-y-1"
+              >
+                <span className="material-symbols-outlined text-xl">download</span>
+                Download Resume
+              </a>
+            )}
+            <a 
+              href="#contact" 
+              className="inline-flex items-center gap-2 bg-surface hover:bg-surface-variant text-on-surface px-8 py-3.5 rounded-full font-bold transition-all border border-outline/20 hover:-translate-y-1 shadow-sm"
+            >
+              Contact Me
+            </a>
+          </div>
+
           <div className="w-full max-w-2xl bg-surface-container-lowest border border-outline/20 p-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
             <div className="scanline absolute inset-0 pointer-events-none opacity-20"></div>
             <div className="flex items-center gap-2 mb-4">

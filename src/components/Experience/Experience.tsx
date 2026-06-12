@@ -62,29 +62,31 @@ export default function Experience({ experiences }: ExperienceProps) {
                       <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/10 blur-[50px] pointer-events-none transition-opacity duration-500 opacity-0 group-hover:opacity-100"></div>
 
                       <div className="flex flex-col gap-2 relative z-10">
-                        <div className="font-mono text-secondary/80 text-xs tracking-widest uppercase mb-1">
-                          {exp.duration}
+                        <div className="flex flex-col md:flex-row md:items-baseline md:justify-between mb-1">
+                          <h3 className="font-headline font-bold text-2xl text-on-surface tracking-tight">
+                            {exp.role}
+                          </h3>
+                          <div className="font-body text-on-surface-variant font-medium text-sm mt-1 md:mt-0">
+                            {exp.duration}
+                          </div>
                         </div>
-                        <h3 className="font-headline font-bold text-xl md:text-2xl text-on-surface uppercase tracking-wider">
-                          {exp.role}
-                        </h3>
-                        <div className="text-secondary font-medium tracking-wide mb-4">
-                          @ {exp.company}
+                        <div className="text-primary font-bold text-lg mb-4">
+                          {exp.company}
                         </div>
 
-                        <ul className="flex flex-col gap-3 mt-2">
+                        <ul className="flex flex-col gap-3 mt-2 list-none">
                           {exp.points.map((point, idx) => (
-                            <li key={idx} className="flex items-start gap-3 text-sm md:text-base text-on-surface/70 leading-relaxed">
-                              <span className="material-symbols-outlined text-secondary/60 text-[18px] shrink-0 mt-[2px]">chevron_right</span>
+                            <li key={idx} className="flex items-start gap-3 text-base text-on-surface/80 leading-relaxed font-body">
+                              <span className="material-symbols-outlined text-primary text-[20px] shrink-0 mt-[2px]">play_arrow</span>
                               <span>{point}</span>
                             </li>
                           ))}
                         </ul>
 
                         {exp.technologies && exp.technologies.length > 0 && (
-                          <div className="flex flex-wrap gap-2 mt-6 pt-6 border-t border-white/5">
+                          <div className="flex flex-wrap gap-2 mt-6 pt-6 border-t border-outline/10">
                             {exp.technologies.map((tech, idx) => (
-                              <span key={idx} className="px-2.5 py-1 text-[10px] font-mono tracking-widest uppercase rounded border border-secondary/20 text-secondary bg-secondary/5">
+                              <span key={idx} className="px-3 py-1 text-xs font-semibold rounded-full border border-outline/20 text-on-surface-variant bg-surface-container">
                                 {tech}
                               </span>
                             ))}

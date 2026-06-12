@@ -119,7 +119,8 @@ export default function HelpWidget({
     return () => obs.disconnect();
   }, [isDark]);
 
-  const [btnPos, setBtnPos] = useState(() => ({ top: clampVH(rand(15, 75)), left: clampVW(rand(5, 80)) }));
+  const [btnPos, setBtnPos] = useState({ bottom: 24, right: 24 });
+  const [isDismissed, setIsDismissed] = useState(false);
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' ? window.innerWidth < 640 : false);
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 640);
@@ -157,11 +158,7 @@ export default function HelpWidget({
   const [hideSuggestions, setHideSuggestions] = useState(false);
 
   useEffect(() => {
-    if (hasClicked || open) return;
-    const interval = setInterval(() => {
-      setBtnPos({ top: clampVH(rand(10, 85)), left: clampVW(rand(5, 90)) });
-    }, 4000);
-    return () => clearInterval(interval);
+    // No more random movement
   }, [hasClicked, open]);
 
   const [lines, setLines] = useState<string[]>([]);
@@ -522,46 +519,43 @@ export default function HelpWidget({
   const outputFontSize = isMobile ? 12 : 13;
 
   const btnStyle = {
-    top: hasClicked ? 'calc(100vh - 5rem)' : `${btnPos.top}vh`,
-    left: hasClicked ? 'calc(100vw - 5rem)' : `${btnPos.left}vw`,
+    bottom: '24px',
+    right: '24px',
     boxShadow: '0 0 20px var(--clr-primary)',
     background: 'var(--clr-primary)',
     color: dark ? '#0f172a' : '#ffffff',
-    transition: 'top 4s ease-in-out, left 4s ease-in-out, background-color 0.3s, box-shadow 0.3s',
+    transition: 'background-color 0.3s, box-shadow 0.3s',
   };
 
-  if (!mounted) return null;
+  if (!mounted || isDismissed) return null;
 
   return (
     <>
-      <button
-        onClick={handleClick}
-        aria-label="Terminal Help"
-        className={['fixed z-[9999] w-11 h-11 rounded-full flex items-center justify-center',
-          'text-lg font-bold shadow-lg cursor-pointer select-none pointer-events-auto flex-col',
-          hasClicked ? 'animate-bounce' : 'help-float'].join(' ')}
-        style={btnStyle}
-      >
-        <span className="tracking-tighter">&gt;_</span>
-        
-        {!hasClicked && (
-          <div className="absolute top-full mt-3 whitespace-nowrap pointer-events-none animate-pulse"
-               style={{
-                 background: 'var(--clr-primary)',
-                 color: dark ? '#0f172a' : '#ffffff',
-                 padding: '4px 10px', borderRadius: '12px', fontSize: '11px', fontWeight: 'bold',
-                 boxShadow: '0 0 10px var(--clr-primary)',
-                 fontFamily: 'monospace'
-               }}
-          >
-            press to catch me if you can
-            <div style={{
-              position: 'absolute', top: '-4px', left: '50%', transform: 'translateX(-50%) rotate(45deg)',
-              width: '8px', height: '8px', background: 'var(--clr-primary)'
-            }} />
-          </div>
-        )}
-      </button>
+      <div className="fixed z-[9999]" style={{ bottom: '24px', right: '24px' }}>
+        <button
+          onClick={handleClick}
+          aria-label="Terminal Help"
+          className="w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold shadow-lg cursor-pointer select-none pointer-events-auto flex-col hover:scale-105 transition-transform"
+          style={{
+            boxShadow: '0 0 20px var(--clr-primary)',
+            background: 'var(--clr-primary)',
+            color: dark ? '#0f172a' : '#ffffff',
+          }}
+        >
+          <span className="tracking-tighter">&gt;_</span>
+        </button>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsDismissed(true);
+          }}
+          className="absolute -top-2 -right-2 w-5 h-5 bg-surface border border-outline rounded-full flex items-center justify-center text-on-surface hover:bg-error hover:text-on-error hover:border-error transition-colors shadow-sm"
+          aria-label="Dismiss AI Widget"
+        >
+          <span className="material-symbols-outlined text-[12px] font-bold">close</span>
+        </button>
+      </div>
+
 
       {open && (
         <DraggableWindow

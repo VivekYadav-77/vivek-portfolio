@@ -76,42 +76,51 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
   return (
     <>
-      <div className={`group relative${offset ? ' md:mt-24' : ''}`}>
-      <div className="isometric-card bg-surface-container border border-outline/20 overflow-hidden rounded-lg">
-        <img
-          className="w-full aspect-video object-cover grayscale transition-all duration-700"
-          src={imageUrl}
-          alt={title}
-        />
-        <div className="absolute inset-0 glass-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-center p-8 bg-black/80">
+      <div className={`group relative${offset ? ' md:mt-24' : ''} h-full`}>
+      <div className="bg-surface-container-lowest border border-outline/20 overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col h-full">
+        <div className="relative overflow-hidden cursor-pointer" onClick={() => setShowModal(true)}>
+          <img
+            className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-700"
+            src={imageUrl}
+            alt={title}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+        </div>
+
+        <div className="p-6 md:p-8 flex flex-col h-full bg-surface-container-lowest">
+          <div className="flex justify-between items-start mb-4">
+            <div>
+              <h3 className={`font-headline font-black text-2xl md:text-3xl tracking-tight text-on-surface mb-1`}>{title}</h3>
+              <p className="font-body text-sm text-on-surface-variant leading-relaxed">{subtitle}</p>
+            </div>
+            <span className={`font-label font-bold text-xs ${theme.text} border ${theme.border30} bg-surface px-2 py-1 rounded-sm`}>{numberStr}</span>
+          </div>
           
-          <h3 className={`font-headline font-black text-3xl tracking-tight uppercase ${theme.text} mb-4`}>{title}</h3>
-          <p className="font-body text-sm text-on-surface mb-6 leading-relaxed line-clamp-3 break-words">{description}</p>
+          <p className="font-body text-sm text-on-surface/80 mb-6 leading-relaxed line-clamp-3 break-words flex-1">{description}</p>
           
-          <div className="flex flex-wrap gap-2 mb-4 overflow-hidden h-14">
+          <div className="flex flex-wrap gap-2 mb-6">
             {(tags || []).map(tag => (
-              <span key={tag} className={`px-3 py-1 ${theme.bg10} border ${theme.border20} ${theme.text} text-[10px] uppercase font-bold rounded`}>
+              <span key={tag} className={`px-2.5 py-1 ${theme.bg10} border ${theme.border20} ${theme.text} text-[11px] font-bold rounded-sm`}>
                 {tag}
               </span>
             ))}
           </div>
           
-          <button 
-            onClick={() => setShowModal(true)}
-            className={`w-full flex justify-center items-center gap-2 py-2 mb-4 border border-dashed ${theme.border30} ${theme.text} ${theme.hoverBg10} transition-colors uppercase text-xs font-bold tracking-widest rounded`}
-          >
-            Show More <span className="material-symbols-outlined text-sm">open_in_full</span>
-          </button>
-          
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-3 mt-auto">
+            <button 
+              onClick={() => setShowModal(true)}
+              className={`flex-1 flex justify-center items-center gap-2 py-2.5 border border-outline/20 text-on-surface hover:bg-surface-variant transition-colors font-bold text-xs tracking-wider rounded-lg shadow-sm`}
+            >
+              Details <span className="material-symbols-outlined text-sm">info</span>
+            </button>
             {githubUrl && (
               <a 
                 href={githubUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className={`flex-1 flex justify-center items-center gap-2 py-2 px-4 border ${theme.border} ${theme.text} ${theme.hoverBg10} transition-colors uppercase text-xs font-bold tracking-widest rounded`}
+                className={`flex-1 flex justify-center items-center gap-2 py-2.5 border ${theme.border30} ${theme.text} ${theme.hoverBg10} transition-colors font-bold text-xs tracking-wider rounded-lg`}
               >
-                Repo <span className="material-symbols-outlined text-sm">code</span>
+                Code <span className="material-symbols-outlined text-sm">code</span>
               </a>
             )}
             {liveUrl && (
@@ -119,20 +128,12 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                 href={liveUrl} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className={`flex-1 flex justify-center items-center gap-2 py-2 px-4 ${theme.bg} text-on-primary hover:opacity-90 transition-opacity uppercase text-xs font-bold tracking-widest rounded`}
+                className={`flex-1 flex justify-center items-center gap-2 py-2.5 ${theme.bg} text-on-primary hover:opacity-90 transition-opacity font-bold text-xs tracking-wider rounded-lg shadow-sm`}
               >
                 Visit <span className="material-symbols-outlined text-sm">open_in_new</span>
               </a>
             )}
           </div>
-
-        </div>
-        <div className="p-8 group-hover:opacity-0 transition-opacity">
-          <div className="flex justify-between items-start mb-4">
-            <h3 className="font-headline font-black text-3xl tracking-tight uppercase text-on-surface">{title}</h3>
-            <span className={`font-label text-xs ${theme.text} border ${theme.border30} px-2 py-1`}>{numberStr}</span>
-          </div>
-          <p className="font-body text-sm text-on-surface-variant mb-2 leading-relaxed">{subtitle}</p>
         </div>
       </div>
       </div>

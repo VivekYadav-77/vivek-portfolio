@@ -79,7 +79,7 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen bg-background text-on-surface">
-      <Navbar navLinks={dynamicNavLinks} />
+      <Navbar navLinks={dynamicNavLinks} resumeUrl={siteConfig.resumeUrl} />
       <main>
         <Hero owner={siteConfig.owner} />
         <Stack techStacks={activeTechStacks} />

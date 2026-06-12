@@ -7,9 +7,10 @@ import { INavLink } from '@/types';
 
 interface NavbarProps {
   navLinks: INavLink[];
+  resumeUrl?: string;
 }
 
-export default function Navbar({ navLinks }: NavbarProps) {
+export default function Navbar({ navLinks, resumeUrl }: NavbarProps) {
   const [activeSection, setActiveSection] = useState('terminal');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -109,6 +110,18 @@ export default function Navbar({ navLinks }: NavbarProps) {
           <ColorThemeToggle />
           <ThemeToggle />
         </div>
+        
+        {resumeUrl && (
+          <a 
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:flex items-center justify-center p-2 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+            title="Download Resume"
+          >
+            <span className="material-symbols-outlined text-[20px]">download</span>
+          </a>
+        )}
         
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
