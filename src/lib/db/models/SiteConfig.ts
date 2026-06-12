@@ -175,6 +175,14 @@ const SiteConfigSchema = new Schema<SiteConfigDocument>(
       type: Boolean,
       default: true,
     },
+    terminalBootLines: {
+      type: [String],
+      default: [],
+    },
+    terminalWelcomeMessage: {
+      type: [String],
+      default: [],
+    },
   },
   {
     timestamps: true,

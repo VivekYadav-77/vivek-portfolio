@@ -209,7 +209,13 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
             <div className="lg:col-span-2">
               <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Neural Training Data (System Prompt)</label>
-              <textarea className="w-full h-64 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" placeholder="INSERT ARCHITECTURAL DIRECTIVES..." value={formData.aiResumeContext || ""} onChange={e => setFormData({ ...formData, aiResumeContext: e.target.value })}></textarea>
+              <textarea className="w-full h-32 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6" placeholder="INSERT ARCHITECTURAL DIRECTIVES..." value={formData.aiResumeContext || ""} onChange={e => setFormData({ ...formData, aiResumeContext: e.target.value })}></textarea>
+              
+              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Terminal Boot Sequence (One per line)</label>
+              <textarea className="w-full h-32 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6" placeholder="vyp-terminal — version 2.0.0..." value={formData.terminalBootLines?.join('\n') || ""} onChange={e => setFormData({ ...formData, terminalBootLines: e.target.value.split('\n') })}></textarea>
+
+              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Terminal Welcome Message (One per line)</label>
+              <textarea className="w-full h-32 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" placeholder="[VYP]\nHi! I'm Vivek's AI Assistant..." value={formData.terminalWelcomeMessage?.join('\n') || ""} onChange={e => setFormData({ ...formData, terminalWelcomeMessage: e.target.value.split('\n') })}></textarea>
             </div>
             <div className="flex flex-col gap-6">
               <div>

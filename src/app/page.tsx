@@ -52,7 +52,21 @@ export default async function Home() {
       socialLinks: [],
       devQuotes: [],
       aiResumeContext: "I am a full stack developer.",
-      resumeUrl: "/documents/Vivek_Yadav_Resume.pdf"
+      resumeUrl: "/documents/Vivek_Yadav_Resume.pdf",
+      terminalBootLines: [
+        "vyp-terminal — version 2.0.0 (arm64) · AI-powered",
+        "──────────────────────────────────────────────────",
+        "  Welcome to Vivek's Portfolio",
+        "  Use /command to navigate  |  Ask me anything about Vivek",
+        "  Type /help to see all commands.",
+        "──────────────────────────────────────────────────"
+      ],
+      terminalWelcomeMessage: [
+        "[VYP]",
+        "  Hi! I'm Vivek's AI Assistant.",
+        "  I can answer any questions about his experience, projects, or skills.",
+        "  Click a suggestion below or type a question!"
+      ]
     } as any;
   }
 
@@ -99,6 +113,8 @@ export default async function Home() {
         showExperience={siteConfig.showExperience !== false}
         showEducation={siteConfig.showEducation !== false}
         showAchievements={siteConfig.showAchievements !== false}
+        terminalBootLines={siteConfig.terminalBootLines}
+        terminalWelcomeMessage={siteConfig.terminalWelcomeMessage}
       />
     </div>
   );

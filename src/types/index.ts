@@ -278,6 +278,10 @@ export interface ISiteConfig {
   showEducation?: boolean;
   /** Visibility toggle for Achievements section */
   showAchievements?: boolean;
+  /** Custom terminal boot lines for the AI Assistant widget */
+  terminalBootLines?: string[];
+  /** Custom welcome message lines for the AI Assistant widget */
+  terminalWelcomeMessage?: string[];
 }
 
 /** Full site-config document (singleton — only one doc exists). */

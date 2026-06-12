@@ -47,7 +47,9 @@ export default function HelpWidget({
   owner = {},
   showExperience,
   showEducation,
-  showAchievements
+  showAchievements,
+  terminalBootLines,
+  terminalWelcomeMessage
 }: any) {
   const AVAILABLE_COMMANDS = Array.from(new Set(['/apps', '/resume', '/email', '/clear', '/c', '/help', ...navLinks.map((r: any) => `/${r.sectionId}`)]));
   const ROUTES = navLinks.reduce((acc: any, link: any) => {
@@ -206,7 +208,8 @@ export default function HelpWidget({
   };
 
   const runBoot = useCallback(() => {
-    const bootLines = getBootLines();
+    const defaultBootLines = getBootLines();
+    const bootLines = terminalBootLines && terminalBootLines.length > 0 ? terminalBootLines : defaultBootLines;
     if (bootedRef.current) {
       setLines([...bootLines, ...linesRef.current.slice(bootLines.length)]);
       setBootDone(true);
@@ -223,13 +226,14 @@ export default function HelpWidget({
         setBooting(false);
         setBootDone(true);
         bootedRef.current = true;
-        setLines(prev => [
-          ...prev, 
+        const defaultWelcome = [
           '[VYP]', 
           '  Hi! I\'m Vivek\'s AI Assistant.', 
           '  I can answer any questions about his experience, projects, or skills.', 
           '  Click a suggestion below or type a question!'
-        ]);
+        ];
+        const welcomeMessage = terminalWelcomeMessage && terminalWelcomeMessage.length > 0 ? terminalWelcomeMessage : defaultWelcome;
+        setLines(prev => [...prev, ...welcomeMessage]);
         return;
       }
       const currentLine = bootLines[lineIdx];
@@ -245,7 +249,7 @@ export default function HelpWidget({
         charIdx = 0;
       }
     }, 10);
-  }, []);
+  }, [terminalBootLines, terminalWelcomeMessage]);
 
   const openTerminal = useCallback(() => {
     setOpen(true);
