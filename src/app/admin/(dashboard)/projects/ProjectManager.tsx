@@ -183,7 +183,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
               <textarea required rows={4} className="admin-input focus:border-[var(--color-admin-tertiary)]" placeholder="DESCRIBE NODE FUNCTIONALITY..." value={formData.description || ""} onChange={e => setFormData({ ...formData, description: e.target.value })} />
             </div>
             
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                <div className="flex flex-col gap-1.5">
                  <label className="admin-label-bold uppercase text-xs">GitHub Link</label>
                  <input className="admin-input" placeholder="URL..." value={formData.githubUrl || ""} onChange={e => setFormData({ ...formData, githubUrl: e.target.value })} />
@@ -254,7 +254,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
               </div>
             </div>
             
-            <div className="flex gap-4 mt-6">
+            <div className="flex flex-col sm:flex-row gap-4 mt-6">
               <button type="submit" disabled={isLoading} className="flex-1 admin-btn admin-btn-mint btn-hard-push font-headline-md uppercase disabled:opacity-50 tracking-wide text-lg">
                 {isLoading ? "SAVING..." : "SAVE NODE"}
               </button>
@@ -321,7 +321,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                      {project.description}
                    </p>
                    
-                   <div className="mt-auto grid grid-cols-2 gap-4 border-t-2 border-[var(--color-admin-border)] pt-4">
+                   <div className="mt-auto grid grid-cols-1 sm:grid-cols-2 gap-4 border-t-2 border-[var(--color-admin-border)] pt-4">
                      <div className="flex flex-col">
                        <span className="text-[10px] uppercase admin-label-bold opacity-50">Sort Order</span>
                        <div className="flex items-center gap-2">
@@ -352,7 +352,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                      </div>
                    </div>
                    
-                   <div className="flex gap-2 mt-4">
+                   <div className="flex flex-col sm:flex-row gap-2 mt-4">
                      <button onClick={() => handleEdit(project)} className="flex-1 border-2 border-black p-2 admin-label-bold uppercase hover:bg-black hover:text-white transition-colors text-xs text-center">EDIT ARCHIVE</button>
                      <button onClick={() => handleDelete(project._id)} className="bg-[var(--color-admin-surface)] border-2 border-black p-2 admin-label-bold uppercase hover:bg-[var(--color-admin-pink)] hover:text-white transition-colors text-xs text-center group" title="Delete Archive"><span className="material-symbols-outlined text-[16px] group-hover:scale-110 transition-transform block">delete</span></button>
                    </div>

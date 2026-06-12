@@ -246,7 +246,7 @@ export default async function AdminDashboard() {
               System Connectivity
             </h3>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
               {[
                 { label: "NODE_ALPHA", sync: "88% SYNC", color: "text-[var(--color-admin-pink)]", sub: `${projectsCount + certificatesCount} ITEMS` },
                 { label: "NODE_BETA", sync: "100% SYNC", color: "text-[var(--color-admin-mint)]", sub: `${techStackCount + educationCount} ITEMS` },

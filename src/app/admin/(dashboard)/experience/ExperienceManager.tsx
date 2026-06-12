@@ -194,7 +194,7 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
             </div>
           </div>
           
-          <div className="flex justify-end gap-4 mt-8 pt-8 border-t-4 border-[var(--color-admin-border)]">
+          <div className="flex flex-col sm:flex-row justify-end gap-4 mt-8 pt-8 border-t-4 border-[var(--color-admin-border)]">
             <button type="button" onClick={resetForm} className="bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] px-6 py-3 font-bold uppercase hover:translate-x-1 hover:translate-y-1 transition-transform flex items-center gap-2">
               <span className="material-symbols-outlined text-[18px]">close</span>
               Abort
@@ -231,10 +231,10 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
             Mapping the growth cycles and neural expansions of the professional matrix. Each node represents a successful bio-integration and architectural deployment.
           </p>
           <div className="mt-8 flex flex-wrap gap-4 items-center">
-            <button className="bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">
+            <button className="bg-[var(--color-admin-mint)] w-full sm:w-auto text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">
               Generate Report
             </button>
-            <button onClick={handleAdd} className="bg-[var(--color-admin-yellow)] text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase flex items-center gap-2">
+            <button onClick={handleAdd} className="bg-[var(--color-admin-yellow)] w-full sm:w-auto justify-center text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase flex items-center gap-2">
               <span className="material-symbols-outlined">add</span> New Node
             </button>
             <label className="flex items-center gap-3 cursor-pointer group bg-[var(--color-admin-surface)] p-2 border-2 border-[var(--color-admin-border)] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all ml-auto">
@@ -309,12 +309,12 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
                     <h3 className="admin-heading-lg uppercase">{item.role}</h3>
                     <p className="admin-heading-md text-[var(--color-admin-mint)] mt-1 uppercase">{item.company}</p>
                   </div>
-                  <div className="flex gap-4 shrink-0">
-                    <button onClick={() => handleEdit(item)} className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] px-4 py-2 admin-label-bold hover:bg-[var(--color-admin-mint)] transition-all flex items-center gap-2 uppercase">
+                  <div className="flex flex-col sm:flex-row gap-4 w-full xl:w-auto shrink-0">
+                    <button onClick={() => handleEdit(item)} className="bg-[var(--color-admin-surface)] w-full sm:w-auto justify-center border-4 border-[var(--color-admin-border)] px-4 py-2 admin-label-bold hover:bg-[var(--color-admin-mint)] transition-all flex items-center gap-2 uppercase">
                       <span className="material-symbols-outlined text-[18px]">edit</span>
                       Modify
                     </button>
-                    <button onClick={() => handleDelete(item._id)} className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] px-4 py-2 admin-label-bold hover:bg-[var(--color-admin-pink)] hover:text-white transition-all flex items-center gap-2 uppercase">
+                    <button onClick={() => handleDelete(item._id)} className="bg-[var(--color-admin-surface)] w-full sm:w-auto justify-center border-4 border-[var(--color-admin-border)] px-4 py-2 admin-label-bold hover:bg-[var(--color-admin-pink)] hover:text-white transition-all flex items-center gap-2 uppercase">
                       <span className="material-symbols-outlined text-[18px]">delete</span>
                       Wipe
                     </button>

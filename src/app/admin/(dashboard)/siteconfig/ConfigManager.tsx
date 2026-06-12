@@ -231,8 +231,8 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
                   <div className="border-4 border-[var(--color-admin-border)] p-6 flex flex-col items-center justify-center bg-[var(--color-admin-yellow)] text-black transition-colors min-h-40 relative shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                     <span className="material-symbols-outlined text-4xl mb-2">description</span>
                     <span className="admin-label-bold uppercase text-sm mb-4">Resume Active</span>
-                    <div className="flex gap-4">
-                      <a href={formData.resumeUrl} target="_blank" rel="noopener noreferrer" className="bg-black text-[var(--color-admin-yellow)] px-4 py-2 admin-label-bold uppercase text-xs hover:bg-black/80 transition-colors flex items-center gap-2 border-2 border-black">
+                    <div className="flex flex-col sm:flex-row gap-4 w-full mt-4">
+                      <a href={formData.resumeUrl} target="_blank" rel="noopener noreferrer" className="bg-black text-[var(--color-admin-yellow)] px-4 py-2 admin-label-bold uppercase text-xs hover:bg-black/80 transition-colors flex items-center justify-center gap-2 border-2 border-black w-full sm:w-auto">
                         <span className="material-symbols-outlined text-[16px]">visibility</span> View PDF
                       </a>
                       <button 
@@ -241,7 +241,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
                           showAlert("Resume marked for removal. Click Save to apply changes.", "success");
                           setFormData({ ...formData, resumeUrl: "" });
                         }}
-                        className="bg-[var(--color-admin-error)] text-white px-4 py-2 admin-label-bold uppercase text-xs hover:bg-[var(--color-admin-error)]/90 transition-colors flex items-center gap-2 border-2 border-black"
+                        className="bg-[var(--color-admin-error)] text-white px-4 py-2 admin-label-bold uppercase text-xs hover:bg-[var(--color-admin-error)]/90 transition-colors flex items-center justify-center gap-2 border-2 border-black w-full sm:w-auto"
                         title="Remove Resume"
                       >
                         <span className="material-symbols-outlined text-[16px]">delete</span> Remove
@@ -283,7 +283,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
               <p className="admin-body-md text-sm uppercase">Status: <span className="text-[var(--color-admin-mint)] font-bold">{isLoading ? "SYNCING..." : "READY_TO_SYNC"}</span></p>
             </div>
           </div>
-          <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-8 py-4 admin-heading-md uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95 disabled:opacity-50">
+          <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-8 py-4 admin-heading-md uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95 disabled:opacity-50 w-full sm:w-auto text-center justify-center">
             {isLoading ? "COMMITTING..." : "COMMIT CHANGES TO CORE"}
           </button>
         </div>

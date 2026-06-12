@@ -226,11 +226,11 @@ export default function CertManager({ initialData }: { initialData: ICertificate
             </div>
           </div>
           
-          <div className="flex justify-end gap-4 mt-8 pt-6 border-t-4 border-[var(--color-admin-border)]">
-            <button type="button" onClick={resetForm} className="bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] px-6 py-3 font-label-bold uppercase hover:bg-[var(--color-admin-surface-dim)] transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-xs active:translate-x-1 active:translate-y-1 active:shadow-none">
+          <div className="flex flex-col sm:flex-row justify-end gap-4 mt-8 pt-6 border-t-4 border-[var(--color-admin-border)]">
+            <button type="button" onClick={resetForm} className="bg-[var(--color-admin-surface)] w-full sm:w-auto justify-center text-[var(--color-admin-text)] px-6 py-3 font-label-bold uppercase hover:bg-[var(--color-admin-surface-dim)] transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-xs active:translate-x-1 active:translate-y-1 active:shadow-none">
               <span className="material-symbols-outlined text-[18px]">close</span> Cancel
             </button>
-            <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] text-black px-6 py-3 font-label-bold uppercase hover:brightness-110 transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-sm active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-50">
+            <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] w-full sm:w-auto justify-center text-black px-6 py-3 font-label-bold uppercase hover:brightness-110 transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-sm active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-50">
               <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SYNCING..." : "Save Credential"}
             </button>
           </div>
@@ -341,7 +341,7 @@ export default function CertManager({ initialData }: { initialData: ICertificate
                     </span>
                   </div>
                   <p className="admin-body-md opacity-70 mb-4 text-sm text-[var(--color-admin-text)]">Issued by: {cert.issuer} • {cert.date}</p>
-                  <div className="flex justify-between items-center">
+                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <button onClick={() => handleEdit(cert)} className="text-[var(--color-admin-text)] admin-label-bold underline decoration-4 decoration-[var(--color-admin-primary-container)] underline-offset-4 hover:decoration-[var(--color-admin-primary)] transition-all uppercase text-sm">
                       Review Metadata
                     </button>

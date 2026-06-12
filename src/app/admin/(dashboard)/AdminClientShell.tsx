@@ -122,7 +122,7 @@ export default function AdminClientShell({
         </header>
 
         {/* ── Main Content Canvas ─────────────────────────── */}
-        <main className="flex-1 p-4 md:p-[var(--spacing-admin-margin-desktop)] overflow-y-auto relative w-full overflow-x-hidden">
+        <main className="flex-1 px-4 py-6 md:p-[var(--spacing-admin-margin-desktop)] overflow-y-auto relative w-full overflow-x-hidden">
           <div className="max-w-6xl mx-auto">
             {children}
           </div>

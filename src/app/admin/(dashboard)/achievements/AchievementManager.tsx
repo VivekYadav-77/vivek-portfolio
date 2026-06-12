@@ -168,7 +168,7 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
             </div>
           </div>
           
-          <div className="flex justify-end gap-4 mt-8 pt-8 border-t-4 border-[var(--color-admin-border)]">
+          <div className="flex flex-col sm:flex-row justify-end gap-4 mt-8 pt-8 border-t-4 border-[var(--color-admin-border)]">
             <button type="button" onClick={resetForm} className="bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] px-6 py-3 font-bold uppercase hover:translate-x-1 hover:translate-y-1 transition-transform flex items-center gap-2">
               <span className="material-symbols-outlined text-[18px]">close</span>
               Abort
@@ -207,7 +207,7 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
               NEURAL<br/><span className="text-[var(--color-admin-pink)]">ACHIEVEMENTS</span>
             </h2>
             <div className="flex flex-col items-end gap-4 mt-4 md:mt-0">
-              <button onClick={handleAdd} className="bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase flex items-center gap-2">
+              <button onClick={handleAdd} className="bg-[var(--color-admin-mint)] w-full sm:w-auto justify-center text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase flex items-center gap-2">
                 <span className="material-symbols-outlined">add</span> Decode New
               </button>
               <label className="flex items-center gap-3 cursor-pointer group bg-[var(--color-admin-surface)] p-2 border-2 border-[var(--color-admin-border)] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all">
@@ -286,7 +286,7 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
           <div className="col-span-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] border-dashed p-12 flex flex-col items-center justify-center text-center mt-8">
             <span className="material-symbols-outlined text-6xl text-[var(--color-admin-muted)] mb-4">emoji_events</span>
             <p className="admin-heading-md text-[var(--color-admin-muted)] uppercase">No Trophies Decoded</p>
-            <button onClick={handleAdd} className="mt-6 bg-[var(--color-admin-mint)] text-black px-6 py-3 admin-label-bold uppercase flex items-center gap-2 border-4 border-[var(--color-admin-border)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+            <button onClick={handleAdd} className="mt-6 bg-[var(--color-admin-mint)] w-full sm:w-auto justify-center text-black px-6 py-3 admin-label-bold uppercase flex items-center gap-2 border-4 border-[var(--color-admin-border)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
               DECODE FIRST TROPHY
             </button>
           </div>
@@ -301,9 +301,9 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
             <p className="admin-body-lg text-[var(--color-admin-muted)]">
               The digital roots are deep. Data flows from the ecosystem directly into your neural nodes, cementing each achievement as a permanent part of the CYBER-NATURE mesh.
             </p>
-            <div className="flex gap-4 mt-6 flex-wrap">
-              <button className="bg-[var(--color-admin-pink)] px-6 py-3 text-white admin-label-bold border-4 border-[var(--color-admin-border)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">SYNC_CORE</button>
-              <button className="bg-[var(--color-admin-surface)] px-6 py-3 text-[var(--color-admin-text)] admin-label-bold border-4 border-[var(--color-admin-border)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">EXCHANGE_DATA</button>
+            <div className="flex flex-col sm:flex-row gap-4 mt-6 flex-wrap">
+              <button className="bg-[var(--color-admin-pink)] w-full sm:w-auto px-6 py-3 text-white admin-label-bold border-4 border-[var(--color-admin-border)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">SYNC_CORE</button>
+              <button className="bg-[var(--color-admin-surface)] w-full sm:w-auto px-6 py-3 text-[var(--color-admin-text)] admin-label-bold border-4 border-[var(--color-admin-border)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">EXCHANGE_DATA</button>
             </div>
           </div>
           <div className="md:w-1/2 flex justify-end relative">

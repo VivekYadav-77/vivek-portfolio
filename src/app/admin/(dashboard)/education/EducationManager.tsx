@@ -166,11 +166,11 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
               </label>
             </div>
           </div>
-          <div className="mt-8 flex justify-end gap-4">
-            <button type="button" onClick={resetForm} className="bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] admin-heading-md uppercase px-8 py-3 border-4 border-[var(--color-admin-border)] neo-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-2">
+          <div className="mt-8 flex flex-col sm:flex-row justify-end gap-4">
+            <button type="button" onClick={resetForm} className="bg-[var(--color-admin-surface)] w-full sm:w-auto justify-center text-[var(--color-admin-text)] admin-heading-md uppercase px-8 py-3 border-4 border-[var(--color-admin-border)] neo-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-2">
               CANCEL
             </button>
-            <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] text-[var(--color-admin-text)] admin-heading-md uppercase px-8 py-3 border-4 border-[var(--color-admin-border)] neo-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-4 disabled:opacity-50 disabled:cursor-not-allowed">
+            <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] w-full sm:w-auto justify-center text-[var(--color-admin-text)] admin-heading-md uppercase px-8 py-3 border-4 border-[var(--color-admin-border)] neo-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-4 disabled:opacity-50 disabled:cursor-not-allowed">
               {isLoading ? "SYNCING..." : "EXECUTE SYNC"} <span className="material-symbols-outlined">bolt</span>
             </button>
           </div>
@@ -254,7 +254,7 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
             <h2 className="admin-heading-xl uppercase tracking-tighter hover:text-[var(--color-admin-mint)] transition-colors glitch-text">Academic Nodes</h2>
             <div className="flex flex-wrap items-center gap-4">
-              <button onClick={handleAdd} className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold uppercase hover:bg-[var(--color-admin-mint)] active:translate-y-1 transition-all flex items-center gap-2 neo-shadow-sm">
+              <button onClick={handleAdd} className="bg-[var(--color-admin-surface)] w-full sm:w-auto justify-center border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold uppercase hover:bg-[var(--color-admin-mint)] active:translate-y-1 transition-all flex items-center gap-2 neo-shadow-sm">
                 INITIATE NEW <span className="material-symbols-outlined">add</span>
               </button>
               <label className="flex items-center gap-3 cursor-pointer group bg-[var(--color-admin-surface)] p-2 border-2 border-[var(--color-admin-border)] neo-shadow-sm hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all h-[52px]">
@@ -322,7 +322,7 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
             <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] border-dashed p-12 flex flex-col items-center justify-center text-center neo-shadow mt-8">
               <span className="material-symbols-outlined text-6xl text-[var(--color-admin-muted)] mb-4">school</span>
               <p className="admin-heading-md text-[var(--color-admin-muted)] uppercase">No Academic Nodes Found</p>
-              <button onClick={handleAdd} className="mt-6 bg-[var(--color-admin-mint)] text-black px-6 py-3 admin-label-bold uppercase flex items-center gap-2 border-4 border-[var(--color-admin-border)] neo-shadow-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+              <button onClick={handleAdd} className="mt-6 bg-[var(--color-admin-mint)] w-full sm:w-auto justify-center text-black px-6 py-3 admin-label-bold uppercase flex items-center gap-2 border-4 border-[var(--color-admin-border)] neo-shadow-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
                 INITIATE FIRST SYNC
               </button>
             </div>
