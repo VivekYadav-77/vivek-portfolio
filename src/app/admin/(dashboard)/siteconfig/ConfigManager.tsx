@@ -212,28 +212,32 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
               <textarea className="w-full h-32 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6" placeholder="INSERT ARCHITECTURAL DIRECTIVES..." value={formData.aiResumeContext || ""} onChange={e => setFormData({ ...formData, aiResumeContext: e.target.value })}></textarea>
               
               <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Terminal Boot Sequence (One per line)</label>
-              <textarea className="w-full h-32 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6" placeholder="vyp-terminal — version 2.0.0..." value={formData.terminalBootLines?.join('\n') || ""} onChange={e => setFormData({ ...formData, terminalBootLines: e.target.value.split('\n') })}></textarea>
+              <textarea className="w-full h-32 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6" placeholder="vyp-terminal — version 2.0.0..." value={formData.terminalBootLines?.join('\n') || ""} onChange={e => setFormData({ ...formData, terminalBootLines: e.target.value ? e.target.value.split('\n') : [] })}></textarea>
 
               <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Terminal Welcome Message (One per line)</label>
-              <textarea className="w-full h-32 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" placeholder="[VYP]\nHi! I'm Vivek's AI Assistant..." value={formData.terminalWelcomeMessage?.join('\n') || ""} onChange={e => setFormData({ ...formData, terminalWelcomeMessage: e.target.value.split('\n') })}></textarea>
+              <textarea className="w-full h-32 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" placeholder="[VYP]\nHi! I'm Vivek's AI Assistant..." value={formData.terminalWelcomeMessage?.join('\n') || ""} onChange={e => setFormData({ ...formData, terminalWelcomeMessage: e.target.value ? e.target.value.split('\n') : [] })}></textarea>
             </div>
             <div className="flex flex-col gap-6">
               <div>
                 <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Resume (PDF)</label>
-                <div className="border-4 border-dashed border-[var(--color-admin-border)] p-6 flex flex-col items-center justify-center bg-[var(--color-admin-surface-container-high)] hover:bg-[var(--color-admin-surface-container)] transition-colors min-h-40 group">
-                  <CloudinaryUpload folder="general" type="pdf" buttonText="UPLOAD RESUME" onUploadSuccess={async (url) => {
-                    if (formData.resumeUrl && formData.resumeUrl !== url) {
-                      await deleteCloudinaryAsset(formData.resumeUrl);
-                    }
-                    setFormData({ ...formData, resumeUrl: url });
-                  }} />
-                  <p className="text-[10px] uppercase text-[var(--color-admin-muted)] mt-4 text-center admin-label-bold">MAX_CAPACITY: 15MB</p>
-                </div>
-                {formData.resumeUrl && (
-                  <div className="mt-4 border-4 border-[var(--color-admin-border)] p-3 bg-[var(--color-admin-yellow)] text-black admin-label-bold uppercase text-xs flex justify-between items-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
-                    <span className="truncate mr-2">Current Resume</span>
-                    <div className="flex gap-4 shrink-0">
-                      <a href={formData.resumeUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-black/60">View PDF</a>
+                {!formData.resumeUrl ? (
+                  <div className="border-4 border-dashed border-[var(--color-admin-border)] p-6 flex flex-col items-center justify-center bg-[var(--color-admin-surface-container-high)] hover:bg-[var(--color-admin-surface-container)] transition-colors min-h-40 group">
+                    <CloudinaryUpload folder="general" type="pdf" buttonText="UPLOAD RESUME" onUploadSuccess={async (url) => {
+                      if (formData.resumeUrl && formData.resumeUrl !== url) {
+                        await deleteCloudinaryAsset(formData.resumeUrl);
+                      }
+                      setFormData({ ...formData, resumeUrl: url });
+                    }} />
+                    <p className="text-[10px] uppercase text-[var(--color-admin-muted)] mt-4 text-center admin-label-bold">MAX_CAPACITY: 15MB</p>
+                  </div>
+                ) : (
+                  <div className="border-4 border-[var(--color-admin-border)] p-6 flex flex-col items-center justify-center bg-[var(--color-admin-yellow)] text-black transition-colors min-h-40 relative shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <span className="material-symbols-outlined text-4xl mb-2">description</span>
+                    <span className="admin-label-bold uppercase text-sm mb-4">Resume Active</span>
+                    <div className="flex gap-4">
+                      <a href={formData.resumeUrl} target="_blank" rel="noopener noreferrer" className="bg-black text-[var(--color-admin-yellow)] px-4 py-2 admin-label-bold uppercase text-xs hover:bg-black/80 transition-colors flex items-center gap-2 border-2 border-black">
+                        <span className="material-symbols-outlined text-[16px]">visibility</span> View PDF
+                      </a>
                       <button 
                         type="button" 
                         onClick={async () => {
@@ -243,10 +247,10 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
                           }
                           setFormData({ ...formData, resumeUrl: "" });
                         }}
-                        className="hover:text-[var(--color-admin-error)] transition-colors"
+                        className="bg-[var(--color-admin-error)] text-white px-4 py-2 admin-label-bold uppercase text-xs hover:bg-[var(--color-admin-error)]/90 transition-colors flex items-center gap-2 border-2 border-black"
                         title="Remove Resume"
                       >
-                        <span className="material-symbols-outlined text-[16px]">delete</span>
+                        <span className="material-symbols-outlined text-[16px]">delete</span> Remove
                       </button>
                     </div>
                   </div>

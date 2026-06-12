@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRotatingTypewriter } from '../../hooks/useTypewriter';
 import ContactForm from '../ContactForm/ContactForm';
+import { getDownloadUrl } from '../../utils/helpers';
 
 export default function Footer({ owner, resumeUrl }: any) {
   const [showResumeMenu, setShowResumeMenu] = useState(false);
@@ -116,7 +117,7 @@ export default function Footer({ owner, resumeUrl }: any) {
                     <span className="material-symbols-outlined text-[16px]">visibility</span> View
                   </a>
                   <a
-                    href={resumeUrl}
+                    href={getDownloadUrl(resumeUrl)}
                     download="Vivek_Yadav_Resume.pdf"
                     className="px-5 py-4 text-stone-600 dark:text-stone-300 hover:text-primary hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-3 text-xs font-label uppercase tracking-wider"
                     onClick={() => setShowResumeMenu(false)}

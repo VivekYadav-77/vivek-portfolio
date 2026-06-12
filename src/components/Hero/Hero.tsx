@@ -1,10 +1,12 @@
 import { IOwnerInfo } from "@/types";
+import { getDownloadUrl } from "@/utils/helpers";
 
 interface HeroProps {
   owner: IOwnerInfo;
+  resumeUrl?: string;
 }
 
-export default function Hero({ owner }: HeroProps) {
+export default function Hero({ owner, resumeUrl }: HeroProps) {
   return (
     <section className="relative min-h-screen flex flex-col justify-center px-8 md:px-24 overflow-hidden pt-32 lg:pt-24" id="home">
       
@@ -35,9 +37,9 @@ export default function Hero({ owner }: HeroProps) {
           </h2>
 
           <div className="flex flex-wrap gap-4 mb-10 relative z-20">
-            {owner.resumeUrl && (
+            {resumeUrl && (
               <a 
-                href={owner.resumeUrl} 
+                href={getDownloadUrl(resumeUrl)} 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-primary text-on-primary hover:bg-primary/90 px-8 py-3.5 rounded-full font-bold transition-all shadow-lg hover:shadow-primary/25 hover:-translate-y-1"

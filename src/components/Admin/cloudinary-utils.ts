@@ -15,10 +15,13 @@ export const extractCloudinaryInfo = (url: string) => {
     
     let publicId = path;
     
-    // Remove the extension
-    const lastDotIndex = publicId.lastIndexOf('.');
-    if (lastDotIndex !== -1) {
-      publicId = publicId.substring(0, lastDotIndex);
+    // Remove the extension only if it's not a raw file
+    // Cloudinary requires the extension in the public_id for raw files (like PDFs)
+    if (resourceType !== 'raw') {
+      const lastDotIndex = publicId.lastIndexOf('.');
+      if (lastDotIndex !== -1) {
+        publicId = publicId.substring(0, lastDotIndex);
+      }
     }
     
     return { publicId, resourceType };

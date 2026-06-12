@@ -95,7 +95,7 @@ export default async function Home() {
     <div className="min-h-screen bg-background text-on-surface">
       <Navbar navLinks={dynamicNavLinks} resumeUrl={siteConfig.resumeUrl} />
       <main>
-        <Hero owner={siteConfig.owner} />
+        <Hero owner={siteConfig.owner} resumeUrl={siteConfig.resumeUrl} />
         <Stack techStacks={activeTechStacks} />
         {siteConfig.showExperience !== false && <ExperienceSection experiences={activeExperiences} />}
         {siteConfig.showEducation !== false && <EducationSection educationList={activeEducation} />}

@@ -18,3 +18,7 @@ export const getBootLines = (ownerName: string = "Vivek") => {
     '──────────────────────────────────────────────────',
   ];
 };
+export const getDownloadUrl = (url: string | undefined): string => {
+  if (!url) return '';
+  return url;
+};
