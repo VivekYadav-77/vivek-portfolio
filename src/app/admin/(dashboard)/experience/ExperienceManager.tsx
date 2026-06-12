@@ -4,6 +4,7 @@ import { useState } from "react";
 import { IExperienceDoc, IExperience, ISiteConfigDoc } from "@/types";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
+import { deleteCloudinaryAsset } from "@/components/Admin/cloudinary-utils";
 
 export default function ExperienceManager({ initialData, siteConfig }: { initialData: IExperienceDoc[], siteConfig?: ISiteConfigDoc }) {
   const { showAlert, showConfirm } = useAdminNotification();
@@ -19,22 +20,7 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
     const url = formData.offerLetterUrl;
     if (!url) return;
     
-    try {
-      const parts = url.split('/upload/');
-      if (parts.length > 1) {
-        const path = parts[1].split('/').slice(1).join('/');
-        const publicId = path.substring(0, path.lastIndexOf('.')) || path;
-        if (publicId) {
-          await fetch('/api/admin/upload', {
-            method: 'DELETE',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ publicId })
-          });
-        }
-      }
-    } catch (e) {
-      console.error("Failed to delete from Cloudinary", e);
-    }
+    await deleteCloudinaryAsset(url);
 
     setFormData({ ...formData, offerLetterUrl: "" });
     showAlert("Proof removed! Click Save to apply changes.", "success");
@@ -196,7 +182,12 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
                   </button>
                 </div>
               ) : (
-                <CloudinaryUpload folder="experience" onUploadSuccess={(url) => setFormData({ ...formData, offerLetterUrl: url })} />
+                <CloudinaryUpload folder="experience" onUploadSuccess={async (url) => {
+                  if (formData.offerLetterUrl && formData.offerLetterUrl !== url) {
+                    await deleteCloudinaryAsset(formData.offerLetterUrl);
+                  }
+                  setFormData({ ...formData, offerLetterUrl: url });
+                }} />
               )}
             </div>
 

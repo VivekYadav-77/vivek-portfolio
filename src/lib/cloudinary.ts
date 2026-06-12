@@ -211,4 +211,34 @@ export function getOptimizedUrl(
   });
 }
 
+/**
+ * Extracts publicId and resourceType from a Cloudinary URL.
+ */
+export function extractCloudinaryInfo(url: string) {
+  if (!url) return null;
+  try {
+    const parts = url.split('/upload/');
+    if (parts.length < 2) return null;
+    const resourceType = parts[0].includes('/raw/') ? 'raw' : 'image';
+    let path = parts[1].replace(/^v\d+\//, '');
+    let publicId = path;
+    const lastDotIndex = publicId.lastIndexOf('.');
+    if (lastDotIndex !== -1) {
+      publicId = publicId.substring(0, lastDotIndex);
+    }
+    return { publicId, resourceType: resourceType as 'image' | 'raw' };
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * Deletes an asset directly via its URL.
+ */
+export async function deleteAssetByUrl(url: string): Promise<boolean> {
+  const info = extractCloudinaryInfo(url);
+  if (!info || !info.publicId) return false;
+  return deleteAsset(info.publicId, info.resourceType);
+}
+
 export { cloudinary };

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { IAchievementDoc, IAchievement, ISiteConfigDoc } from "@/types";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
+import { deleteCloudinaryAsset } from "@/components/Admin/cloudinary-utils";
 
 export default function AchievementManager({ initialData, siteConfig }: { initialData: IAchievementDoc[], siteConfig?: ISiteConfigDoc }) {
   const { showAlert, showConfirm } = useAdminNotification();
@@ -17,22 +18,7 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
     const url = formData.imageUrl;
     if (!url) return;
     
-    try {
-      const parts = url.split('/upload/');
-      if (parts.length > 1) {
-        const path = parts[1].split('/').slice(1).join('/');
-        const publicId = path.substring(0, path.lastIndexOf('.')) || path;
-        if (publicId) {
-          await fetch('/api/admin/upload', {
-            method: 'DELETE',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ publicId })
-          });
-        }
-      }
-    } catch (e) {
-      console.error("Failed to delete from Cloudinary", e);
-    }
+    await deleteCloudinaryAsset(url);
 
     setFormData({ ...formData, imageUrl: "" });
     showAlert("Image removed! Click Save to apply changes.", "success");
@@ -170,7 +156,12 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
                   </button>
                 </div>
               ) : (
-                <CloudinaryUpload folder="achievements" onUploadSuccess={(url) => setFormData({ ...formData, imageUrl: url })} />
+                <CloudinaryUpload folder="achievements" onUploadSuccess={async (url) => {
+                  if (formData.imageUrl && formData.imageUrl !== url) {
+                    await deleteCloudinaryAsset(formData.imageUrl);
+                  }
+                  setFormData({ ...formData, imageUrl: url });
+                }} />
               )}
             </div>
 

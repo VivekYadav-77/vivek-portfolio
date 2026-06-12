@@ -8,6 +8,7 @@
 import { ok, apiError, parseBody, withDB, isValidObjectId } from '@/lib/api-helpers';
 import { validateData, projectSchema } from '@/lib/validations';
 import Project from '@/lib/db/models/Project';
+import { deleteAssetByUrl } from '@/lib/cloudinary';
 import type { NextRequest } from 'next/server';
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -132,6 +133,10 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
 
     if (!doc) {
       return apiError('Project not found.', 404);
+    }
+
+    if (doc.imageUrl) {
+      await deleteAssetByUrl(doc.imageUrl).catch(err => console.error("Failed to delete project image on document wipe", err));
     }
 
     // --- Order Logic ---

@@ -1,6 +1,7 @@
 import { ok, apiError, parseBody, withDB, isValidObjectId } from '@/lib/api-helpers';
 import { validateData, achievementSchema } from '@/lib/validations';
 import Achievement from '@/lib/db/models/Achievement';
+import { deleteAssetByUrl } from '@/lib/cloudinary';
 import type { NextRequest } from 'next/server';
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -64,6 +65,10 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
 
     const doc = await Achievement.findByIdAndDelete(id).lean();
     if (!doc) return apiError('Achievement not found.', 404);
+
+    if (doc.imageUrl) {
+      await deleteAssetByUrl(doc.imageUrl).catch(err => console.error("Failed to delete achievement image on document wipe", err));
+    }
 
     return ok({ deleted: true });
   });

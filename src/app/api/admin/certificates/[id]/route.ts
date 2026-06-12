@@ -8,6 +8,7 @@
 import { ok, apiError, parseBody, withDB, isValidObjectId } from '@/lib/api-helpers';
 import { validateData, certificateSchema } from '@/lib/validations';
 import Certificate from '@/lib/db/models/Certificate';
+import { deleteAssetByUrl } from '@/lib/cloudinary';
 import type { NextRequest } from 'next/server';
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -120,6 +121,10 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
 
     if (!doc) {
       return apiError('Certificate not found.', 404);
+    }
+
+    if (doc.imageUrl) {
+      await deleteAssetByUrl(doc.imageUrl).catch(err => console.error("Failed to delete certificate image on document wipe", err));
     }
 
     return ok({ deleted: true });

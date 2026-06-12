@@ -1,6 +1,7 @@
 import { ok, apiError, parseBody, withDB, isValidObjectId } from '@/lib/api-helpers';
 import { validateData, experienceSchema } from '@/lib/validations';
 import Experience from '@/lib/db/models/Experience';
+import { deleteAssetByUrl } from '@/lib/cloudinary';
 import type { NextRequest } from 'next/server';
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -64,6 +65,10 @@ export async function DELETE(request: NextRequest, { params }: RouteContext) {
 
     const doc = await Experience.findByIdAndDelete(id).lean();
     if (!doc) return apiError('Experience entry not found.', 404);
+
+    if (doc.offerLetterUrl) {
+      await deleteAssetByUrl(doc.offerLetterUrl).catch(err => console.error("Failed to delete offer letter image on document wipe", err));
+    }
 
     return ok({ deleted: true });
   });

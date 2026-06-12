@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ISiteConfigDoc, ISiteConfig } from "@/types";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
+import { deleteCloudinaryAsset } from "@/components/Admin/cloudinary-utils";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 export default function ConfigManager({ initialData }: { initialData: ISiteConfigDoc | null }) {
@@ -138,7 +139,25 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="w-24 h-24 shrink-0 border-4 border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] p-1 relative shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group overflow-hidden">
                 {formData.owner?.avatarUrl ? (
-                  <img alt="Avatar Profile" className="w-full h-full object-cover group-hover:opacity-80 transition-opacity" src={formData.owner.avatarUrl} />
+                  <>
+                    <img alt="Avatar Profile" className="w-full h-full object-cover group-hover:opacity-80 transition-opacity" src={formData.owner.avatarUrl} />
+                    <div className="absolute inset-0 bg-[var(--color-admin-text)]/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-[2px]">
+                      <button 
+                        type="button" 
+                        onClick={async () => {
+                          if (formData.owner?.avatarUrl) {
+                            await deleteCloudinaryAsset(formData.owner.avatarUrl);
+                            showAlert("Avatar removed successfully.", "success");
+                          }
+                          handleOwnerChange("avatarUrl", "");
+                        }} 
+                        className="bg-[var(--color-admin-error)] text-white font-label-bold uppercase p-2 flex items-center justify-center border-2 border-[var(--color-admin-text)] hover:scale-110 transition-transform"
+                        title="Remove Avatar"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">delete</span>
+                      </button>
+                    </div>
+                  </>
                 ) : (
                   <div className="w-full h-full bg-[var(--color-admin-surface-container-high)] flex items-center justify-center">
                     <span className="material-symbols-outlined text-4xl text-[var(--color-admin-muted)]">person</span>
@@ -147,7 +166,12 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
               </div>
               <div className="flex-grow w-full">
                 <h4 className="admin-heading-md mb-2 text-[var(--color-admin-text)] uppercase">Avatar_Upload</h4>
-                <CloudinaryUpload folder="general" onUploadSuccess={(url) => handleOwnerChange("avatarUrl", url)} />
+                <CloudinaryUpload folder="general" onUploadSuccess={async (url) => {
+                  if (formData.owner?.avatarUrl && formData.owner.avatarUrl !== url) {
+                    await deleteCloudinaryAsset(formData.owner.avatarUrl);
+                  }
+                  handleOwnerChange("avatarUrl", url);
+                }} />
                 <p className="text-xs admin-label-bold text-[var(--color-admin-muted)] mt-2">ENCODING: PNG/JPG | 1024x1024</p>
               </div>
             </div>
@@ -191,13 +215,34 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
               <div>
                 <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Resume (PDF)</label>
                 <div className="border-4 border-dashed border-[var(--color-admin-border)] p-6 flex flex-col items-center justify-center bg-[var(--color-admin-surface-container-high)] hover:bg-[var(--color-admin-surface-container)] transition-colors min-h-40 group">
-                  <CloudinaryUpload folder="general" type="pdf" buttonText="UPLOAD RESUME" onUploadSuccess={(url) => setFormData({ ...formData, resumeUrl: url })} />
+                  <CloudinaryUpload folder="general" type="pdf" buttonText="UPLOAD RESUME" onUploadSuccess={async (url) => {
+                    if (formData.resumeUrl && formData.resumeUrl !== url) {
+                      await deleteCloudinaryAsset(formData.resumeUrl);
+                    }
+                    setFormData({ ...formData, resumeUrl: url });
+                  }} />
                   <p className="text-[10px] uppercase text-[var(--color-admin-muted)] mt-4 text-center admin-label-bold">MAX_CAPACITY: 15MB</p>
                 </div>
                 {formData.resumeUrl && (
                   <div className="mt-4 border-4 border-[var(--color-admin-border)] p-3 bg-[var(--color-admin-yellow)] text-black admin-label-bold uppercase text-xs flex justify-between items-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
                     <span className="truncate mr-2">Current Resume</span>
-                    <a href={formData.resumeUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-black/60 shrink-0">View PDF</a>
+                    <div className="flex gap-4 shrink-0">
+                      <a href={formData.resumeUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-black/60">View PDF</a>
+                      <button 
+                        type="button" 
+                        onClick={async () => {
+                          if (formData.resumeUrl) {
+                            await deleteCloudinaryAsset(formData.resumeUrl);
+                            showAlert("Resume removed successfully.", "success");
+                          }
+                          setFormData({ ...formData, resumeUrl: "" });
+                        }}
+                        className="hover:text-[var(--color-admin-error)] transition-colors"
+                        title="Remove Resume"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">delete</span>
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
