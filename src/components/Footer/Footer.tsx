@@ -63,7 +63,7 @@ export default function Footer({ owner, resumeUrl }: any) {
   };
 
   return (
-    <footer className="py-32 px-12 bg-[#050505] text-on-surface relative border-t border-white/5" id="contact">
+    <footer className="py-32 px-12 bg-white dark:bg-[#050505] text-on-surface relative border-t border-black/5 dark:border-white/5" id="contact">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
         <div className="flex flex-col justify-between">
           <div>
@@ -84,12 +84,12 @@ export default function Footer({ owner, resumeUrl }: any) {
 
           <div className="flex flex-wrap lg:flex-nowrap gap-4 sm:gap-5 md:gap-6 text-[11px] sm:text-xs xl:text-sm font-label tracking-wider xl:tracking-widest uppercase items-center relative z-20">
             {owner?.github && (
-              <a className="text-stone-400 hover:text-primary transition-colors flex items-center gap-2" href={owner.github} target="_blank" rel="noopener noreferrer">
+              <a className="text-stone-600 dark:text-stone-400 hover:text-primary transition-colors flex items-center gap-2" href={owner.github} target="_blank" rel="noopener noreferrer">
                 <span className="material-symbols-outlined text-base">code</span> GITHUB
               </a>
             )}
             {owner?.linkedin && (
-              <a className="text-stone-400 hover:text-primary transition-colors flex items-center gap-2" href={owner.linkedin} target="_blank" rel="noopener noreferrer">
+              <a className="text-stone-600 dark:text-stone-400 hover:text-primary transition-colors flex items-center gap-2" href={owner.linkedin} target="_blank" rel="noopener noreferrer">
                 <span className="material-symbols-outlined text-base">person_add</span> LINKEDIN
               </a>
             )}
@@ -98,19 +98,19 @@ export default function Footer({ owner, resumeUrl }: any) {
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setShowResumeMenu(!showResumeMenu)}
-                className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showResumeMenu ? 'text-primary' : 'text-stone-400 hover:text-primary'}`}
+                className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showResumeMenu ? 'text-primary' : 'text-stone-600 dark:text-stone-400 hover:text-primary'}`}
               >
                 <span className="material-symbols-outlined text-base">article</span> RESUME
               </button>
 
               {/* Popup Menu */}
               {showResumeMenu && (
-                <div className="absolute bottom-full left-0 mb-4 bg-[#111] border border-white/10 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[160px] transform transition-all z-50">
+                <div className="absolute bottom-full left-0 mb-4 bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[160px] transform transition-all z-50">
                   <a
                     href={resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-4 text-stone-300 hover:text-primary hover:bg-white/5 transition-colors flex items-center gap-3 text-xs font-label uppercase tracking-wider border-b border-white/5"
+                    className="px-5 py-4 text-stone-600 dark:text-stone-300 hover:text-primary hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-3 text-xs font-label uppercase tracking-wider border-b border-black/5 dark:border-white/5"
                     onClick={() => setShowResumeMenu(false)}
                   >
                     <span className="material-symbols-outlined text-[16px]">visibility</span> View
@@ -118,7 +118,7 @@ export default function Footer({ owner, resumeUrl }: any) {
                   <a
                     href={resumeUrl}
                     download="Vivek_Yadav_Resume.pdf"
-                    className="px-5 py-4 text-stone-300 hover:text-primary hover:bg-white/5 transition-colors flex items-center gap-3 text-xs font-label uppercase tracking-wider"
+                    className="px-5 py-4 text-stone-600 dark:text-stone-300 hover:text-primary hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-3 text-xs font-label uppercase tracking-wider"
                     onClick={() => setShowResumeMenu(false)}
                   >
                     <span className="material-symbols-outlined text-[16px]">download</span> Download
@@ -133,22 +133,22 @@ export default function Footer({ owner, resumeUrl }: any) {
                   setShowEmailMenu(!showEmailMenu);
                   setShowResumeMenu(false); // Close resume menu if open
                 }}
-                className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showEmailMenu ? 'text-primary' : 'text-stone-400 hover:text-primary'}`}
+                className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showEmailMenu ? 'text-primary' : 'text-stone-600 dark:text-stone-400 hover:text-primary'}`}
               >
                 <span className="material-symbols-outlined text-base">mail</span> EMAIL
               </button>
 
               {/* Email Popup Menu */}
               {showEmailMenu && (
-                <div className="absolute bottom-full left-0 mb-4 bg-[#111] border border-white/10 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[220px] transform transition-all z-50">
-                  <div className="px-5 py-4 border-b border-white/5 flex items-center justify-center bg-black/20">
-                    <span className="text-stone-300 text-sm font-mono tracking-normal normal-case">
+                <div className="absolute bottom-full left-0 mb-4 bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[220px] transform transition-all z-50">
+                  <div className="px-5 py-4 border-b border-black/5 dark:border-white/5 flex items-center justify-center bg-stone-100 dark:bg-black/20">
+                    <span className="text-stone-600 dark:text-stone-300 text-sm font-mono tracking-normal normal-case">
                       {owner?.email}
                     </span>
                   </div>
                   <button
                     onClick={handleCopyEmail}
-                    className="px-5 py-4 text-stone-300 hover:text-primary hover:bg-white/5 transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full"
+                    className="px-5 py-4 text-stone-600 dark:text-stone-300 hover:text-primary hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full"
                   >
                     <span className="material-symbols-outlined text-[16px]">
                       {copied ? 'check' : 'content_copy'}
@@ -168,22 +168,22 @@ export default function Footer({ owner, resumeUrl }: any) {
                     setShowEmailMenu(false);
                     setShowResumeMenu(false);
                   }}
-                  className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showMobileMenu ? 'text-primary' : 'text-stone-400 hover:text-primary'}`}
+                  className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showMobileMenu ? 'text-primary' : 'text-stone-600 dark:text-stone-400 hover:text-primary'}`}
                 >
                   <span className="material-symbols-outlined text-base">phone_iphone</span> MOBILE
                 </button>
 
                 {/* Mobile Popup Menu */}
                 {showMobileMenu && (
-                  <div className="absolute bottom-full left-0 mb-4 bg-[#111] border border-white/10 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[220px] transform transition-all z-50">
-                    <div className="px-5 py-4 border-b border-white/5 flex items-center justify-center bg-black/20">
-                      <span className="text-stone-300 text-sm font-mono tracking-normal normal-case whitespace-nowrap">
+                  <div className="absolute bottom-full left-0 mb-4 bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[220px] transform transition-all z-50">
+                    <div className="px-5 py-4 border-b border-black/5 dark:border-white/5 flex items-center justify-center bg-stone-100 dark:bg-black/20">
+                      <span className="text-stone-600 dark:text-stone-300 text-sm font-mono tracking-normal normal-case whitespace-nowrap">
                         {owner?.mobile}
                       </span>
                     </div>
                     <button
                       onClick={handleCopyMobile}
-                      className="px-5 py-4 text-stone-300 hover:text-primary hover:bg-white/5 transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full"
+                      className="px-5 py-4 text-stone-600 dark:text-stone-300 hover:text-primary hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full"
                     >
                       <span className="material-symbols-outlined text-[16px]">
                         {mobileCopied ? 'check' : 'content_copy'}
@@ -192,7 +192,7 @@ export default function Footer({ owner, resumeUrl }: any) {
                     </button>
                     <a
                       href={`tel:${owner?.mobile.replace(/\s/g, '')}`}
-                      className="px-5 py-4 text-stone-300 hover:text-primary hover:bg-white/5 transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full border-t border-white/5"
+                      className="px-5 py-4 text-stone-600 dark:text-stone-300 hover:text-primary hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full border-t border-black/5 dark:border-white/5"
                     >
                       <span className="material-symbols-outlined text-[16px]">call</span>
                       CALL NOW

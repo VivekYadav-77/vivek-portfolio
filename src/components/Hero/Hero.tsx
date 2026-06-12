@@ -6,7 +6,7 @@ interface HeroProps {
 
 export default function Hero({ owner }: HeroProps) {
   return (
-    <section className="relative min-h-screen flex flex-col justify-center px-8 md:px-24 overflow-hidden pt-20" id="terminal">
+    <section className="relative min-h-screen flex flex-col justify-center px-8 md:px-24 overflow-hidden pt-32 lg:pt-24" id="terminal">
       
       {/* Background Marquee */}
       <div className="absolute inset-0 z-0 flex flex-col justify-center opacity-20 pointer-events-none select-none">
@@ -26,8 +26,8 @@ export default function Hero({ owner }: HeroProps) {
         
         {/* Left Side: Name and Terminal */}
         <div className="flex-1">
-          <h1 className="font-headline font-black text-[clamp(4rem,10vw,10rem)] leading-[0.85] tracking-tighter text-on-surface mb-8 select-none relative z-20 uppercase">
-            {owner.name.split(' ')[0]} <br />{owner.name.split(' ').slice(1).join(' ')}
+          <h1 className="font-headline font-black text-[clamp(2.5rem,11vw,10rem)] md:text-[clamp(4rem,10vw,10rem)] leading-[0.85] tracking-tighter text-on-surface mb-8 select-none relative z-20 uppercase">
+            {owner.name}
           </h1>
           <div className="w-full max-w-2xl bg-surface-container-lowest border border-outline/20 p-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
             <div className="scanline absolute inset-0 pointer-events-none opacity-20"></div>

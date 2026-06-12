@@ -16,7 +16,7 @@ export default function ThemeToggle() {
 
   return (
     <button
-      className="p-2 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] shadow-[2px_2px_0px_0px_var(--color-admin-border)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all btn-hard-push flex items-center justify-center"
+      className="w-10 h-10 rounded-full hover:bg-surface-variant text-on-surface transition-colors flex items-center justify-center"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label="Toggle Theme"
     >

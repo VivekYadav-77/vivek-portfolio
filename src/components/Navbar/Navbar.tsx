@@ -105,7 +105,7 @@ export default function Navbar({ navLinks }: NavbarProps) {
       </div>
 
       <div className="flex items-center gap-4">
-        <div className="flex gap-2">
+        <div className="flex items-center gap-1 bg-surface-variant/30 border border-outline/10 rounded-full p-1">
           <ColorThemeToggle />
           <ThemeToggle />
         </div>

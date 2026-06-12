@@ -31,15 +31,15 @@ export default function ColorThemeToggle({ direction = "down" }: { direction?: "
   return (
     <div className="relative" ref={dropdownRef}>
       <button
-        className="p-2 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] shadow-[2px_2px_0px_0px_var(--color-admin-border)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all btn-hard-push flex items-center justify-center gap-2"
+        className="h-10 px-3 rounded-full hover:bg-surface-variant text-on-surface transition-colors flex items-center justify-center gap-2"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Toggle Color Theme"
       >
         <span
-          className="w-4 h-4 rounded-full border border-black/20 dark:border-white/20"
+          className="w-4 h-4 rounded-full border border-black/20 dark:border-white/20 shadow-sm"
           style={{ backgroundColor: currentColor }}
         ></span>
-        <span className="material-symbols-outlined text-[16px]">palette</span>
+        <span className="material-symbols-outlined text-[20px]">palette</span>
       </button>
 
       {isOpen && (
