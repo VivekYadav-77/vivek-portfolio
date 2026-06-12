@@ -71,23 +71,28 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
       return apiError('Validation failed.', 400, fieldErrors);
     }
 
+    const existingCert = await Certificate.findById(id).lean();
+    if (!existingCert) {
+      return apiError('Certificate not found.', 404);
+    }
+    
     // If order is being updated, shift other certificates if necessary
-    if (result.data.order !== undefined) {
-      const currentDoc = await Certificate.findById(id).lean();
-      if (currentDoc && currentDoc.order !== result.data.order) {
-        const existingWithSameOrder = await Certificate.findOne({ 
-          order: result.data.order, 
-          _id: { $ne: id } 
-        }).lean();
-        
-        if (existingWithSameOrder) {
-          await Certificate.updateMany(
-            { order: { $gte: result.data.order }, _id: { $ne: id } },
-            { $inc: { order: 1 } }
-          );
-        }
+    if (result.data.order !== undefined && result.data.order !== existingCert.order) {
+      const existingWithSameOrder = await Certificate.findOne({ 
+        order: result.data.order, 
+        _id: { $ne: id } 
+      }).lean();
+      
+      if (existingWithSameOrder) {
+        await Certificate.updateMany(
+          { order: { $gte: result.data.order }, _id: { $ne: id } },
+          { $inc: { order: 1 } }
+        );
       }
     }
+
+    const oldImageUrl = existingCert.imageUrl;
+    const newImageUrl = result.data.imageUrl;
 
     const doc = await Certificate.findByIdAndUpdate(
       id,
@@ -97,6 +102,10 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
 
     if (!doc) {
       return apiError('Certificate not found.', 404);
+    }
+
+    if (newImageUrl !== undefined && oldImageUrl && oldImageUrl !== newImageUrl) {
+      await deleteAssetByUrl(oldImageUrl).catch(err => console.error("Failed to delete old certificate image", err));
     }
 
     return ok(doc);

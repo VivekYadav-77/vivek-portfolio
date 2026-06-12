@@ -222,10 +222,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
                 <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Resume (PDF)</label>
                 {!formData.resumeUrl ? (
                   <div className="border-4 border-dashed border-[var(--color-admin-border)] p-6 flex flex-col items-center justify-center bg-[var(--color-admin-surface-container-high)] hover:bg-[var(--color-admin-surface-container)] transition-colors min-h-40 group">
-                    <CloudinaryUpload folder="general" type="pdf" buttonText="UPLOAD RESUME" onUploadSuccess={async (url) => {
-                      if (formData.resumeUrl && formData.resumeUrl !== url) {
-                        await deleteCloudinaryAsset(formData.resumeUrl);
-                      }
+                    <CloudinaryUpload folder="general" type="pdf" buttonText="UPLOAD RESUME" onUploadSuccess={(url) => {
                       setFormData({ ...formData, resumeUrl: url });
                     }} />
                     <p className="text-[10px] uppercase text-[var(--color-admin-muted)] mt-4 text-center admin-label-bold">MAX_CAPACITY: 15MB</p>
@@ -240,11 +237,8 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
                       </a>
                       <button 
                         type="button" 
-                        onClick={async () => {
-                          if (formData.resumeUrl) {
-                            await deleteCloudinaryAsset(formData.resumeUrl);
-                            showAlert("Resume removed successfully.", "success");
-                          }
+                        onClick={() => {
+                          showAlert("Resume marked for removal. Click Save to apply changes.", "success");
                           setFormData({ ...formData, resumeUrl: "" });
                         }}
                         className="bg-[var(--color-admin-error)] text-white px-4 py-2 admin-label-bold uppercase text-xs hover:bg-[var(--color-admin-error)]/90 transition-colors flex items-center gap-2 border-2 border-black"

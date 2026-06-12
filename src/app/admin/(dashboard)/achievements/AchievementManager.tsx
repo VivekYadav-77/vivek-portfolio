@@ -18,10 +18,8 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
     const url = formData.imageUrl;
     if (!url) return;
     
-    await deleteCloudinaryAsset(url);
-
     setFormData({ ...formData, imageUrl: "" });
-    showAlert("Image removed! Click Save to apply changes.", "success");
+    showAlert("Image marked for removal. Click Save to apply changes.", "success");
   };
 
   const resetForm = () => {
@@ -156,10 +154,7 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
                   </button>
                 </div>
               ) : (
-                <CloudinaryUpload folder="achievements" onUploadSuccess={async (url) => {
-                  if (formData.imageUrl && formData.imageUrl !== url) {
-                    await deleteCloudinaryAsset(formData.imageUrl);
-                  }
+                <CloudinaryUpload folder="achievements" onUploadSuccess={(url) => {
                   setFormData({ ...formData, imageUrl: url });
                 }} />
               )}

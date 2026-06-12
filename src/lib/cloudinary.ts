@@ -223,7 +223,7 @@ export function extractCloudinaryInfo(url: string) {
     let path = parts[1].replace(/^v\d+\//, '');
     let publicId = path;
     const lastDotIndex = publicId.lastIndexOf('.');
-    if (lastDotIndex !== -1) {
+    if (resourceType !== 'raw' && lastDotIndex !== -1) {
       publicId = publicId.substring(0, lastDotIndex);
     }
     return { publicId, resourceType: resourceType as 'image' | 'raw' };

@@ -57,6 +57,10 @@ export async function PATCH(request: NextRequest) {
       return apiError('Request body is required.', 400);
     }
 
+    const existingConfig = await SiteConfig.findOne().lean();
+    const oldResumeUrl = existingConfig?.resumeUrl;
+    const newResumeUrl = (body as any).resumeUrl;
+
     const config = await SiteConfig.findOneAndUpdate(
       {},           // match any document (singleton)
       { $set: body },
@@ -65,6 +69,11 @@ export async function PATCH(request: NextRequest) {
         runValidators: true,
       }
     ).lean();
+
+    if (newResumeUrl !== undefined && oldResumeUrl && oldResumeUrl !== newResumeUrl) {
+      const { deleteAssetByUrl } = await import('@/lib/cloudinary');
+      await deleteAssetByUrl(oldResumeUrl).catch(err => console.error("Failed to delete old resume", err));
+    }
 
     return ok(config);
   });

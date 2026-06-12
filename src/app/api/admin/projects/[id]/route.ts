@@ -101,6 +101,9 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
       }
     }
 
+    const oldImageUrl = existingProject.imageUrl;
+    const newImageUrl = result.data.imageUrl;
+
     const doc = await Project.findByIdAndUpdate(
       id,
       result.data,
@@ -109,6 +112,11 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
 
     if (!doc) {
       return apiError('Project not found.', 404);
+    }
+
+    // Clean up old image from Cloudinary if it was replaced or removed
+    if (newImageUrl !== undefined && oldImageUrl && oldImageUrl !== newImageUrl) {
+      await deleteAssetByUrl(oldImageUrl).catch(err => console.error("Failed to delete old project image", err));
     }
 
     return ok(doc);

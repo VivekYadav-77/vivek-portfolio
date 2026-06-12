@@ -44,11 +44,21 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
       return apiError('Validation failed.', 400, fieldErrors);
     }
 
+    const existingExp = await Experience.findById(id).lean();
+    if (!existingExp) return apiError('Experience entry not found.', 404);
+
+    const oldOfferUrl = existingExp.offerLetterUrl;
+    const newOfferUrl = result.data.offerLetterUrl;
+
     const doc = await Experience.findByIdAndUpdate(id, result.data, {
       returnDocument: 'after',
       runValidators: true,
     }).lean();
     if (!doc) return apiError('Experience entry not found.', 404);
+
+    if (newOfferUrl !== undefined && oldOfferUrl && oldOfferUrl !== newOfferUrl) {
+      await deleteAssetByUrl(oldOfferUrl).catch(err => console.error("Failed to delete old experience offer letter", err));
+    }
 
     return ok(doc);
   });

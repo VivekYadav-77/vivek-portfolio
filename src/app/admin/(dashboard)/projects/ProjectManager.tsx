@@ -228,10 +228,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
               <div className="flex flex-col gap-4">
                 {!formData.imageUrl ? (
                   <div className="w-full">
-                    <CloudinaryUpload folder="projects" onUploadSuccess={async (url) => {
-                      if (formData.imageUrl && formData.imageUrl !== url) {
-                        await deleteCloudinaryAsset(formData.imageUrl);
-                      }
+                    <CloudinaryUpload folder="projects" onUploadSuccess={(url) => {
                       setFormData({ ...formData, imageUrl: url });
                     }} />
                   </div>
@@ -241,11 +238,8 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                     <div className="absolute inset-0 bg-[var(--color-admin-text)]/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-[2px]">
                       <button 
                         type="button" 
-                        onClick={async () => {
-                          if (formData.imageUrl) {
-                            await deleteCloudinaryAsset(formData.imageUrl);
-                            showAlert("Image removed successfully. Click Save to apply changes.", "success");
-                          }
+                        onClick={() => {
+                          showAlert("Image marked for removal. Click Save to apply changes.", "success");
                           setFormData({...formData, imageUrl: ""});
                         }} 
                         className="bg-[var(--color-admin-error)] text-white font-label-bold uppercase px-4 py-2 flex items-center gap-2 border-2 border-[var(--color-admin-text)] shadow-[4px_4px_0_var(--color-admin-text)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"

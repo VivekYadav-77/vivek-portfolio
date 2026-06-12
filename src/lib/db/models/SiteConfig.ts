@@ -134,7 +134,7 @@ const SiteConfigSchema = new Schema<SiteConfigDocument>(
     },
     resumeUrl: {
       type: String,
-      required: [true, 'Resume URL is required'],
+      default: '',
       trim: true,
     },
     aiResumeContext: {

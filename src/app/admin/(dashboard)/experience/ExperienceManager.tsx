@@ -20,10 +20,8 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
     const url = formData.offerLetterUrl;
     if (!url) return;
     
-    await deleteCloudinaryAsset(url);
-
     setFormData({ ...formData, offerLetterUrl: "" });
-    showAlert("Proof removed! Click Save to apply changes.", "success");
+    showAlert("Proof marked for removal. Click Save to apply changes.", "success");
   };
 
   const resetForm = () => {
@@ -182,10 +180,7 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
                   </button>
                 </div>
               ) : (
-                <CloudinaryUpload folder="experience" onUploadSuccess={async (url) => {
-                  if (formData.offerLetterUrl && formData.offerLetterUrl !== url) {
-                    await deleteCloudinaryAsset(formData.offerLetterUrl);
-                  }
+                <CloudinaryUpload folder="experience" onUploadSuccess={(url) => {
                   setFormData({ ...formData, offerLetterUrl: url });
                 }} />
               )}

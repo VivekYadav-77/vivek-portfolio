@@ -44,11 +44,21 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
       return apiError('Validation failed.', 400, fieldErrors);
     }
 
+    const existingAch = await Achievement.findById(id).lean();
+    if (!existingAch) return apiError('Achievement not found.', 404);
+
+    const oldImageUrl = existingAch.imageUrl;
+    const newImageUrl = result.data.imageUrl;
+
     const doc = await Achievement.findByIdAndUpdate(id, result.data, {
       returnDocument: 'after',
       runValidators: true,
     }).lean();
     if (!doc) return apiError('Achievement not found.', 404);
+
+    if (newImageUrl !== undefined && oldImageUrl && oldImageUrl !== newImageUrl) {
+      await deleteAssetByUrl(oldImageUrl).catch(err => console.error("Failed to delete old achievement image", err));
+    }
 
     return ok(doc);
   });
