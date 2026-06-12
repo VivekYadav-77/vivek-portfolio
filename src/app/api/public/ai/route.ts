@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/connection";
-import { SiteConfig, Project } from "@/lib/db/models";
+import { SiteConfig, Project, TechStack, Certificate, Experience, Education, Achievement } from "@/lib/db/models";
 import { apiError } from "@/lib/api-helpers";
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
@@ -29,9 +29,14 @@ export async function POST(request: NextRequest) {
     await connectDB();
 
     // Fetch live data from MongoDB
-    const [siteConfig, activeProjects] = await Promise.all([
+    const [siteConfig, activeProjects, techStacks, certificates, experiences, education, achievements] = await Promise.all([
       SiteConfig.findOne().lean(),
       Project.find({ isVisible: true }).sort({ order: 1 }).lean(),
+      TechStack.find({ isVisible: true }).sort({ order: 1 }).lean(),
+      Certificate.find({ isVisible: true }).sort({ order: 1 }).lean(),
+      Experience.find({ isVisible: true }).sort({ order: 1 }).lean(),
+      Education.find({ isVisible: true }).sort({ order: 1 }).lean(),
+      Achievement.find({ isVisible: true }).sort({ order: 1 }).lean(),
     ]);
 
     if (!siteConfig) {
@@ -65,7 +70,20 @@ ${owner.name} is a ${owner.role} based in ${owner.location}.
 ${aiResumeContext}
 
 ### Projects (users can type /projects to scroll there)
-${activeProjects.map((p) => `- ${p.title}: ${p.subtitle}`).join("\n")}
+${activeProjects.map((p: any) => `- ${p.title}: ${p.subtitle}`).join("\n")}
+
+### Tech Stack
+${techStacks.map((t: any) => `- ${t.name} (${t.category})`).join("\n")}
+
+### Experience
+${experiences.map((e: any) => `- ${e.role} at ${e.company} (${e.duration})`).join("\n")}
+
+### Education
+${education.map((e: any) => `- ${e.degree} at ${e.institution}`).join("\n")}
+
+### Certifications & Achievements
+${certificates.map((c: any) => `- ${c.title} by ${c.issuer}`).join("\n")}
+${achievements.map((a: any) => `- ${a.title}`).join("\n")}
 
 ### Contact & Links
 - Email: ${owner.email}

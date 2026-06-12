@@ -167,8 +167,8 @@ export default function DraggableWindow({
     overflow: 'hidden',
     display: 'flex',
     flexDirection: 'column',
-    background: dark ? 'rgba(30,30,30,0.96)' : 'rgba(28,28,30,0.94)',
-    border: isMax ? 'none' : `1px solid ${dark ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.15)'}`,
+    background: 'var(--clr-surface)',
+    border: isMax ? 'none' : `1px solid var(--clr-outline)`,
     boxShadow: isMax ? 'none' : dark
       ? (isActive ? '0 30px 60px rgba(0,0,0,0.8), 0 0 0 0.5px rgba(255,255,255,0.15)' : '0 20px 40px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(255,255,255,0.08)')
       : (isActive ? '0 30px 60px rgba(0,0,0,0.4), 0 0 0 0.5px rgba(255,255,255,0.2)' : '0 20px 40px rgba(0,0,0,0.3), 0 0 0 0.5px rgba(255,255,255,0.1)'),
@@ -195,8 +195,8 @@ export default function DraggableWindow({
         onDoubleClick={toggleMaximize}
         style={{
           height: isMobile ? 36 : 40,
-          background: dark ? 'rgba(50,50,50,0.98)' : 'rgba(44,44,46,0.98)',
-          borderBottom: '1px solid rgba(255,255,255,0.08)',
+          background: 'var(--clr-surface-container-highest)',
+          borderBottom: '1px solid var(--clr-outline)',
           display: 'flex',
           alignItems: 'center',
           padding: '0 16px',
@@ -241,7 +241,7 @@ export default function DraggableWindow({
         }}>
           <span style={{
             fontFamily: 'monospace', fontSize: isMobile ? 10 : 11,
-            color: 'rgba(255,255,255,0.45)', letterSpacing: '0.5px',
+            color: 'var(--clr-on-surface-variant)', letterSpacing: '0.5px',
           }}>
             {title}
           </span>
@@ -267,7 +267,7 @@ export default function DraggableWindow({
         >
           <svg
             viewBox="0 0 10 10"
-            style={{ width: 10, height: 10, position: 'absolute', bottom: 4, right: 4, opacity: 0.4, color: '#e5e7eb' }}
+            style={{ width: 10, height: 10, position: 'absolute', bottom: 4, right: 4, opacity: 0.4, color: 'var(--clr-on-surface-variant)' }}
           >
             <path d="M 8 10 L 10 8 M 5 10 L 10 5 M 2 10 L 10 2" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
           </svg>

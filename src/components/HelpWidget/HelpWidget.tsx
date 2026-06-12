@@ -39,8 +39,8 @@ function ProjectAppIframe({ app, dark }: any) {
   );
 }
 
-export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any) {
-  const AVAILABLE_COMMANDS = ['/apps', '/clear', '/c', '/help', ...navLinks.map((r: any) => `/${r.sectionId}`)];
+export default function HelpWidget({ isDark, projects = [], navLinks = [], resumeUrl }: any) {
+  const AVAILABLE_COMMANDS = ['/apps', '/resume', '/clear', '/c', '/help', ...navLinks.map((r: any) => `/${r.sectionId}`)];
   const ROUTES = navLinks.reduce((acc: any, link: any) => {
     acc[link.sectionId] = link.sectionId;
     return acc;
@@ -73,6 +73,7 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
     lines.push(
       '├─ Terminal ' + '─'.repeat(boxWidth - 11) + '┤',
       `│${pad('  /apps        → open interactive app launcher')}│`,
+      `│${pad('  /resume      → open/download resume')}│`,
       `│${pad('  /clear       → clear terminal output')}│`,
       `│${pad('  /c           → close terminal window')}│`,
       `│${pad('  /help        → show this help')}│`,
@@ -311,6 +312,16 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
         setAppSelectedIndex(0);
         return;
       }
+      if (cmd === 'resume') {
+        if (!resumeUrl) {
+          setLines((p) => [...p, echoLine, '> No resume available right now.']);
+          return;
+        }
+        setLines((p) => [...p, echoLine, '> Opening resume...']);
+        window.open(resumeUrl, '_blank');
+        setTimeout(killTerminal, 500);
+        return;
+      }
       if (cmd === 'help') {
         setLines((p) => [...p, echoLine, ...helpTextLines]);
         return;
@@ -532,13 +543,13 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
               const isBorder = line.startsWith('┌') || line.startsWith('│') || line.startsWith('├') || line.startsWith('└');
               const isHelp = helpTextLines.includes(line);
 
-              let color = '#9ca3af';
-              if (isError) color = '#f87171';
-              else if (isPrompt) color = '#34d399';
-              else if (isNav) color = '#60a5fa';
-              else if (isAITag) color = '#a78bfa';
-              else if (isAIReply) color = '#d1fae5';
-              else if (isBorder || isHelp) color = '#6ee7b7';
+              let color = 'var(--clr-on-surface-variant)';
+              if (isError) color = 'var(--clr-rose)';
+              else if (isPrompt) color = 'var(--clr-primary)';
+              else if (isNav) color = 'var(--clr-gold)';
+              else if (isAITag) color = 'var(--clr-tertiary)';
+              else if (isAIReply) color = 'var(--clr-on-surface)';
+              else if (isBorder || isHelp) color = 'var(--clr-emerald)';
 
               return (
                 <p key={i} style={{ whiteSpace: 'pre-wrap', margin: 0, color }}>
@@ -548,7 +559,7 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
             })}
 
             {isThinking && (
-              <p style={{ margin: 0, color: '#a78bfa', fontSize: outputFontSize }} className="animate-pulse">
+              <p style={{ margin: 0, color: 'var(--clr-tertiary)', fontSize: outputFontSize }} className="animate-pulse">
                 ▸ VYP is thinking…
               </p>
             )}
@@ -556,7 +567,7 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
             {bootDone && !isThinking && !appsMode && (
               <div style={{ display: 'flex', flexDirection: 'column', marginTop: 8 }}>
                 <div style={{ display: 'flex', alignItems: 'center', margin: 0 }}>
-                  <span style={{ color: '#34d399', flexShrink: 0, userSelect: 'none' }}>vyp:\{activeSection}&gt;&nbsp;</span>
+                  <span style={{ color: 'var(--clr-primary)', flexShrink: 0, userSelect: 'none' }}>vyp:\{activeSection}&gt;&nbsp;</span>
                   <input
                     ref={inputRef} value={input}
                     onChange={handleInputChange}
@@ -564,8 +575,8 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
                     placeholder={input === '' ? 'type /help or ask me anything…' : ''}
                     style={{
                       flex: 1, background: 'transparent', border: 'none', outline: 'none', boxShadow: 'none',
-                      color: '#f9fafb', fontFamily: 'inherit', fontSize: 'inherit',
-                      lineHeight: 'inherit', caretColor: '#34d399', padding: 0, margin: 0, minWidth: 0,
+                      color: 'var(--clr-on-surface)', fontFamily: 'inherit', fontSize: 'inherit',
+                      lineHeight: 'inherit', caretColor: 'var(--clr-primary)', padding: 0, margin: 0, minWidth: 0,
                     }}
                     className="vyp-input focus:outline-none focus:ring-0 focus:border-transparent" 
                     spellCheck={false} autoComplete="off"
@@ -575,8 +586,8 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
                 {suggestions.length > 0 && !hideSuggestions && (
                   <div style={{
                     marginTop: '8px', padding: '6px',
-                    background: dark ? 'rgba(30,30,30,0.5)' : 'rgba(255,255,255,0.5)',
-                    border: `1px solid ${dark ? '#444' : '#ddd'}`, borderRadius: '6px',
+                    background: 'var(--clr-surface-container)',
+                    border: '1px solid var(--clr-outline)', borderRadius: '6px',
                     display: 'flex', flexDirection: 'column', gap: '2px',
                     alignSelf: 'flex-start', minWidth: '250px'
                   }}>
@@ -584,8 +595,8 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
                       <div key={s} 
                         style={{
                           padding: '4px 12px', fontSize: '13px', fontFamily: 'monospace',
-                          color: idx === suggestionIndex ? '#34d399' : (dark ? '#e5e7eb' : '#374151'),
-                          background: idx === suggestionIndex ? 'rgba(52, 211, 153, 0.15)' : 'transparent',
+                          color: idx === suggestionIndex ? 'var(--clr-primary)' : 'var(--clr-on-surface)',
+                          background: idx === suggestionIndex ? 'var(--clr-surface-container-highest)' : 'transparent',
                           borderRadius: '4px', cursor: 'pointer'
                         }}
                         onClick={() => executeCommand(s)}
@@ -599,8 +610,8 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
             )}
 
             {appsMode && (
-              <div style={{ marginTop: '8px', color: '#e5e7eb', border: `1px solid ${dark ? '#333' : '#555'}`, padding: '8px', borderRadius: '4px' }}>
-                <p style={{ margin: '0 0 8px 0', color: '#34d399', fontWeight: 'bold' }}>App Launcher (↑/↓ to navigate, Enter to select, Esc to exit)</p>
+              <div style={{ marginTop: '8px', color: 'var(--clr-on-surface)', border: '1px solid var(--clr-outline)', padding: '8px', borderRadius: '4px' }}>
+                <p style={{ margin: '0 0 8px 0', color: 'var(--clr-primary)', fontWeight: 'bold' }}>App Launcher (↑/↓ to navigate, Enter to select, Esc to exit)</p>
                 <div style={{ display: 'flex', flexDirection: 'column', outline: 'none' }} tabIndex={0} onKeyDown={handleKey} ref={(el) => { if(el) el.focus(); }}>
                   {launchableApps.map((proj: any, idx: number) => (
                     <div 
@@ -608,9 +619,9 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
                       style={{
                         padding: '4px 8px',
                         cursor: 'pointer',
-                        background: idx === appSelectedIndex ? 'rgba(52, 211, 153, 0.2)' : 'transparent',
-                        color: idx === appSelectedIndex ? '#34d399' : 'inherit',
-                        borderLeft: idx === appSelectedIndex ? '3px solid #34d399' : '3px solid transparent',
+                        background: idx === appSelectedIndex ? 'var(--clr-surface-container-highest)' : 'transparent',
+                        color: idx === appSelectedIndex ? 'var(--clr-primary)' : 'inherit',
+                        borderLeft: idx === appSelectedIndex ? '3px solid var(--clr-primary)' : '3px solid transparent',
                         display: 'flex',
                         flexDirection: 'column'
                       }}
@@ -629,7 +640,7 @@ export default function HelpWidget({ isDark, projects = [], navLinks = [] }: any
             )}
 
             {booting && (
-              <p style={{ margin: 0, color: '#065f46', fontSize: 10 }} className="animate-pulse">
+              <p style={{ margin: 0, color: 'var(--clr-primary-container)', fontSize: 10 }} className="animate-pulse">
                 booting…
               </p>
             )}

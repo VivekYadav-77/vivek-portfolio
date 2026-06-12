@@ -79,7 +79,7 @@ export default async function Home() {
         <DevPipeline isDark={true} />
       </main>
       <Footer owner={siteConfig.owner} resumeUrl={siteConfig.resumeUrl} />
-      <HelpWidget projects={activeProjects} navLinks={siteConfig.navLinks} />
+      <HelpWidget projects={activeProjects} navLinks={siteConfig.navLinks} resumeUrl={siteConfig.resumeUrl} />
     </div>
   );
 }
