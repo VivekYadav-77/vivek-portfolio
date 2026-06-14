@@ -1,12 +1,65 @@
+"use client";
+import { useState, useEffect, useRef } from 'react';
 import { IOwnerInfo } from "@/types";
 import { getDownloadUrl } from "@/utils/helpers";
 
 interface HeroProps {
   owner: IOwnerInfo;
   resumeUrl?: string;
+  heroSubtitle?: string;
+  whoamiMission?: string;
+  whoamiPhilosophy?: string;
+  whoamiStatus?: string;
 }
 
-export default function Hero({ owner, resumeUrl }: HeroProps) {
+export default function Hero({ owner, resumeUrl, heroSubtitle, whoamiMission, whoamiPhilosophy, whoamiStatus }: HeroProps) {
+  const [showResumeMenu, setShowResumeMenu] = useState(false);
+  const [showEmailMenu, setShowEmailMenu] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [mobileCopied, setMobileCopied] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const emailMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+
+  // Close the dropdown if the user clicks anywhere outside of it
+  useEffect(() => {
+    function handleClickOutside(event: any) {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setShowResumeMenu(false);
+      }
+      if (emailMenuRef.current && !emailMenuRef.current.contains(event.target)) {
+        setShowEmailMenu(false);
+      }
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target)) {
+        setShowMobileMenu(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+  
+  const handleCopyEmail = () => {
+    if(owner?.email) navigator.clipboard.writeText(owner.email);
+    setCopied(true);
+    setTimeout(() => {
+      setCopied(false);
+      setShowEmailMenu(false);
+    }, 2000);
+  };
+
+  const handleCopyMobile = () => {
+    if(owner?.mobile) navigator.clipboard.writeText(owner.mobile);
+    setMobileCopied(true);
+    setTimeout(() => {
+      setMobileCopied(false);
+      setShowMobileMenu(false);
+    }, 2000);
+  };
+
   return (
     <section className="relative min-h-screen flex flex-col justify-center px-8 md:px-24 overflow-hidden pt-32 lg:pt-24" id="home">
       
@@ -33,7 +86,7 @@ export default function Hero({ owner, resumeUrl }: HeroProps) {
           </h1>
           
           <h2 className="font-body text-xl md:text-2xl text-on-surface font-semibold mb-8 max-w-xl leading-relaxed relative z-20">
-            Full-Stack Software Engineer building high-performance React applications and robust Node.js microservices.
+            {heroSubtitle || "Full-Stack Software Engineer building high-performance React applications and robust Node.js microservices."}
           </h2>
 
           <div className="flex flex-col gap-6 mb-10 relative z-20">
@@ -58,22 +111,127 @@ export default function Hero({ owner, resumeUrl }: HeroProps) {
               )}
             </div>
 
-            {/* Social Links */}
-            <div className="flex items-center gap-4">
-              {owner.github && (
-                <a href={owner.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors text-xl" title="GitHub">
-                  <i className="devicon-github-original"></i>
+            {/* Quick Info Links (Interactive Footer Style) */}
+            <div className="flex flex-wrap gap-4 sm:gap-5 md:gap-6 text-[11px] sm:text-xs font-label tracking-wider uppercase items-center relative z-20 mt-4">
+              {owner?.github && (
+                <a className="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" href={owner.github} target="_blank" rel="noopener noreferrer">
+                  <i className="devicon-github-original text-base"></i> GITHUB
                 </a>
               )}
-              {owner.linkedin && (
-                <a href={owner.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors text-xl" title="LinkedIn">
-                  <i className="devicon-linkedin-plain"></i>
+              {owner?.linkedin && (
+                <a className="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" href={owner.linkedin} target="_blank" rel="noopener noreferrer">
+                  <i className="devicon-linkedin-plain text-base"></i> LINKEDIN
                 </a>
               )}
-              {owner.email && (
-                <a href={`mailto:${owner.email}`} className="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors text-xl" title="Email">
-                  <span className="material-symbols-outlined text-xl">mail</span>
-                </a>
+
+              {/* Resume Dropdown Container */}
+              <div className="relative" ref={menuRef}>
+                <button
+                  onClick={() => setShowResumeMenu(!showResumeMenu)}
+                  className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showResumeMenu ? 'text-primary' : 'text-on-surface-variant hover:text-primary'}`}
+                >
+                  <span className="material-symbols-outlined text-base">article</span> RESUME
+                </button>
+
+                {/* Popup Menu */}
+                {showResumeMenu && (
+                  <div className="absolute top-full mt-2 left-0 bg-surface-container-high border border-outline/20 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[160px] transform transition-all z-50">
+                    <a
+                      href={resumeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-4 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors flex items-center gap-3 text-xs font-label uppercase tracking-wider border-b border-outline/10"
+                      onClick={() => setShowResumeMenu(false)}
+                    >
+                      <span className="material-symbols-outlined text-[16px]">visibility</span> View
+                    </a>
+                    <a
+                      href={getDownloadUrl(resumeUrl)}
+                      download="Vivek_Yadav_Resume.pdf"
+                      className="px-5 py-4 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors flex items-center gap-3 text-xs font-label uppercase tracking-wider"
+                      onClick={() => setShowResumeMenu(false)}
+                    >
+                      <span className="material-symbols-outlined text-[16px]">download</span> Download
+                    </a>
+                  </div>
+                )}
+              </div>
+
+              {/* Email Dropdown Container */}
+              <div className="relative" ref={emailMenuRef}>
+                <button
+                  onClick={() => {
+                    setShowEmailMenu(!showEmailMenu);
+                    setShowResumeMenu(false);
+                    setShowMobileMenu(false);
+                  }}
+                  className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showEmailMenu ? 'text-primary' : 'text-on-surface-variant hover:text-primary'}`}
+                >
+                  <span className="material-symbols-outlined text-base">mail</span> EMAIL
+                </button>
+
+                {/* Email Popup Menu */}
+                {showEmailMenu && (
+                  <div className="absolute top-full mt-2 left-0 bg-surface-container-high border border-outline/20 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[220px] transform transition-all z-50">
+                    <div className="px-5 py-4 border-b border-outline/10 flex items-center justify-center bg-surface-container-highest">
+                      <span className="text-on-surface text-sm font-mono tracking-normal normal-case">
+                        {owner?.email}
+                      </span>
+                    </div>
+                    <button
+                      onClick={handleCopyEmail}
+                      className="px-5 py-4 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">
+                        {copied ? 'check' : 'content_copy'}
+                      </span>
+                      {copied ? 'COPIED!' : 'COPY EMAIL'}
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Mobile Dropdown Container */}
+              {owner?.mobile && (
+                <div className="relative" ref={mobileMenuRef}>
+                  <button
+                    onClick={() => {
+                      setShowMobileMenu(!showMobileMenu);
+                      setShowEmailMenu(false);
+                      setShowResumeMenu(false);
+                    }}
+                    className={`transition-colors flex items-center gap-2 uppercase tracking-widest font-label text-sm ${showMobileMenu ? 'text-primary' : 'text-on-surface-variant hover:text-primary'}`}
+                  >
+                    <span className="material-symbols-outlined text-base">phone_iphone</span> MOBILE
+                  </button>
+
+                  {/* Mobile Popup Menu */}
+                  {showMobileMenu && (
+                    <div className="absolute top-full mt-2 left-0 bg-surface-container-high border border-outline/20 rounded-lg shadow-2xl overflow-hidden flex flex-col min-w-[220px] transform transition-all z-50">
+                      <div className="px-5 py-4 border-b border-outline/10 flex items-center justify-center bg-surface-container-highest">
+                        <span className="text-on-surface text-sm font-mono tracking-normal normal-case whitespace-nowrap">
+                          {owner?.mobile}
+                        </span>
+                      </div>
+                      <button
+                        onClick={handleCopyMobile}
+                        className="px-5 py-4 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">
+                          {mobileCopied ? 'check' : 'content_copy'}
+                        </span>
+                        {mobileCopied ? 'COPIED!' : 'COPY NUMBER'}
+                      </button>
+                      <a
+                        href={`tel:${owner?.mobile.replace(/\s/g, '')}`}
+                        className="px-5 py-4 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-3 text-xs font-label uppercase tracking-wider w-full border-t border-outline/10"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">call</span>
+                        CALL NOW
+                      </a>
+                    </div>
+                  )}
+                </div>
               )}
             </div>
           </div>
@@ -84,14 +242,16 @@ export default function Hero({ owner, resumeUrl }: HeroProps) {
               <div className="w-3 h-3 bg-red-500 rounded-full"></div>
               <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
               <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              <span className="ml-4 font-label text-[10px] text-on-surface-variant tracking-widest uppercase">system_operator@{owner.name.toLowerCase().replace(' ', '')}:~$ status --active</span>
+              <span className="ml-4 font-label text-[10px] text-on-surface-variant tracking-widest uppercase">system_operator@{owner.name.toLowerCase().replace(' ', '')}:~$ whoami --verbose</span>
             </div>
             <div className="font-label text-secondary leading-relaxed tracking-wide">
-              <span className="text-primary">&gt;</span> status: Open to full-time roles
+              <span className="text-primary">&gt;</span> Identity: {owner.name}, Full-Stack Developer
               <br />
-              <span className="text-primary">&gt;</span> core_stack: [TypeScript, Next.js, Node.js, AWS]
+              <span className="text-primary">&gt;</span> Mission: {whoamiMission || "Crafting scalable, high-performance web applications that solve complex problems."}
               <br />
-              <span className="text-primary">&gt;</span> latest_commit: &quot;feat(admin): sync custom tech stacks&quot;
+              <span className="text-primary">&gt;</span> Philosophy: {whoamiPhilosophy || "Code should be clean, architectures robust, and user experiences seamless."}
+              <br />
+              <span className="text-primary">&gt;</span> Status: {whoamiStatus || "Open to creating the next big thing."}
               <br />
               <span className="animate-cursor-blink">_</span>
             </div>

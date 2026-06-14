@@ -282,6 +282,14 @@ export interface ISiteConfig {
   terminalBootLines?: string[];
   /** Custom welcome message lines for the AI Assistant widget */
   terminalWelcomeMessage?: string[];
+  /** Dynamic subtitle for the Hero section */
+  heroSubtitle?: string;
+  /** Dynamic mission statement for the Hero whoami terminal */
+  whoamiMission?: string;
+  /** Dynamic philosophy statement for the Hero whoami terminal */
+  whoamiPhilosophy?: string;
+  /** Dynamic status statement for the Hero whoami terminal */
+  whoamiStatus?: string;
 }
 
 /** Full site-config document (singleton — only one doc exists). */

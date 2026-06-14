@@ -183,6 +183,22 @@ const SiteConfigSchema = new Schema<SiteConfigDocument>(
       type: [String],
       default: [],
     },
+    heroSubtitle: {
+      type: String,
+      default: "Full-Stack Software Engineer building high-performance React applications and robust Node.js microservices.",
+    },
+    whoamiMission: {
+      type: String,
+      default: "Crafting scalable, high-performance web applications that solve complex problems.",
+    },
+    whoamiPhilosophy: {
+      type: String,
+      default: "Code should be clean, architectures robust, and user experiences seamless.",
+    },
+    whoamiStatus: {
+      type: String,
+      default: "Open to creating the next big thing.",
+    },
   },
   {
     timestamps: true,

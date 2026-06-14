@@ -86,12 +86,12 @@ export default function Footer({ owner, resumeUrl }: any) {
           <div className="flex flex-wrap lg:flex-nowrap gap-4 sm:gap-5 md:gap-6 text-[11px] sm:text-xs xl:text-sm font-label tracking-wider xl:tracking-widest uppercase items-center relative z-20">
             {owner?.github && (
               <a className="text-stone-600 dark:text-stone-400 hover:text-primary transition-colors flex items-center gap-2" href={owner.github} target="_blank" rel="noopener noreferrer">
-                <span className="material-symbols-outlined text-base">code</span> GITHUB
+                <i className="devicon-github-original text-base"></i> GITHUB
               </a>
             )}
             {owner?.linkedin && (
               <a className="text-stone-600 dark:text-stone-400 hover:text-primary transition-colors flex items-center gap-2" href={owner.linkedin} target="_blank" rel="noopener noreferrer">
-                <span className="material-symbols-outlined text-base">person_add</span> LINKEDIN
+                <i className="devicon-linkedin-plain text-base"></i> LINKEDIN
               </a>
             )}
 

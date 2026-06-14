@@ -66,7 +66,11 @@ export default async function Home() {
         "  Hi! I'm Vivek's AI Assistant.",
         "  I can answer any questions about his experience, projects, or skills.",
         "  Click a suggestion below or type a question!"
-      ]
+      ],
+      heroSubtitle: "Full-Stack Software Engineer building high-performance React applications and robust Node.js microservices.",
+      whoamiMission: "Crafting scalable, high-performance web applications that solve complex problems.",
+      whoamiPhilosophy: "Code should be clean, architectures robust, and user experiences seamless.",
+      whoamiStatus: "Open to creating the next big thing."
     } as any;
   }
 
@@ -95,7 +99,14 @@ export default async function Home() {
     <div className="min-h-screen bg-background text-on-surface">
       <Navbar navLinks={dynamicNavLinks} resumeUrl={siteConfig.resumeUrl} />
       <main>
-        <Hero owner={siteConfig.owner} resumeUrl={siteConfig.resumeUrl} />
+        <Hero 
+          owner={siteConfig.owner} 
+          resumeUrl={siteConfig.resumeUrl}
+          heroSubtitle={siteConfig.heroSubtitle}
+          whoamiMission={siteConfig.whoamiMission}
+          whoamiPhilosophy={siteConfig.whoamiPhilosophy}
+          whoamiStatus={siteConfig.whoamiStatus}
+        />
         <Stack techStacks={activeTechStacks} />
         {siteConfig.showExperience !== false && <ExperienceSection experiences={activeExperiences} />}
         {siteConfig.showEducation !== false && <EducationSection educationList={activeEducation} />}

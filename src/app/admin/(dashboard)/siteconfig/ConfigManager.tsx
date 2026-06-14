@@ -201,6 +201,31 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
           </div>
         </section>
 
+        {/* Hero Profile Config Node */}
+        <section className="lg:col-span-2 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative mt-12 mb-4">
+          <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-[var(--color-admin-blue)] text-black border-4 border-[var(--color-admin-border)] px-6 py-1 admin-heading-md whitespace-nowrap z-10 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            HERO IDENTITY DATA
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+            <div className="md:col-span-2">
+              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Hero Subtitle</label>
+              <textarea className="w-full h-20 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" placeholder="Full-Stack Software Engineer..." value={formData.heroSubtitle || ""} onChange={e => setFormData({ ...formData, heroSubtitle: e.target.value })}></textarea>
+            </div>
+            <div>
+              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">WhoAmI Mission</label>
+              <textarea className="w-full h-24 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" placeholder="Crafting scalable..." value={formData.whoamiMission || ""} onChange={e => setFormData({ ...formData, whoamiMission: e.target.value })}></textarea>
+            </div>
+            <div>
+              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">WhoAmI Philosophy</label>
+              <textarea className="w-full h-24 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" placeholder="Code should be clean..." value={formData.whoamiPhilosophy || ""} onChange={e => setFormData({ ...formData, whoamiPhilosophy: e.target.value })}></textarea>
+            </div>
+            <div className="md:col-span-2">
+              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">WhoAmI Status</label>
+              <input className="w-full bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-3 admin-body-lg focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" type="text" placeholder="Open to creating..." value={formData.whoamiStatus || ""} onChange={e => setFormData({ ...formData, whoamiStatus: e.target.value })} />
+            </div>
+          </div>
+        </section>
+
         {/* Neural Core Config Node */}
         <section className="lg:col-span-2 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative mt-12 mb-8">
           <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-6 py-1 admin-heading-md whitespace-nowrap z-10 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
