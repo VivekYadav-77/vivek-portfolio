@@ -46,7 +46,7 @@ export default function AdminLogin() {
       <img
         src="/images/admin/digital-tree.png"
         alt=""
-        className="absolute bottom-0 right-0 w-[60%] max-w-[700px] object-contain translate-y-12 translate-x-12 opacity-80 z-0 tree-draw-effect pointer-events-none"
+        className="absolute bottom-0 right-0 w-[60%] max-w-[700px] object-contain translate-y-12 translate-x-12 opacity-80 z-0 tree-draw-effect pointer-events-none hidden sm:block"
       />
 
       {/* Floating sticker label */}
