@@ -18,6 +18,7 @@ export default function Hero({ owner, resumeUrl, heroSubtitle, whoamiMission, wh
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [copied, setCopied] = useState(false);
   const [mobileCopied, setMobileCopied] = useState(false);
+  const [isImageActive, setIsImageActive] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const emailMenuRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -268,16 +269,23 @@ export default function Hero({ owner, resumeUrl, heroSubtitle, whoamiMission, wh
           <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-primary/40 opacity-70"></div>
 
           {/* Main Image Wrapper */}
-          <div className="relative w-full h-full overflow-hidden bg-black/50 shadow-2xl group border border-primary/10">
+          <div 
+            className="relative w-full h-full overflow-hidden bg-black/50 shadow-2xl group border border-primary/10 cursor-pointer"
+            onClick={() => setIsImageActive(!isImageActive)}
+          >
             
             <img
               src={owner.avatarUrl || "/images/VYimage.jpeg"} 
               alt={owner.name}
-              className="w-full h-full object-cover object-top grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 ease-out"
+              className={`w-full h-full object-cover object-top transition-all duration-700 ease-out ${
+                isImageActive ? 'grayscale-0 opacity-100' : 'grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100'
+              }`}
             />
 
             {/* Texture Overlays */}
-            <div className="absolute inset-0 z-10 mix-blend-overlay opacity-40 pointer-events-none transition-opacity duration-700 group-hover:opacity-10">
+            <div className={`absolute inset-0 z-10 mix-blend-overlay pointer-events-none transition-opacity duration-700 ${
+              isImageActive ? 'opacity-10' : 'opacity-40 group-hover:opacity-10'
+            }`}>
               <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
             </div>
 

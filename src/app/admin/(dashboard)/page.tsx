@@ -98,10 +98,10 @@ export default async function AdminDashboard() {
       
       {/* ── Header Hero Section ────────────────────────────── */}
       <section className="mb-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--spacing-admin-gutter)]">
+        <div className="grid grid-cols-1 gap-[var(--spacing-admin-gutter)]">
           
-          {/* Left: Title & Command Center Metrics */}
-          <div className="lg:col-span-8 flex flex-col gap-8">
+          {/* Title & Command Center Metrics */}
+          <div className="flex flex-col gap-8">
             <div>
               <h2 className="font-display-lg text-[clamp(3rem,8vw,5rem)] leading-none uppercase glitch-hover mb-4">
                 <ScrambleText text="System Overview" />
@@ -113,81 +113,28 @@ export default async function AdminDashboard() {
             </div>
 
             {/* Command Center Dashboard Architecture */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="admin-card p-4 relative overflow-hidden group">
-                <div className="absolute top-0 left-0 w-full h-1 bg-[var(--color-admin-pink)]"></div>
-                <div className="flex justify-between items-center mb-4">
-                  <span className="admin-label-bold text-xs uppercase opacity-60">System Load</span>
-                  <span className="material-symbols-outlined text-[var(--color-admin-pink)]">bolt</span>
-                </div>
-                <div className="text-4xl admin-heading-md mb-2">42.8%</div>
-                <div className="h-4 w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] overflow-hidden">
-                  <div className="h-full bg-[var(--color-admin-pink)] w-[42.8%] animate-[pulse-slow_2s_infinite]"></div>
-                </div>
-              </div>
-
-              <div className="admin-card p-4 relative overflow-hidden group">
-                <div className="absolute top-0 left-0 w-full h-1 bg-[var(--color-admin-mint)]"></div>
-                <div className="flex justify-between items-center mb-4">
-                  <span className="admin-label-bold text-xs uppercase opacity-60">Uptime</span>
-                  <span className="material-symbols-outlined text-[var(--color-admin-mint)]">check_circle</span>
-                </div>
-                <div className="text-4xl admin-heading-md mb-2">99.9%</div>
-                <div className="h-4 w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] overflow-hidden">
-                  <div className="h-full bg-[var(--color-admin-mint)] w-[99.9%]"></div>
-                </div>
-              </div>
-
-              <div className="admin-card p-4 relative overflow-hidden group">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="admin-card p-6 relative overflow-hidden group">
                 <div className="absolute top-0 left-0 w-full h-1 bg-[var(--color-admin-yellow)]"></div>
                 <div className="flex justify-between items-center mb-4">
-                  <span className="admin-label-bold text-xs uppercase opacity-60">Total Entries</span>
+                  <span className="admin-label-bold text-sm uppercase opacity-60">Total Portfolio Entries</span>
                   <span className="material-symbols-outlined text-[var(--color-admin-yellow)]">hub</span>
                 </div>
-                <div className="text-4xl admin-heading-md mb-2">{totalNodes}</div>
-                <div className="flex gap-1 mt-2">
+                <div className="text-5xl admin-heading-md mb-2">{totalNodes}</div>
+                <div className="flex gap-1 mt-4">
                   <div className="w-full h-2 bg-[var(--color-admin-border)]"></div>
                   <div className="w-full h-2 bg-[var(--color-admin-border)]"></div>
                   <div className="w-full h-2 bg-[var(--color-admin-border)] opacity-20"></div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          {/* Right: Quick Specs */}
-          <div className="lg:col-span-4 flex">
-            <div className="admin-border bg-[var(--color-admin-primary-container)] p-6 neo-shadow relative w-full flex flex-col text-[#000]">
-              <div className="tape-accent -top-3 -right-2 rotate-12 bg-black/10 border-black/20"></div>
-              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-black flex items-center justify-center -rotate-6 text-white font-bold text-xs p-2 text-center border-2 border-white z-10">
-                SYSTEM<br/>STABLE
-              </div>
-              
-              <h3 className="admin-heading-md uppercase mb-4 border-b-2 border-black pb-2 flex items-center gap-2">
-                <span className="material-symbols-outlined">settings_system_daydream</span>
-                System Specs
-              </h3>
-              
-              <div className="space-y-4 admin-body-md flex-grow">
-                <div className="flex justify-between border-b border-black/20 pb-1">
-                  <span className="font-bold uppercase">Total Models</span>
-                  <span>6</span>
+              {/* Public Site Link */}
+              <div className="admin-border bg-[var(--color-admin-primary-container)] p-6 neo-shadow relative flex flex-col justify-center items-center">
+                <div className="tape-accent -top-3 -right-2 rotate-12 bg-black/10 border-black/20"></div>
+                <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-black flex items-center justify-center -rotate-6 text-white font-bold text-xs p-2 text-center border-2 border-white z-10">
+                  SYSTEM<br/>STABLE
                 </div>
-                <div className="flex justify-between border-b border-black/20 pb-1">
-                  <span className="font-bold uppercase">Main Core</span>
-                  <span>Next.js/React</span>
-                </div>
-                <div className="flex justify-between border-b border-black/20 pb-1">
-                  <span className="font-bold uppercase">Database</span>
-                  <span>MongoDB</span>
-                </div>
-                <div className="flex justify-between border-b border-black/20 pb-1">
-                  <span className="font-bold uppercase">Auth Layer</span>
-                  <span>JWT/Cookies</span>
-                </div>
-              </div>
-              
-              <div className="mt-6 pt-4">
-                <a href="/" target="_blank" className="block text-center w-full bg-black text-[var(--color-admin-mint)] py-3 admin-heading-md uppercase hover:bg-[var(--color-admin-pink)] transition-colors btn-hard-push border-2 border-black neo-shadow-sm">
+                <a href="/" target="_blank" className="block text-center w-full bg-black text-[var(--color-admin-mint)] py-4 admin-heading-md uppercase hover:bg-[var(--color-admin-pink)] transition-colors btn-hard-push border-2 border-black neo-shadow-sm">
                   VIEW_PUBLIC_SITE
                 </a>
               </div>

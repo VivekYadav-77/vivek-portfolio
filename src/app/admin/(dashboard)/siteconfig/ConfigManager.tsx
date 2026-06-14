@@ -57,44 +57,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
         <p className="admin-body-lg mt-4 text-[var(--color-admin-muted)] max-w-2xl">Manage global portfolio parameters and AI context to ensure the site interface remains optimized.</p>
       </div>
 
-      {/* Top Metrics Bar (Mock Data for immersion) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:bg-[var(--color-admin-mint)] hover:text-black transition-colors group">
-          <div className="flex justify-between items-start mb-4">
-            <span className="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform">sensors</span>
-            <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-2 py-1 text-xs admin-label-bold uppercase">LIVE</span>
-          </div>
-          <h4 className="admin-label-bold text-sm uppercase mb-1">System Uptime</h4>
-          <p className="admin-heading-md group-hover:scale-110 transition-transform origin-left">99.982%</p>
-          <div className="mt-4 h-2 bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)]">
-            <div className="h-full bg-[var(--color-admin-text)] w-[99%] group-hover:bg-black transition-colors"></div>
-          </div>
-        </div>
-        <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:bg-[var(--color-admin-yellow)] hover:text-black transition-colors group">
-          <div className="flex justify-between items-start mb-4">
-            <span className="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform">sync_saved_locally</span>
-            <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-2 py-1 text-xs admin-label-bold uppercase">STABLE</span>
-          </div>
-          <h4 className="admin-label-bold text-sm uppercase mb-1">System Status</h4>
-          <p className="admin-heading-md group-hover:scale-110 transition-transform origin-left">ACTIVE</p>
-          <div className="mt-4 flex gap-1 group-hover:[&>div]:bg-black">
-            <div className="h-4 w-1 bg-[var(--color-admin-text)] animate-bounce" style={{ animationDelay: '-0.1s' }}></div>
-            <div className="h-4 w-1 bg-[var(--color-admin-text)] animate-bounce" style={{ animationDelay: '-0.3s' }}></div>
-            <div className="h-4 w-1 bg-[var(--color-admin-text)] animate-bounce" style={{ animationDelay: '-0.5s' }}></div>
-          </div>
-        </div>
-        <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:bg-[var(--color-admin-pink)] hover:text-white transition-colors group">
-          <div className="flex justify-between items-start mb-4">
-            <span className="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform">memory</span>
-            <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-2 py-1 text-xs admin-label-bold uppercase">LOAD_HIGH</span>
-          </div>
-          <h4 className="admin-label-bold text-sm uppercase mb-1">Cache Usage</h4>
-          <p className="admin-heading-md group-hover:scale-110 transition-transform origin-left">14.2 TB / 20 TB</p>
-          <div className="mt-4 h-2 bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)]">
-            <div className="h-full bg-[var(--color-admin-text)] w-[71%] group-hover:bg-white transition-colors"></div>
-          </div>
-        </div>
-      </div>
+
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 mb-20">
         {/* Identity Node */}

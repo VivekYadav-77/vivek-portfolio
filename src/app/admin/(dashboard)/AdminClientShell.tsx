@@ -105,20 +105,9 @@ export default function AdminClientShell({
           })}
         </nav>
 
-        {/* Decorative Hanging Frames */}
-        <div className="flex gap-4 pointer-events-none mt-2 mb-2 justify-center">
-          <div className="w-8 h-10 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] sway-animation" style={{ animationDelay: "-0.7s", animationDuration: "3s" }}></div>
-          <div className="w-10 h-8 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-pink)] sway-animation" style={{ animationDelay: "-1.5s", animationDuration: "3.5s" }}></div>
-          <div className="w-6 h-6 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-yellow)] sway-animation" style={{ animationDelay: "-2.2s", animationDuration: "2.8s" }}></div>
-        </div>
-
         {/* Bottom Section */}
         <div className="mt-auto border-t-2 border-[var(--color-admin-border)] pt-4 space-y-3 animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]" style={{ animationDelay: "0.5s", opacity: 0 }}>
-          <div className="flex items-center justify-between">
-            <a href="https://github.com/VivekYadav-77" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 admin-body-md text-xs hover:underline">
-              <span className="material-symbols-outlined text-[18px]">menu_book</span>
-              Docs
-            </a>
+          <div className="flex items-center justify-end">
             <div className="flex gap-2">
               <ColorThemeToggle direction="up" />
               <ThemeToggle />
