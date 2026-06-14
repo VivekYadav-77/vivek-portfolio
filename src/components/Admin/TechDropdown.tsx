@@ -26,10 +26,10 @@ export const CATEGORY_TO_DEVICONS: Record<string, { icon: string, label: string 
     { icon: "rocket_launch", label: "SvelteKit" },
     { icon: "devicon-solidjs-plain", label: "SolidJS" },
     { icon: "devicon-astro-plain", label: "Astro" },
-    { icon: "rocket_launch", label: "Remix" },
-    { icon: "rocket_launch", label: "Qwik" },
-    { icon: "rocket_launch", label: "HTMX" },
-    { icon: "rocket_launch", label: "Alpine.js" },
+    { icon: "devicon-remix-original", label: "Remix" },
+    { icon: "devicon-qwik-plain", label: "Qwik" },
+    { icon: "devicon-htmx-plain", label: "HTMX" },
+    { icon: "devicon-alpinejs-original", label: "Alpine.js" },
     { icon: "palette", label: "Shadcn UI" },
     { icon: "palette", label: "Radix UI" },
     { icon: "palette", label: "Framer Motion" },
@@ -50,9 +50,9 @@ export const CATEGORY_TO_DEVICONS: Record<string, { icon: string, label: string 
     { icon: "devicon-uikit-plain", label: "UIkit" },
     { icon: "devicon-jquery-plain", label: "jQuery" },
     { icon: "devicon-redux-original", label: "Redux" },
-    { icon: "database", label: "Zustand" },
+    { icon: "devicon-zustand-plain", label: "Zustand" },
     { icon: "devicon-webpack-plain", label: "Webpack" },
-    { icon: "rocket_launch", label: "Turbopack" },
+    { icon: "devicon-turbo-original", label: "Turbopack" },
     { icon: "devicon-babel-plain", label: "Babel" },
     { icon: "devicon-vite-original", label: "Vite" },
     { icon: "devicon-threejs-original", label: "Three.js" },
@@ -72,13 +72,13 @@ export const CATEGORY_TO_DEVICONS: Record<string, { icon: string, label: string 
   "Backend / API": [
     { icon: "devicon-nodejs-plain", label: "Node.js" },
     { icon: "devicon-bun-plain", label: "Bun" },
-    { icon: "devicon-denojs-plain", label: "Deno" },
-    { icon: "api", label: "tRPC" },
+    { icon: "devicon-denojs-original", label: "Deno" },
+    { icon: "devicon-trpc-plain", label: "tRPC" },
     { icon: "api", label: "Hono" },
     { icon: "devicon-fastify-plain", label: "Fastify" },
     { icon: "api", label: "Koa" },
     { icon: "devicon-express-original", label: "Express" },
-    { icon: "devicon-nestjs-plain", label: "NestJS" },
+    { icon: "devicon-nestjs-original", label: "NestJS" },
     { icon: "devicon-django-plain", label: "Django" },
     { icon: "devicon-flask-original", label: "Flask" },
     { icon: "devicon-fastapi-plain", label: "FastAPI" },
@@ -88,6 +88,13 @@ export const CATEGORY_TO_DEVICONS: Record<string, { icon: string, label: string 
     { icon: "devicon-dot-net-plain", label: ".NET" },
     { icon: "devicon-dotnetcore-plain", label: ".NET Core" },
     { icon: "devicon-graphql-plain", label: "GraphQL" },
+    { icon: "api", label: "REST API" },
+    { icon: "devicon-grpc-plain", label: "gRPC" },
+    { icon: "api", label: "SOAP" },
+    { icon: "api", label: "WebSockets" },
+    { icon: "api", label: "WebRTC" },
+    { icon: "devicon-openapi-original", label: "OpenAPI / Swagger" },
+    { icon: "api", label: "Webhooks" },
     { icon: "api", label: "Apollo" },
     { icon: "devicon-socketio-original", label: "Socket.io" },
     { icon: "devicon-php-plain", label: "PHP Backend" },
@@ -129,7 +136,7 @@ export const CATEGORY_TO_DEVICONS: Record<string, { icon: string, label: string 
     { icon: "devicon-mariadb-plain", label: "MariaDB" },
     { icon: "devicon-cockroachdb-plain", label: "CockroachDB" },
     { icon: "devicon-influxdb-original", label: "InfluxDB" },
-    { icon: "devicon-appwrite-plain", label: "Appwrite" },
+    { icon: "devicon-appwrite-original", label: "Appwrite" },
     { icon: "devicon-amazonwebservices-plain-wordmark", label: "DynamoDB (AWS)" },
   ],
   "DevOps / Infra": [
@@ -291,32 +298,72 @@ export const ALL_DEVICONS = Array.from(
   ).values()
 ).sort((a, b) => a.label.localeCompare(b.label));
 
-export function CustomDropdown({ options, value, onChange, placeholder }: { options: {icon: string, label: string}[], value: string, onChange: (v: string) => void, placeholder: string }) {
+export function CustomDropdown({ options, value, activeIcon, onChange, placeholder }: { options: {icon: string, label: string}[], value: string, activeIcon?: string, onChange: (v: string, customIcon?: string) => void, placeholder: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const isPreset = !value || options.some(o => o.label === value);
+  const isPreset = !value || options.some(o => o.label.toLowerCase() === value.toLowerCase());
   const [isCustom, setIsCustom] = useState(!isPreset);
-  const selectedOption = options.find(o => o.label === value);
-  const renderIcon = selectedOption ? selectedOption.icon : (isPreset ? "" : value);
+  const selectedOption = options.find(o => o.label.toLowerCase() === value.toLowerCase());
+  const renderIcon = selectedOption ? selectedOption.icon : (activeIcon || "");
+
+  const [localCustomName, setLocalCustomName] = useState(value && !isPreset ? value : "");
+  const [localCustomIcon, setLocalCustomIcon] = useState(activeIcon && !isPreset ? activeIcon : "");
 
   if (isCustom) {
     return (
-      <div className="flex gap-2 w-full">
-         <input 
-           className="admin-input neo-shadow-xs flex-1 w-full"
-           value={value}
-           onChange={e => onChange(e.target.value)}
-           placeholder="Type custom class or URL..."
-           autoFocus
-         />
-         <button 
-           type="button" 
-           onClick={() => { setIsCustom(false); onChange(""); }}
-           className="bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] border-2 border-[var(--color-admin-border)] w-12 flex items-center justify-center hover:bg-[var(--color-admin-pink)] transition-colors"
-           title="Cancel Custom Input"
-         >
-           <span className="material-symbols-outlined">close</span>
-         </button>
+      <div className="flex flex-col gap-3 w-full p-3 border-4 border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] neo-shadow-xs relative z-10">
+        <div>
+           <label className="block text-xs font-bold mb-1 opacity-80 uppercase tracking-wider">Tech Name</label>
+           <input 
+             className="admin-input flex-1 w-full text-sm"
+             value={localCustomName}
+             onChange={e => setLocalCustomName(e.target.value)}
+             placeholder="e.g. My Framework"
+             autoFocus
+           />
+        </div>
+        <div>
+           <label className="block text-xs font-bold mb-1 opacity-80 uppercase tracking-wider flex justify-between items-center">
+             <span>Icon Class (Optional)</span>
+             {localCustomIcon && (
+                <span className="flex items-center gap-1 bg-black/10 dark:bg-white/10 px-1 py-0.5 rounded text-[10px]">
+                  Preview: 
+                  {localCustomIcon.startsWith("devicon-") && <i className={`${localCustomIcon} colored text-sm`}></i>}
+                  {!localCustomIcon.startsWith("devicon-") && !localCustomIcon.includes(" ") && !localCustomIcon.includes("/") && <span className="material-symbols-outlined text-sm">{localCustomIcon}</span>}
+                </span>
+             )}
+           </label>
+           <input 
+             className="admin-input flex-1 w-full text-sm"
+             value={localCustomIcon}
+             onChange={e => setLocalCustomIcon(e.target.value)}
+             placeholder="e.g. devicon-react-original OR api"
+           />
+           <div className="text-[10px] opacity-70 mt-1 space-x-2">
+             <span>Need icons?</span>
+             <a href="https://devicon.dev/" target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--color-admin-pink)]">Devicon</a>
+             <span>|</span>
+             <a href="https://fonts.google.com/icons?icon.style=Outlined" target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--color-admin-pink)]">Material Symbols</a>
+           </div>
+        </div>
+
+        <div className="flex justify-end gap-2 mt-1">
+           <button 
+             type="button" 
+             onClick={() => { setIsCustom(false); onChange(""); }}
+             className="px-3 py-1 bg-transparent border-2 border-[var(--color-admin-border)] hover:bg-black/10 dark:hover:bg-white/10 transition-colors text-sm font-bold"
+           >
+             Cancel
+           </button>
+           <button 
+             type="button" 
+             onClick={() => { setIsCustom(false); onChange(localCustomName, localCustomIcon); }}
+             className="px-3 py-1 bg-[var(--color-admin-blue)] text-black border-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-pink)] transition-colors text-sm font-bold"
+             disabled={!localCustomName.trim()}
+           >
+             Add Custom
+           </button>
+        </div>
       </div>
     );
   }
@@ -335,7 +382,7 @@ export function CustomDropdown({ options, value, onChange, placeholder }: { opti
          <span className="truncate opacity-90 flex items-center gap-2 flex-1 min-w-0">
            {renderIcon && renderIcon.startsWith("devicon-") && <i className={`${renderIcon} colored text-xl shrink-0`}></i>}
            {renderIcon && !renderIcon.startsWith("devicon-") && !renderIcon.includes(" ") && !renderIcon.includes("/") && <span className="material-symbols-outlined text-xl shrink-0">{renderIcon}</span>}
-           <span className="truncate">{value ? options.find(o => o.label === value)?.label || value : placeholder}</span>
+           <span className="truncate">{value ? options.find(o => o.label.toLowerCase() === value.toLowerCase())?.label || value : placeholder}</span>
          </span>
          <span className="material-symbols-outlined shrink-0">{isOpen ? 'expand_less' : 'expand_more'}</span>
        </div>

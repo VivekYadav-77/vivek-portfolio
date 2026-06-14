@@ -196,16 +196,16 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                   </div>
                 )}
                 <div className="flex items-center gap-3">
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <CustomDropdown 
                       options={ALL_DEVICONS} 
                       value="" 
-                      onChange={(val) => {
+                      onChange={(val, customIcon) => {
                         if (!val) return;
-                        const option = ALL_DEVICONS.find(o => o.label === val);
+                        const option = ALL_DEVICONS.find(o => o.label.toLowerCase() === val.toLowerCase());
                         const newTag = { 
                           name: val, 
-                          icon: option ? option.icon : undefined 
+                          icon: customIcon !== undefined ? customIcon : (option ? option.icon : undefined)
                         };
                         setFormData({ ...formData, tags: [...(formData.tags || []), newTag] });
                       }} 

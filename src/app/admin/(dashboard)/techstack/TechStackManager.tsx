@@ -197,15 +197,16 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
               {itemsList.map((item, index) => (
                 <div key={index} className="flex flex-col lg:flex-row gap-3 items-start lg:items-center bg-[var(--color-admin-surface-container)] p-3 border-2 border-[var(--color-admin-border)]">
                   <span className="admin-label-bold opacity-50 px-2 mt-2 lg:mt-0">#{index + 1}</span>
-                  <div className="flex-1 flex w-full">
+                  <div className="flex-1 flex w-full min-w-0">
                     <CustomDropdown 
                       options={formData.category && CATEGORY_TO_DEVICONS[formData.category as string] ? CATEGORY_TO_DEVICONS[formData.category as string] : ALL_DEVICONS}
                       value={item.name || ""}
-                      onChange={(val) => {
+                      activeIcon={item.icon || ""}
+                      onChange={(val, customIcon) => {
                         const optionsList = formData.category && CATEGORY_TO_DEVICONS[formData.category as string] ? CATEGORY_TO_DEVICONS[formData.category as string] : ALL_DEVICONS;
-                        const option = optionsList.find(o => o.label === val);
+                        const option = optionsList.find(o => o.label.toLowerCase() === val.toLowerCase());
                         handleItemChange(index, "name", val);
-                        handleItemChange(index, "icon", option ? option.icon : "");
+                        handleItemChange(index, "icon", customIcon !== undefined ? customIcon : (option ? option.icon : ""));
                       }}
                       placeholder="Search or Type Technology..."
                     />
