@@ -97,7 +97,7 @@ export default function AdminClientShell({
       </aside>
 
       {/* ── Main Content Area ────────────────────────────────── */}
-      <div className="flex-1 w-full lg:ml-64 flex flex-col min-h-screen">
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen lg:ml-64">
         <header className="admin-topbar sticky top-0 z-30 flex justify-between items-center px-4 md:px-[var(--spacing-admin-margin-desktop)] h-16">
           <div className="flex items-center gap-4">
             {/* Hamburger Menu Button */}

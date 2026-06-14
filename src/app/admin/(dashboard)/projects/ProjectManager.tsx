@@ -352,7 +352,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                      </div>
                    </div>
                    
-                   <div className="flex flex-col sm:flex-row gap-2 mt-4">
+                   <div className="flex flex-row gap-2 mt-4">
                      <button onClick={() => handleEdit(project)} className="flex-1 border-2 border-black p-2 admin-label-bold uppercase hover:bg-black hover:text-white transition-colors text-xs text-center">EDIT ARCHIVE</button>
                      <button onClick={() => handleDelete(project._id)} className="bg-[var(--color-admin-surface)] border-2 border-black p-2 admin-label-bold uppercase hover:bg-[var(--color-admin-pink)] hover:text-white transition-colors text-xs text-center group" title="Delete Archive"><span className="material-symbols-outlined text-[16px] group-hover:scale-110 transition-transform block">delete</span></button>
                    </div>
