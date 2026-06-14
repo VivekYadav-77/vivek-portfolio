@@ -202,16 +202,16 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
       {/* Hero Section: Bionic Trophy Vault */}
       <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-8 z-10">
         <div className="lg:col-span-8 space-y-6">
-          <div className="flex justify-between items-start">
-            <h2 className="font-display-lg text-[48px] lg:text-[64px] uppercase leading-none tracking-tighter text-[var(--color-admin-text)]">
-              NEURAL<br/><span className="text-[var(--color-admin-pink)]">ACHIEVEMENTS</span>
+          <div className="flex flex-col md:flex-row justify-between items-start gap-6">
+            <h2 className="font-display-lg text-[40px] md:text-[48px] lg:text-[64px] uppercase leading-none tracking-tighter text-[var(--color-admin-text)] break-words w-full md:w-auto">
+              NEURAL<br/><span className="text-[var(--color-admin-pink)] break-all md:break-normal">ACHIEVEMENTS</span>
             </h2>
-            <div className="flex flex-col items-end gap-4 mt-4 md:mt-0">
+            <div className="flex flex-col items-start md:items-end gap-4 w-full md:w-auto">
               <button onClick={handleAdd} className="bg-[var(--color-admin-mint)] w-full sm:w-auto justify-center text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase flex items-center gap-2">
                 <span className="material-symbols-outlined">add</span> Decode New
               </button>
-              <label className="flex items-center gap-3 cursor-pointer group bg-[var(--color-admin-surface)] p-2 border-2 border-[var(--color-admin-border)] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all">
-                <input type="checkbox" className="w-5 h-5 border-2 border-[var(--color-admin-border)] checked:bg-[var(--color-admin-pink)] appearance-none relative checked:after:content-[''] checked:after:absolute checked:after:w-1.5 checked:after:h-3 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:left-[5px] checked:after:top-[-1px] bg-[var(--color-admin-surface-container)] cursor-pointer" checked={isSectionVisible} onChange={handleToggleSectionVisibility} />
+              <label className="flex items-center gap-3 cursor-pointer group bg-[var(--color-admin-surface)] p-2 border-2 border-[var(--color-admin-border)] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all w-full sm:w-auto">
+                <input type="checkbox" className="w-5 h-5 border-2 border-[var(--color-admin-border)] checked:bg-[var(--color-admin-pink)] appearance-none relative checked:after:content-[''] checked:after:absolute checked:after:w-1.5 checked:after:h-3 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:left-[5px] checked:after:top-[-1px] bg-[var(--color-admin-surface-container)] cursor-pointer shrink-0" checked={isSectionVisible} onChange={handleToggleSectionVisibility} />
                 <span className="admin-label-bold uppercase text-xs group-hover:text-[var(--color-admin-pink)] transition-colors">SHOW SECTION ON FRONTEND</span>
               </label>
             </div>
@@ -293,27 +293,6 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
         )}
       </section>
 
-      {/* Footer Section: System Connectivity */}
-      <footer className="relative mt-20 border-t-4 border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)] p-8 md:p-12 overflow-hidden min-h-[400px]">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 relative z-10">
-          <div className="md:w-1/2 space-y-4">
-            <h4 className="admin-heading-xl uppercase text-[var(--color-admin-text)]">SYSTEM_CONNECTIVITY</h4>
-            <p className="admin-body-lg text-[var(--color-admin-muted)]">
-              The digital roots are deep. Data flows from the ecosystem directly into your neural nodes, cementing each achievement as a permanent part of the CYBER-NATURE mesh.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 mt-6 flex-wrap">
-              <button className="bg-[var(--color-admin-pink)] w-full sm:w-auto px-6 py-3 text-white admin-label-bold border-4 border-[var(--color-admin-border)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">SYNC_CORE</button>
-              <button className="bg-[var(--color-admin-surface)] w-full sm:w-auto px-6 py-3 text-[var(--color-admin-text)] admin-label-bold border-4 border-[var(--color-admin-border)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">EXCHANGE_DATA</button>
-            </div>
-          </div>
-          <div className="md:w-1/2 flex justify-end relative">
-            <img alt="Digital Tree System" className="max-w-md border-4 border-[var(--color-admin-border)] shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] sticker-rotate-left bg-[var(--color-admin-surface)]" src="/images/admin/digital-tree.png" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-          </div>
-        </div>
-        <div className="absolute bottom-4 left-4 admin-heading-display text-[var(--color-admin-text)] opacity-10 pointer-events-none select-none">
-          ROOT_ACCESS_GRANTED
-        </div>
-      </footer>
     </div>
   );
 }
