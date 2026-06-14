@@ -6,6 +6,7 @@ import { IProjectDoc, IProject } from "@/types";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
 import { deleteCloudinaryAsset } from "@/components/Admin/cloudinary-utils";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
+import { ALL_DEVICONS, CustomDropdown } from "@/components/Admin/TechDropdown";
 
 export default function ProjectManager({ initialData }: { initialData: IProjectDoc[] }) {
   const { showAlert, showConfirm } = useAdminNotification();
@@ -16,14 +17,12 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
     color: "primary", githubUrl: "", liveUrl: "", imageUrl: "",
     offset: false, isVisible: true
   });
-  const [tagsText, setTagsText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
 
 
   const initializeNewProject = () => {
     setEditingId("new");
-    setTagsText("");
     setFormData({
       title: "", subtitle: "", description: "", tags: [],
       color: "primary", githubUrl: "", liveUrl: "", imageUrl: "",
@@ -33,7 +32,6 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
 
   const handleEdit = (project: IProjectDoc) => {
     setEditingId(project._id);
-    setTagsText(project.tags?.join(", ") || "");
     setFormData({ ...project });
     // scroll to top for easy editing
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -115,7 +113,6 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
 
       const finalData = {
         ...formData,
-        tags: tagsText.split(",").map(t => t.trim()).filter(Boolean)
       };
 
       const res = await fetch(url, {
@@ -174,8 +171,49 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="admin-label-bold uppercase text-xs">Tech Stack (Tags, comma separated)</label>
-              <input className="admin-input focus:border-[var(--color-admin-yellow)]" placeholder="REACT, THREEJS, EXPRESS..." value={tagsText} onChange={e => setTagsText(e.target.value)} />
+              <label className="admin-label-bold uppercase text-xs">Tech Stack (Tags)</label>
+              <div className="flex flex-col gap-3 p-4 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)]">
+                {formData.tags && formData.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mb-2">
+                    {formData.tags.map((tag, idx) => (
+                      <div key={idx} className="bg-[var(--color-admin-surface)] border-2 border-black px-3 py-1.5 flex items-center gap-2 group">
+                        {tag.icon && tag.icon.startsWith("devicon-") && <i className={`${tag.icon} colored text-lg`}></i>}
+                        {tag.icon && !tag.icon.startsWith("devicon-") && !tag.icon.includes(" ") && <span className="material-symbols-outlined text-lg">{tag.icon}</span>}
+                        <span className="admin-label-bold uppercase text-xs">{tag.name}</span>
+                        <button 
+                          type="button" 
+                          onClick={() => {
+                            const newTags = [...(formData.tags || [])];
+                            newTags.splice(idx, 1);
+                            setFormData({ ...formData, tags: newTags });
+                          }}
+                          className="ml-2 text-[var(--color-admin-muted)] hover:text-[var(--color-admin-error)]"
+                        >
+                          <span className="material-symbols-outlined text-[14px]">close</span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="flex items-center gap-3">
+                  <div className="flex-1">
+                    <CustomDropdown 
+                      options={ALL_DEVICONS} 
+                      value="" 
+                      onChange={(val) => {
+                        if (!val) return;
+                        const option = ALL_DEVICONS.find(o => o.label === val);
+                        const newTag = { 
+                          name: val, 
+                          icon: option ? option.icon : undefined 
+                        };
+                        setFormData({ ...formData, tags: [...(formData.tags || []), newTag] });
+                      }} 
+                      placeholder="Search and add technology..." 
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
@@ -306,8 +344,10 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                    
                    <div className="flex flex-wrap gap-2">
                      {project.tags?.slice(0, 4).map((tag, tIdx) => (
-                       <span key={tIdx} className={`bg-[var(--color-admin-surface)] border-2 border-black px-2 py-1 text-[10px] admin-label-bold uppercase cursor-default hover:bg-[var(--color-admin-mint)] transition-colors ${tIdx % 2 === 0 ? 'rotate-1' : '-rotate-1'}`}>
-                         #{tag}
+                       <span key={tIdx} className={`bg-[var(--color-admin-surface)] border-2 border-black px-2 py-1 text-[10px] flex items-center gap-1 admin-label-bold uppercase cursor-default hover:bg-[var(--color-admin-mint)] transition-colors ${tIdx % 2 === 0 ? 'rotate-1' : '-rotate-1'}`}>
+                         {tag.icon && tag.icon.startsWith("devicon-") && <i className={`${tag.icon} colored text-[12px]`}></i>}
+                         {tag.icon && !tag.icon.startsWith("devicon-") && !tag.icon.includes(" ") && <span className="material-symbols-outlined text-[12px]">{tag.icon}</span>}
+                         {tag.name}
                        </span>
                      ))}
                      {project.tags && project.tags.length > 4 && (

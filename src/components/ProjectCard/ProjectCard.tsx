@@ -99,9 +99,11 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           <p className="font-body text-sm text-on-surface/80 mb-6 leading-relaxed line-clamp-3 break-words flex-1">{description}</p>
           
           <div className="flex flex-wrap gap-2 mb-6">
-            {(tags || []).map(tag => (
-              <span key={tag} className={`px-2.5 py-1 ${theme.bg10} border ${theme.border20} ${theme.text} text-[11px] font-bold rounded-sm`}>
-                {tag}
+            {(tags || []).map((tag, idx) => (
+              <span key={idx} className={`px-2.5 py-1 ${theme.bg10} border ${theme.border20} ${theme.text} text-[11px] font-bold rounded-sm flex items-center gap-1.5`}>
+                {tag.icon && tag.icon.startsWith("devicon-") && <i className={`${tag.icon} colored text-[14px]`}></i>}
+                {tag.icon && !tag.icon.startsWith("devicon-") && !tag.icon.includes(" ") && <span className="material-symbols-outlined text-[14px]">{tag.icon}</span>}
+                {tag.name}
               </span>
             ))}
           </div>
@@ -179,9 +181,11 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                   Tech Stack
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {(tags || []).map(tag => (
-                    <span key={tag} className={`px-4 py-2 ${theme.bg10} border ${theme.border20} ${theme.text} text-xs uppercase font-bold rounded`}>
-                      {tag}
+                  {(tags || []).map((tag, idx) => (
+                    <span key={idx} className={`px-4 py-2 ${theme.bg10} border ${theme.border20} ${theme.text} text-xs uppercase font-bold rounded flex items-center gap-2`}>
+                      {tag.icon && tag.icon.startsWith("devicon-") && <i className={`${tag.icon} colored text-lg`}></i>}
+                      {tag.icon && !tag.icon.startsWith("devicon-") && !tag.icon.includes(" ") && <span className="material-symbols-outlined text-lg">{tag.icon}</span>}
+                      {tag.name}
                     </span>
                   ))}
                 </div>

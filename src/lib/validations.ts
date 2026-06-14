@@ -40,7 +40,12 @@ export const projectSchema = z.object({
     'Description must be 2000 characters or fewer'
   ),
   tags: z
-    .array(z.string().trim().min(1))
+    .array(
+      z.object({
+        name: z.string().trim().min(1, 'Tag name is required'),
+        icon: z.string().optional(),
+      })
+    )
     .min(1, 'At least one tag is required')
     .max(15, 'Maximum 15 tags allowed'),
   color: z.enum(['primary', 'secondary', 'tertiary', 'accent', 'gold', 'emerald', 'rose'], {

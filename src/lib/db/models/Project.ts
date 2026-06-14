@@ -33,10 +33,15 @@ const ProjectSchema = new Schema<ProjectDocument>(
       maxlength: [2000, 'Description cannot exceed 2000 characters'],
     },
     tags: {
-      type: [String],
+      type: [
+        {
+          name: { type: String, required: true },
+          icon: { type: String },
+        }
+      ],
       required: [true, 'At least one tag is required'],
       validate: {
-        validator: (v: string[]) => v.length > 0,
+        validator: (v: any[]) => v && v.length > 0,
         message: 'Tags array must contain at least one tag',
       },
     },

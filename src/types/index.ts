@@ -23,8 +23,8 @@ export interface IProject {
   subtitle: string;
   /** Full project description (supports multi-line) */
   description: string;
-  /** Technology tags, e.g. ["React", "Node.js"] */
-  tags: string[];
+  /** Technology tags, now supporting icons */
+  tags: { name: string; icon?: string }[];
 
   /** Theme colour for the project card */
   color: ProjectColor;

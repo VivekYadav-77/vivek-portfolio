@@ -247,26 +247,6 @@ export default function CertManager({ initialData }: { initialData: ICertificate
       
       {/* Metrics Row */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow flex flex-col justify-between">
-          <div>
-            <span className="admin-label-bold uppercase opacity-60">Global Rank</span>
-            <h3 className="admin-heading-xl text-[var(--color-admin-text)]">#042</h3>
-          </div>
-          <div className="mt-4 h-4 bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] overflow-hidden">
-            <div className="h-full bg-[var(--color-admin-primary-container)] w-[72%] border-r-2 border-[var(--color-admin-border)]"></div>
-          </div>
-        </div>
-        <div className="bg-[var(--color-admin-tertiary-container)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow flex flex-col justify-between">
-          <div>
-            <span className="admin-label-bold uppercase opacity-60 text-[var(--color-admin-on-tertiary-container)]">Skill Points</span>
-            <h3 className="admin-heading-xl text-[var(--color-admin-on-tertiary-container)]">12,840</h3>
-          </div>
-          <div className="mt-4 flex gap-1">
-            <div className="w-full h-2 bg-[var(--color-admin-border)]"></div>
-            <div className="w-full h-2 bg-[var(--color-admin-border)]"></div>
-            <div className="w-full h-2 bg-[var(--color-admin-border)] opacity-20"></div>
-          </div>
-        </div>
         <div className="bg-[var(--color-admin-secondary-container)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow flex flex-col justify-between text-white">
           <div>
             <span className="admin-label-bold uppercase opacity-80 text-white">Total Verifications</span>
