@@ -339,11 +339,11 @@ export function CustomDropdown({ options, value, activeIcon, onChange, placehold
              onChange={e => setLocalCustomIcon(e.target.value)}
              placeholder="e.g. devicon-react-original OR api"
            />
-           <div className="text-[10px] opacity-70 mt-1 space-x-2">
-             <span>Need icons?</span>
-             <a href="https://devicon.dev/" target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--color-admin-pink)]">Devicon</a>
-             <span>|</span>
-             <a href="https://fonts.google.com/icons?icon.style=Outlined" target="_blank" rel="noopener noreferrer" className="underline hover:text-[var(--color-admin-pink)]">Material Symbols</a>
+           <div className="text-xs font-bold mt-2 space-x-2 bg-[var(--color-admin-surface-dim)] p-2 border-2 border-[var(--color-admin-border)] inline-block">
+             <span className="text-[var(--color-admin-text)]">Need icons?</span>
+             <a href="https://devicon.dev/" target="_blank" rel="noopener noreferrer" className="text-[var(--color-admin-blue)] underline hover:text-[var(--color-admin-pink)] transition-colors">Devicon</a>
+             <span className="opacity-50">|</span>
+             <a href="https://fonts.google.com/icons?icon.style=Outlined" target="_blank" rel="noopener noreferrer" className="text-[var(--color-admin-blue)] underline hover:text-[var(--color-admin-pink)] transition-colors">Material Symbols</a>
            </div>
         </div>
 
