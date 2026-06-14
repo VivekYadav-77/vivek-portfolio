@@ -312,6 +312,7 @@ function CustomDropdown({ options, value, onChange, placeholder }: { options: {v
        >
          <span className="truncate opacity-90 flex items-center gap-2">
            {value && value.startsWith("devicon-") && <i className={`${value} colored text-xl`}></i>}
+           {value && !value.startsWith("devicon-") && !value.includes(" ") && !value.includes("/") && <span className="material-symbols-outlined text-xl">{value}</span>}
            {value ? options.find(o => o.value === value)?.label || value : placeholder}
          </span>
          <span className="material-symbols-outlined">{isOpen ? 'expand_less' : 'expand_more'}</span>
@@ -341,12 +342,13 @@ function CustomDropdown({ options, value, onChange, placeholder }: { options: {v
                   (Blank / Clear)
                 </div>
                 {filteredOptions.map(o => (
-                   <div 
+                    <div 
                      key={o.value} 
                      className="p-3 border-b-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-primary-container)] hover:text-black cursor-pointer admin-label-bold transition-colors flex items-center gap-3"
                      onClick={() => { onChange(o.value); setIsOpen(false); setSearchQuery(""); }}
                    >
                      {o.value.startsWith("devicon-") && <i className={`${o.value} colored text-xl`}></i>}
+                     {!o.value.startsWith("devicon-") && !o.value.includes(" ") && !o.value.includes("/") && <span className="material-symbols-outlined text-xl">{o.value}</span>}
                      {o.label}
                    </div>
                 ))}
@@ -597,6 +599,14 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
     rose: { bg: "bg-[var(--color-admin-rose)]", text: "text-white", dot: "bg-[var(--color-admin-rose)]", badgeText: "text-white", hoverBorder: "hover:border-[var(--color-admin-rose)]", hoverShadow: "hover:shadow-[6px_6px_0px_0px_var(--color-admin-rose)]" },
   };
 
+  const frontendCount = stacks.filter(s => s.category.includes("Frontend") || s.category.includes("Mobile")).reduce((acc, s) => acc + (s.items?.length || 0), 0);
+  const backendCount = stacks.filter(s => s.category.includes("Backend") || s.category.includes("Networking")).reduce((acc, s) => acc + (s.items?.length || 0), 0);
+  const dataCount = stacks.filter(s => s.category.includes("Database") || s.category.includes("Data") || s.category.includes("AI")).reduce((acc, s) => acc + (s.items?.length || 0), 0);
+  
+  const frontendPct = Math.min(100, Math.max(0, frontendCount * 10));
+  const backendPct = Math.min(100, Math.max(0, backendCount * 10));
+  const dataPct = Math.min(100, Math.max(0, dataCount * 10));
+
   return (
     <div className="animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards] space-y-12">
       
@@ -609,10 +619,10 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
               <div>
                 <div className="flex justify-between mb-2 admin-label-bold uppercase text-[var(--color-admin-text)]">
                   <span>Frontend Tech</span>
-                  <span>94%</span>
+                  <span>{frontendPct}%</span>
                 </div>
                 <div className="h-8 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] overflow-hidden relative">
-                  <div className="h-full bg-[var(--color-admin-primary-container)] w-[94%] border-r-4 border-[var(--color-admin-border)] relative">
+                  <div className="h-full bg-[var(--color-admin-primary-container)] border-r-4 border-[var(--color-admin-border)] relative transition-all duration-1000" style={{ width: `${frontendPct}%` }}>
                     <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)", backgroundSize: "200% 100%", animation: "shimmer 2s infinite linear" }}></div>
                   </div>
                 </div>
@@ -620,10 +630,10 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
               <div>
                 <div className="flex justify-between mb-2 admin-label-bold uppercase text-[var(--color-admin-text)]">
                   <span>Backend Tech</span>
-                  <span>81%</span>
+                  <span>{backendPct}%</span>
                 </div>
                 <div className="h-8 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] overflow-hidden relative">
-                  <div className="h-full bg-[var(--color-admin-secondary-container)] w-[81%] border-r-4 border-[var(--color-admin-border)] relative">
+                  <div className="h-full bg-[var(--color-admin-secondary-container)] border-r-4 border-[var(--color-admin-border)] relative transition-all duration-1000" style={{ width: `${backendPct}%` }}>
                     <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)", backgroundSize: "200% 100%", animation: "shimmer 2s infinite linear", animationDelay: "-0.5s" }}></div>
                   </div>
                 </div>
@@ -631,10 +641,10 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
               <div>
                 <div className="flex justify-between mb-2 admin-label-bold uppercase text-[var(--color-admin-text)]">
                   <span>Data Tech</span>
-                  <span>67%</span>
+                  <span>{dataPct}%</span>
                 </div>
                 <div className="h-8 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] overflow-hidden relative">
-                  <div className="h-full bg-[var(--color-admin-tertiary-container)] w-[67%] border-r-4 border-[var(--color-admin-border)] relative">
+                  <div className="h-full bg-[var(--color-admin-tertiary-container)] border-r-4 border-[var(--color-admin-border)] relative transition-all duration-1000" style={{ width: `${dataPct}%` }}>
                     <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)", backgroundSize: "200% 100%", animation: "shimmer 2s infinite linear", animationDelay: "-1s" }}></div>
                   </div>
                 </div>
@@ -754,8 +764,6 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
           <h2 className="admin-heading-xl uppercase mb-4 text-[var(--color-admin-primary-container)]">Active Ecosystem</h2>
           <p className="admin-body-lg mb-8 opacity-90">Infrastructure roots are currently synchronized with the Global Data Tree. Pulse frequency is holding steady at 432Hz.</p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <button className="bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] px-8 py-3 admin-heading-md uppercase border-4 border-[var(--color-admin-surface)] hover:bg-transparent hover:text-[var(--color-admin-surface)] transition-all">VIEW_ARCHIVE</button>
-            <button className="border-4 border-[var(--color-admin-surface)] text-[var(--color-admin-surface)] px-8 py-3 admin-heading-md uppercase hover:bg-[var(--color-admin-surface)] hover:text-[var(--color-admin-text)] transition-all">REMAP_ROOTS</button>
           </div>
         </div>
         

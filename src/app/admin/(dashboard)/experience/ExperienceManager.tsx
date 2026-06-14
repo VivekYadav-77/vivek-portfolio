@@ -153,7 +153,25 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
             </div>
             <div>
               <label className="admin-label-bold block mb-2 uppercase">MATERIAL ICON</label>
-              <input className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={formData.icon || "work"} onChange={e => setFormData({ ...formData, icon: e.target.value })} />
+              <input placeholder="e.g. work" className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={formData.icon || "work"} onChange={e => setFormData({ ...formData, icon: e.target.value })} />
+              <div className="mt-3 flex flex-wrap gap-2">
+                {[
+                  "work", "business_center", "corporate_fare", "apartment", 
+                  "engineering", "code", "terminal", "laptop_mac", 
+                  "bug_report", "database", "api", "cloud",
+                  "memory", "rocket_launch", "trending_up", "groups"
+                ].map(icon => (
+                  <button
+                    key={icon}
+                    type="button"
+                    onClick={() => setFormData({ ...formData, icon })}
+                    className={`p-2 md:p-3 border-2 transition-all flex items-center justify-center ${formData.icon === icon ? 'bg-[var(--color-admin-mint)] border-[var(--color-admin-border)] text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] translate-y-[1px] translate-x-[1px]' : 'bg-[var(--color-admin-surface)] border-[var(--color-admin-border)] text-[var(--color-admin-muted)] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[1px] hover:translate-x-[1px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:text-[var(--color-admin-pink)]'}`}
+                    title={icon}
+                  >
+                    <span className="material-symbols-outlined text-[20px] md:text-[24px] pointer-events-none">{icon}</span>
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="col-span-1 md:col-span-2">
               <label className="admin-label-bold block mb-2 uppercase">RESPONSIBILITIES (Points, one per line)</label>
@@ -225,15 +243,12 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
 
       {/* BIONIC CAREER TIMELINE HEADER */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12 relative z-10">
-        <div className="lg:col-span-8 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+        <div className="lg:col-span-12 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
           <h2 className="font-display-lg text-[48px] lg:text-[64px] uppercase leading-none mb-4 text-[var(--color-admin-text)]">CAREER TIMELINE</h2>
           <p className="admin-body-lg text-[var(--color-admin-muted)] max-w-2xl">
             Mapping professional growth and experience. Each entry represents a career milestone.
           </p>
           <div className="mt-8 flex flex-wrap gap-4 items-center">
-            <button className="bg-[var(--color-admin-mint)] w-full sm:w-auto text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">
-              Generate Report
-            </button>
             <button onClick={handleAdd} className="bg-[var(--color-admin-yellow)] w-full sm:w-auto justify-center text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase flex items-center gap-2">
               <span className="material-symbols-outlined">add</span> Add Experience
             </button>
@@ -244,30 +259,6 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
           </div>
         </div>
 
-        {/* UPTIME DASHBOARD */}
-        <div className="lg:col-span-4 bg-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between">
-          <div className="flex justify-between items-start">
-            <span className="admin-label-bold text-[var(--color-admin-surface)] uppercase">Professional Uptime</span>
-            <span className="material-symbols-outlined text-[var(--color-admin-surface)] text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>monitoring</span>
-          </div>
-          <div className="space-y-4 mt-6">
-            <div className="flex justify-between items-end">
-              <span className="admin-label-bold text-white opacity-80 uppercase">Years in Field</span>
-              <span className="admin-heading-md text-4xl text-white">{yearsField}</span>
-            </div>
-            <div className="flex justify-between items-end">
-              <span className="admin-label-bold text-white opacity-80 uppercase">Roles</span>
-              <span className="admin-heading-md text-4xl text-white">{data.length}</span>
-            </div>
-            <div className="flex justify-between items-end">
-              <span className="admin-label-bold text-white opacity-80 uppercase">Tech Versatility</span>
-              <span className="admin-heading-md text-4xl text-white">98%</span>
-            </div>
-          </div>
-          <div className="h-2 bg-[var(--color-admin-surface-container)] mt-6 relative border-2 border-[var(--color-admin-border)]">
-            <div className="absolute top-0 left-0 h-full bg-[var(--color-admin-mint)]" style={{ width: "98%" }}></div>
-          </div>
-        </div>
       </section>
 
       {/* NEURAL CAREER NODES (VERTICAL TIMELINE) */}

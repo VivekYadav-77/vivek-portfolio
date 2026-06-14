@@ -150,6 +150,24 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
             <div className="flex flex-col gap-2">
               <label className="admin-label-bold text-[var(--color-admin-text)] uppercase text-xs">Material Icon</label>
               <input className="bg-[var(--color-admin-surface-container)] text-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:border-[var(--color-admin-pink)] outline-none" placeholder="school" value={formData.icon || "school"} onChange={e => setFormData({ ...formData, icon: e.target.value })} />
+              <div className="mt-3 flex flex-wrap gap-2">
+                {[
+                  "school", "history_edu", "science", "biotech", 
+                  "computer", "workspace_premium", "menu_book", "local_library", 
+                  "architecture", "functions", "language", "calculate",
+                  "engineering", "psychology", "public", "verified"
+                ].map(icon => (
+                  <button
+                    key={icon}
+                    type="button"
+                    onClick={() => setFormData({ ...formData, icon })}
+                    className={`p-2 md:p-3 border-2 transition-all flex items-center justify-center ${formData.icon === icon ? 'bg-[var(--color-admin-mint)] border-[var(--color-admin-border)] text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] translate-y-[1px] translate-x-[1px]' : 'bg-[var(--color-admin-surface)] border-[var(--color-admin-border)] text-[var(--color-admin-muted)] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[1px] hover:translate-x-[1px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:text-[var(--color-admin-pink)]'}`}
+                    title={icon}
+                  >
+                    <span className="material-symbols-outlined text-[20px] md:text-[24px] pointer-events-none">{icon}</span>
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="flex flex-col gap-2">
               <label className="admin-label-bold text-[var(--color-admin-text)] uppercase text-xs">Display Order</label>
@@ -207,21 +225,6 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
       <div className="flex flex-col gap-12">
         {/* Knowledge Stats Dashboard */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow relative overflow-hidden group">
-            <div className="flex justify-between items-start mb-4">
-              <h3 className="admin-heading-md uppercase">Academic Progress</h3>
-              <span className="material-symbols-outlined text-[var(--color-admin-mint)] text-4xl">bolt</span>
-            </div>
-            <div className="text-6xl admin-heading-xl mb-4 text-[var(--color-admin-text)]">84%</div>
-            <div className="w-full h-8 border-4 border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)] p-1">
-              <div className="h-full bg-[var(--color-admin-mint)] transition-all duration-1000" style={{ width: "84%" }}></div>
-            </div>
-            <div className="mt-2 text-xs admin-label-bold uppercase opacity-60">Continuing education...</div>
-            <div className="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
-              <span className="material-symbols-outlined text-[120px]">neurology</span>
-            </div>
-          </div>
-          
           <div className="bg-[var(--color-admin-yellow)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow relative overflow-hidden group">
             <div className="flex justify-between items-start mb-4">
               <h3 className="admin-heading-md uppercase">Degrees Listed</h3>
@@ -234,18 +237,6 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
               ))}
             </div>
             <div className="mt-4 text-xs admin-label-bold uppercase opacity-80">Academic sequence tracking</div>
-          </div>
-
-          <div className="bg-[var(--color-admin-pink)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow relative overflow-hidden text-white group">
-            <div className="flex justify-between items-start mb-4">
-              <h3 className="admin-heading-md uppercase">Academic Credits</h3>
-              <span className="material-symbols-outlined text-white text-4xl">token</span>
-            </div>
-            <div className="text-6xl admin-heading-xl mb-4">4.2K</div>
-            <div className="flex items-center gap-2">
-              <span className="bg-white text-[var(--color-admin-pink)] px-2 py-1 admin-label-bold text-xs uppercase">TOP TIER</span>
-            </div>
-            <div className="absolute top-0 right-0 p-2 bg-[var(--color-admin-yellow)] text-[var(--color-admin-text)] admin-label-bold text-[10px] border-4 border-[var(--color-admin-border)] sticker-rotate-left">HONORS</div>
           </div>
         </section>
 
@@ -346,15 +337,6 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
                 <h2 className="admin-heading-xl uppercase text-[var(--color-admin-mint)]">Educational Foundation</h2>
                 <p className="admin-body-md text-gray-300 mt-2 mb-6">A strong educational background provides the foundation for continuous professional growth and learning.</p>
                 <div className="flex gap-4 justify-end">
-                  <div className="w-12 h-12 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-mint)] flex items-center justify-center hover:-translate-y-1 transition-transform cursor-pointer">
-                    <span className="material-symbols-outlined text-black">settings</span>
-                  </div>
-                  <div className="w-12 h-12 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-pink)] flex items-center justify-center hover:-translate-y-1 transition-transform cursor-pointer">
-                    <span className="material-symbols-outlined text-white">share</span>
-                  </div>
-                  <div className="w-12 h-12 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-yellow)] flex items-center justify-center hover:-translate-y-1 transition-transform cursor-pointer">
-                    <span className="material-symbols-outlined text-black">download</span>
-                  </div>
                 </div>
               </div>
             </div>
