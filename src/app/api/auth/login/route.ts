@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyPassword, signToken } from '@/lib/auth';
 import { loginSchema } from '@/lib/validations';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 /** Cookie name used for the admin session token */
 const COOKIE_NAME = 'admin_token';
@@ -31,6 +32,23 @@ const COOKIE_OPTIONS = {
  */
 export async function POST(request: NextRequest) {
   try {
+    // ── Rate limiting (5 attempts per minute per IP) ──────────────────────
+    const clientIp = getClientIp(request);
+    const { allowed, remaining, resetTime } = checkRateLimit(`login:${clientIp}`, 5, 60_000);
+    if (!allowed) {
+      const retryAfter = Math.ceil((resetTime - Date.now()) / 1000);
+      return NextResponse.json(
+        { success: false, error: 'Too many login attempts. Please try again later.' },
+        {
+          status: 429,
+          headers: {
+            'Retry-After': String(retryAfter),
+            'X-RateLimit-Remaining': '0',
+          },
+        }
+      );
+    }
+
     // 1. Parse and validate request body
     let body: unknown;
     try {

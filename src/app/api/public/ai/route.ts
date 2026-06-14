@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db/connection";
 import { SiteConfig, Project, TechStack, Certificate, Experience, Education, Achievement } from "@/lib/db/models";
 import { apiError } from "@/lib/api-helpers";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-1.5-flash-latest";
@@ -13,15 +14,43 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    // ── Rate limiting (10 requests per minute per IP) ──────────────────────
+    const clientIp = getClientIp(request);
+    const { allowed, remaining, resetTime } = checkRateLimit(clientIp, 10, 60_000);
+    if (!allowed) {
+      const retryAfter = Math.ceil((resetTime - Date.now()) / 1000);
+      return NextResponse.json(
+        { success: false, error: "Too many requests. Please slow down." },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(retryAfter),
+            "X-RateLimit-Remaining": "0",
+          },
+        }
+      );
+    }
+
     const body = await request.json();
     const userMessage = body.message;
-    const conversationHistory = body.history || [];
+    // Sanitize history: limit to last 10 messages, validate structure
+    const rawHistory = Array.isArray(body.history) ? body.history.slice(-10) : [];
+    const conversationHistory = rawHistory.filter(
+      (msg: any) =>
+        msg &&
+        typeof msg === "object" &&
+        (msg.role === "user" || msg.role === "model") &&
+        Array.isArray(msg.parts) &&
+        msg.parts.length > 0 &&
+        typeof msg.parts[0]?.text === "string" &&
+        msg.parts[0].text.length <= 1000
+    );
 
     if (!userMessage || typeof userMessage !== "string") {
       return apiError("Message is required", 400);
     }
 
-    // Rate limiting or simple string length validation to prevent massive prompt injection attacks
+    // Message length validation to prevent token abuse
     if (userMessage.length > 500) {
       return apiError("Message too long", 400);
     }

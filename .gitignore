@@ -42,3 +42,16 @@ next-env.d.ts
 
 # migration reference (old Vite codebase)
 /src_old
+
+# one-off scripts and test files
+test*.js
+test*.ts
+test*.pdf
+fix_*.js
+migrate-*.js
+
+# design reference files (not part of the app)
+Design.*
+
+# AI-generated source images (duplicated into public/images/admin/)
+neo_brutalism_*.png
