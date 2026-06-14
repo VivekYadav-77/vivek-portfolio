@@ -1,3 +1,9 @@
+<div align="center">
+  <img src="public/logo.svg" alt="Portfolio Logo" width="120" />
+</div>
+
+# Developer Portfolio
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
