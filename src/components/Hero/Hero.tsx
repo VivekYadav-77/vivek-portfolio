@@ -32,28 +32,50 @@ export default function Hero({ owner, resumeUrl }: HeroProps) {
             {owner.name}
           </h1>
           
-          <h2 className="font-body text-xl md:text-2xl text-on-surface-variant font-medium mb-8 max-w-xl leading-relaxed relative z-20">
-            Full-Stack Software Engineer specializing in scalable web applications and intuitive interfaces.
+          <h2 className="font-body text-xl md:text-2xl text-on-surface font-semibold mb-8 max-w-xl leading-relaxed relative z-20">
+            Full-Stack Software Engineer building high-performance React applications and robust Node.js microservices.
           </h2>
 
-          <div className="flex flex-wrap gap-4 mb-10 relative z-20">
-            {resumeUrl && (
+          <div className="flex flex-col gap-6 mb-10 relative z-20">
+            {/* Action Buttons */}
+            <div className="flex flex-wrap gap-4">
               <a 
-                href={getDownloadUrl(resumeUrl)} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-primary text-on-primary hover:bg-primary/90 px-8 py-3.5 rounded-full font-bold transition-all shadow-lg hover:shadow-primary/25 hover:-translate-y-1"
+                href="#contact" 
+                className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary hover:bg-primary/90 px-8 py-3.5 rounded-full font-bold transition-all shadow-lg hover:shadow-primary/25 hover:-translate-y-1"
               >
-                <span className="material-symbols-outlined text-xl">download</span>
-                Download Resume
+                Contact Me
               </a>
-            )}
-            <a 
-              href="#contact" 
-              className="inline-flex items-center gap-2 bg-surface hover:bg-surface-variant text-on-surface px-8 py-3.5 rounded-full font-bold transition-all border border-outline/20 hover:-translate-y-1 shadow-sm"
-            >
-              Contact Me
-            </a>
+              {resumeUrl && (
+                <a 
+                  href={getDownloadUrl(resumeUrl)} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-primary text-primary hover:bg-primary/10 px-8 py-3.5 rounded-full font-bold transition-all hover:-translate-y-1"
+                >
+                  <span className="material-symbols-outlined text-xl">download</span>
+                  Download Resume
+                </a>
+              )}
+            </div>
+
+            {/* Social Links */}
+            <div className="flex items-center gap-4">
+              {owner.github && (
+                <a href={owner.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors text-xl" title="GitHub">
+                  <i className="devicon-github-original"></i>
+                </a>
+              )}
+              {owner.linkedin && (
+                <a href={owner.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors text-xl" title="LinkedIn">
+                  <i className="devicon-linkedin-plain"></i>
+                </a>
+              )}
+              {owner.email && (
+                <a href={`mailto:${owner.email}`} className="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary transition-colors text-xl" title="Email">
+                  <span className="material-symbols-outlined text-xl">mail</span>
+                </a>
+              )}
+            </div>
           </div>
 
           <div className="w-full max-w-2xl bg-surface-container-lowest border border-outline/20 p-6 shadow-2xl relative overflow-hidden backdrop-blur-md">
@@ -65,11 +87,11 @@ export default function Hero({ owner, resumeUrl }: HeroProps) {
               <span className="ml-4 font-label text-[10px] text-on-surface-variant tracking-widest uppercase">system_operator@{owner.name.toLowerCase().replace(' ', '')}:~$ status --active</span>
             </div>
             <div className="font-label text-secondary leading-relaxed tracking-wide">
-              <span className="text-primary">&gt;</span> Initializing scalable microservices and full-stack architectures...
+              <span className="text-primary">&gt;</span> status: Open to full-time roles
               <br />
-              <span className="text-primary">&gt;</span> System performance and high-availability protocols engaged.
+              <span className="text-primary">&gt;</span> core_stack: [TypeScript, Next.js, Node.js, AWS]
               <br />
-              <span className="text-primary">&gt;</span> Fault-tolerant infrastructure deployed.
+              <span className="text-primary">&gt;</span> latest_commit: &quot;feat(admin): sync custom tech stacks&quot;
               <br />
               <span className="animate-cursor-blink">_</span>
             </div>
