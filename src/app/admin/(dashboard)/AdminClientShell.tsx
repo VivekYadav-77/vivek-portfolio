@@ -39,7 +39,7 @@ export default function AdminClientShell({
           admin-sidebar w-64 flex flex-col p-4 md:p-[var(--spacing-admin-gutter)] gap-4 shrink-0 z-50 fixed top-0 h-full overflow-y-auto
           transition-transform duration-300 ease-in-out
           ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
-          lg:translate-x-0 lg:left-0
+          lg:hidden
         `}
       >
         {/* Header */}
@@ -97,9 +97,9 @@ export default function AdminClientShell({
       </aside>
 
       {/* ── Main Content Area ────────────────────────────────── */}
-      <div className="flex-1 min-w-0 flex flex-col min-h-screen lg:ml-64">
-        <header className="admin-topbar sticky top-0 z-30 flex justify-between items-center px-4 md:px-[var(--spacing-admin-margin-desktop)] h-16">
-          <div className="flex items-center gap-4">
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
+        <header className="admin-topbar sticky top-0 z-30 flex justify-between items-center px-4 md:px-[var(--spacing-admin-margin-desktop)] h-auto min-h-16 py-2 gap-4">
+          <div className="flex items-center gap-4 shrink-0">
             {/* Hamburger Menu Button */}
             <button 
               className="lg:hidden admin-btn admin-btn-mint !p-1 !min-w-[40px] h-10 flex items-center justify-center"
@@ -109,9 +109,31 @@ export default function AdminClientShell({
             </button>
             <span className="admin-heading-md text-black">BIO-ADMIN</span>
           </div>
-          <div className="flex items-center gap-4">
+
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-1 overflow-x-auto flex-1 px-2 scrollbar-hide admin-body-md text-sm">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-none border-2 border-transparent hover:border-black hover:bg-[var(--color-admin-surface)] transition-colors whitespace-nowrap text-sm font-bold tracking-tight uppercase neo-shadow-sm-hover"
+              >
+                <span className="material-symbols-outlined text-[18px]">{link.icon}</span>
+                <span>{link.name}</span>
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-4 shrink-0">
+            {/* Desktop utilities */}
+            <div className="hidden lg:flex items-center gap-3">
+              <ColorThemeToggle direction="down" />
+              <ThemeToggle />
+              <LogoutButton className="!w-auto px-4 !py-1.5 !text-xs !h-9" />
+            </div>
+
             {/* Cyborg Bird Avatar */}
-            <div className="w-10 h-10 border-2 border-black neo-shadow-xs overflow-hidden bg-white">
+            <div className="w-10 h-10 border-2 border-black neo-shadow-xs overflow-hidden bg-white shrink-0">
               <img
                 src="/images/admin/cyborg-bird.png"
                 alt="Cyber-Bird"

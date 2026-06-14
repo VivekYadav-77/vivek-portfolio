@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
-export default function LogoutButton() {
+export default function LogoutButton({ className = "w-full" }: { className?: string }) {
   const router = useRouter();
 
   const handleLogout = async () => {
@@ -14,7 +14,7 @@ export default function LogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="admin-btn admin-btn-pink w-full justify-center btn-hard-push"
+      className={`admin-btn admin-btn-pink justify-center btn-hard-push ${className}`}
     >
       <span className="material-symbols-outlined text-[18px]">logout</span>
       DISCONNECT
