@@ -135,7 +135,25 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
             </div>
             <div>
               <label className="admin-label-bold block mb-2 uppercase">MATERIAL ICON</label>
-              <input className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={formData.icon || "emoji_events"} onChange={e => setFormData({ ...formData, icon: e.target.value })} />
+              <input placeholder="e.g. emoji_events" className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={formData.icon || "emoji_events"} onChange={e => setFormData({ ...formData, icon: e.target.value })} />
+              <div className="mt-3 flex flex-wrap gap-2">
+                {[
+                  "emoji_events", "star", "military_tech", "workspace_premium", 
+                  "school", "code", "laptop_mac", "terminal", 
+                  "bug_report", "rocket_launch", "bolt", "auto_awesome",
+                  "verified", "diamond", "psychology", "architecture"
+                ].map(icon => (
+                  <button
+                    key={icon}
+                    type="button"
+                    onClick={() => setFormData({ ...formData, icon })}
+                    className={`p-2 md:p-3 border-2 transition-all flex items-center justify-center ${formData.icon === icon ? 'bg-[var(--color-admin-mint)] border-[var(--color-admin-border)] text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] translate-y-[1px] translate-x-[1px]' : 'bg-[var(--color-admin-surface)] border-[var(--color-admin-border)] text-[var(--color-admin-muted)] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[1px] hover:translate-x-[1px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:text-[var(--color-admin-pink)]'}`}
+                    title={icon}
+                  >
+                    <span className="material-symbols-outlined text-[20px] md:text-[24px] pointer-events-none">{icon}</span>
+                  </button>
+                ))}
+              </div>
             </div>
             <div>
               <label className="admin-label-bold block mb-2 uppercase">NODE INDEX (Order)</label>
@@ -264,19 +282,20 @@ export default function AchievementManager({ initialData, siteConfig }: { initia
                 Achievement unlocked in {item.year}. Order index: {item.order}.
               </p>
               
-              <div className="flex justify-between items-center border-t-4 border-[var(--color-admin-border)] pt-4 mt-auto">
-                <span className="admin-label-bold text-[var(--color-admin-mint)] uppercase">RECRUITER INT: {recruiterInt}</span>
-                <span className="admin-label-bold text-[var(--color-admin-pink)] uppercase">SYNC: {syncVal}</span>
-              </div>
-
-              {/* Action Buttons Overlay */}
-              <div className="absolute bottom-16 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button onClick={() => handleEdit(item)} className="bg-[var(--color-admin-surface)] border-2 border-[var(--color-admin-border)] p-2 hover:bg-[var(--color-admin-mint)] transition-colors shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                  <span className="material-symbols-outlined text-[16px]">edit</span>
-                </button>
-                <button onClick={() => handleDelete(item._id)} className="bg-[var(--color-admin-surface)] border-2 border-[var(--color-admin-border)] p-2 hover:bg-[var(--color-admin-pink)] hover:text-white transition-colors shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                  <span className="material-symbols-outlined text-[16px]">delete</span>
-                </button>
+              <div className="flex justify-between items-end border-t-4 border-[var(--color-admin-border)] pt-4 mt-auto">
+                <div className="flex flex-col gap-1">
+                  <span className="admin-label-bold text-[var(--color-admin-mint)] uppercase">RECRUITER INT: {recruiterInt}</span>
+                  <span className="admin-label-bold text-[var(--color-admin-pink)] uppercase">SYNC: {syncVal}</span>
+                </div>
+                {/* Action Buttons */}
+                <div className="flex gap-2">
+                  <button onClick={() => handleEdit(item)} className="bg-[var(--color-admin-surface)] border-2 border-[var(--color-admin-border)] p-2 hover:bg-[var(--color-admin-mint)] text-[var(--color-admin-text)] transition-colors shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none">
+                    <span className="material-symbols-outlined text-[16px]">edit</span>
+                  </button>
+                  <button onClick={() => handleDelete(item._id)} className="bg-[var(--color-admin-surface)] border-2 border-[var(--color-admin-border)] p-2 hover:bg-[var(--color-admin-pink)] hover:text-white text-[var(--color-admin-text)] transition-colors shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none">
+                    <span className="material-symbols-outlined text-[16px]">delete</span>
+                  </button>
+                </div>
               </div>
             </div>
           );
