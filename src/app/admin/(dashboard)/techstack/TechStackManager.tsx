@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ITechStackDoc, ITechStack, ITechItem } from "@/types";
+import { useState, useEffect, useMemo } from "react";
+import { ITechStackDoc, ITechStack, ITechItem, IProjectDoc } from "@/types";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 import { ALL_DEVICONS, CustomDropdown, CATEGORY_TO_DEVICONS, MATERIAL_ICONS } from "@/components/Admin/TechDropdown";
@@ -22,10 +22,77 @@ const CATEGORY_PRESETS = [
 export default function TechStackManager({ initialData }: { initialData: ITechStackDoc[] }) {
   const { showAlert, showConfirm } = useAdminNotification();
   const [stacks, setStacks] = useState<ITechStackDoc[]>(initialData);
+  const [projects, setProjects] = useState<IProjectDoc[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState<Partial<ITechStack>>({});
   const [itemsList, setItemsList] = useState<ITechItem[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/admin/projects")
+      .then(res => res.json())
+      .then(json => {
+        if (json && Array.isArray(json.data)) {
+          setProjects(json.data);
+        }
+      })
+      .catch(err => console.error("Failed to fetch projects in TechStackManager:", err));
+  }, []);
+
+  const getCategoryOptions = (category: string) => {
+    const optionsMap = new Map<string, { icon: string; label: string }>();
+
+    // 1. Add presets for this category (or all if none)
+    const presets = category && CATEGORY_TO_DEVICONS[category] 
+      ? CATEGORY_TO_DEVICONS[category] 
+      : ALL_DEVICONS;
+
+    presets.forEach(p => {
+      optionsMap.set(p.label.toLowerCase(), p);
+    });
+
+    // 2. Add items from the current stacks state that match the category
+    stacks.forEach(stack => {
+      if (!category || stack.category === category) {
+        stack.items?.forEach(item => {
+          if (item.name) {
+            const key = item.name.toLowerCase();
+            if (!optionsMap.has(key)) {
+              optionsMap.set(key, { icon: item.icon || "", label: item.name });
+            } else {
+              const existing = optionsMap.get(key);
+              if (existing && !existing.icon && item.icon) {
+                optionsMap.set(key, { icon: item.icon, label: item.name });
+              }
+            }
+          }
+        });
+      }
+    });
+
+    // 3. Add project tags (as global custom options that might be useful)
+    projects.forEach(project => {
+      project.tags?.forEach(tag => {
+        if (tag.name) {
+          const key = tag.name.toLowerCase();
+          if (!optionsMap.has(key)) {
+            optionsMap.set(key, { icon: tag.icon || "", label: tag.name });
+          } else {
+            const existing = optionsMap.get(key);
+            if (existing && !existing.icon && tag.icon) {
+              optionsMap.set(key, { icon: tag.icon, label: tag.name });
+            }
+          }
+        }
+      });
+    });
+
+    return Array.from(optionsMap.values()).sort((a, b) => a.label.localeCompare(b.label));
+  };
+
+  const currentCategoryOptions = useMemo(() => {
+    return getCategoryOptions(formData.category || "");
+  }, [stacks, projects, formData.category]);
 
   const resetForm = () => {
     setEditingId(null);
@@ -199,12 +266,11 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
                   <span className="admin-label-bold opacity-50 px-2 mt-2 lg:mt-0">#{index + 1}</span>
                   <div className="flex-1 flex w-full min-w-0">
                     <CustomDropdown 
-                      options={formData.category && CATEGORY_TO_DEVICONS[formData.category as string] ? CATEGORY_TO_DEVICONS[formData.category as string] : ALL_DEVICONS}
+                      options={currentCategoryOptions}
                       value={item.name || ""}
                       activeIcon={item.icon || ""}
                       onChange={(val, customIcon) => {
-                        const optionsList = formData.category && CATEGORY_TO_DEVICONS[formData.category as string] ? CATEGORY_TO_DEVICONS[formData.category as string] : ALL_DEVICONS;
-                        const option = optionsList.find(o => o.label.toLowerCase() === val.toLowerCase());
+                        const option = currentCategoryOptions.find(o => o.label.toLowerCase() === val.toLowerCase());
                         handleItemChange(index, "name", val);
                         handleItemChange(index, "icon", customIcon !== undefined ? customIcon : (option ? option.icon : ""));
                       }}

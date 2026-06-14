@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { IProjectDoc, IProject } from "@/types";
+import { IProjectDoc, IProject, ITechStackDoc } from "@/types";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
 import { deleteCloudinaryAsset } from "@/components/Admin/cloudinary-utils";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
@@ -11,6 +11,7 @@ import { ALL_DEVICONS, CustomDropdown } from "@/components/Admin/TechDropdown";
 export default function ProjectManager({ initialData }: { initialData: IProjectDoc[] }) {
   const { showAlert, showConfirm } = useAdminNotification();
   const [projects, setProjects] = useState<IProjectDoc[]>(initialData);
+  const [techStacks, setTechStacks] = useState<ITechStackDoc[]>([]);
   const [editingId, setEditingId] = useState<string>("new");
   const [formData, setFormData] = useState<Partial<IProject>>({
     title: "", subtitle: "", description: "", tags: [],
@@ -18,6 +19,62 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
     offset: false, isVisible: true
   });
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/admin/techstack")
+      .then(res => res.json())
+      .then(json => {
+        if (json && Array.isArray(json.data)) {
+          setTechStacks(json.data);
+        }
+      })
+      .catch(err => console.error("Failed to fetch tech stacks in ProjectManager:", err));
+  }, []);
+
+  const dynamicOptions = useMemo(() => {
+    const optionsMap = new Map<string, { icon: string; label: string }>();
+
+    // 1. Add preset devicons
+    ALL_DEVICONS.forEach(devicon => {
+      optionsMap.set(devicon.label.toLowerCase(), devicon);
+    });
+
+    // 2. Add custom tags from current projects state
+    projects.forEach(project => {
+      project.tags?.forEach(tag => {
+        if (tag.name) {
+          const key = tag.name.toLowerCase();
+          if (!optionsMap.has(key)) {
+            optionsMap.set(key, { icon: tag.icon || "", label: tag.name });
+          } else {
+            const existing = optionsMap.get(key);
+            if (existing && !existing.icon && tag.icon) {
+              optionsMap.set(key, { icon: tag.icon, label: tag.name });
+            }
+          }
+        }
+      });
+    });
+
+    // 3. Add custom items from tech stacks
+    techStacks.forEach(stack => {
+      stack.items?.forEach(item => {
+        if (item.name) {
+          const key = item.name.toLowerCase();
+          if (!optionsMap.has(key)) {
+            optionsMap.set(key, { icon: item.icon || "", label: item.name });
+          } else {
+            const existing = optionsMap.get(key);
+            if (existing && !existing.icon && item.icon) {
+              optionsMap.set(key, { icon: item.icon, label: item.name });
+            }
+          }
+        }
+      });
+    });
+
+    return Array.from(optionsMap.values()).sort((a, b) => a.label.localeCompare(b.label));
+  }, [projects, techStacks]);
 
 
 
@@ -198,11 +255,11 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                 <div className="flex items-center gap-3">
                   <div className="flex-1 min-w-0">
                     <CustomDropdown 
-                      options={ALL_DEVICONS} 
+                      options={dynamicOptions} 
                       value="" 
                       onChange={(val, customIcon) => {
                         if (!val) return;
-                        const option = ALL_DEVICONS.find(o => o.label.toLowerCase() === val.toLowerCase());
+                        const option = dynamicOptions.find(o => o.label.toLowerCase() === val.toLowerCase());
                         const newTag = { 
                           name: val, 
                           icon: customIcon !== undefined ? customIcon : (option ? option.icon : undefined)
