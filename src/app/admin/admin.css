@@ -644,15 +644,15 @@ select.admin-input {
    ============================================================ */
 
 .admin-topbar {
-  background-color: var(--color-admin-yellow);
-  border-bottom: var(--spacing-admin-border) solid #000;
-  color: #000;
+  background-color: var(--color-admin-surface);
+  border-bottom: var(--spacing-admin-border) solid var(--color-admin-border);
+  color: var(--color-admin-text);
 }
 
 html.dark .admin-topbar {
-  background-color: var(--color-admin-yellow);
-  border-bottom-color: #000;
-  color: #000;
+  background-color: var(--color-admin-surface);
+  border-bottom-color: var(--color-admin-border);
+  color: var(--color-admin-text);
 }
 
 

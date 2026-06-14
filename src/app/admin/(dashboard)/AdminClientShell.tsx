@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import LogoutButton from "./LogoutButton";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
 import ColorThemeToggle from "@/components/ThemeToggle/ColorThemeToggle";
@@ -21,6 +22,7 @@ export default function AdminClientShell({
   navLinks: NavLink[]; 
 }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <AdminNotificationProvider>
@@ -28,7 +30,7 @@ export default function AdminClientShell({
       {/* Mobile Sidebar Overlay */}
       {isSidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden backdrop-blur-sm"
+          className="fixed inset-0 bg-black/50 z-40 md:hidden backdrop-blur-sm"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
@@ -39,7 +41,7 @@ export default function AdminClientShell({
           admin-sidebar w-64 flex flex-col p-4 md:p-[var(--spacing-admin-gutter)] gap-4 shrink-0 z-50 fixed top-0 h-full overflow-y-auto
           transition-transform duration-300 ease-in-out
           ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
-          lg:hidden
+          md:hidden
         `}
       >
         {/* Header */}
@@ -50,7 +52,7 @@ export default function AdminClientShell({
           </div>
           {/* Close button for mobile inside sidebar */}
           <button 
-            className="lg:hidden admin-btn admin-btn-pink !p-1 !min-w-[32px] h-8 flex items-center justify-center shrink-0 ml-2"
+            className="md:hidden admin-btn admin-btn-pink !p-1 !min-w-[32px] h-8 flex items-center justify-center shrink-0 ml-2"
             onClick={() => setIsSidebarOpen(false)}
           >
             <span className="material-symbols-outlined text-sm">close</span>
@@ -59,18 +61,21 @@ export default function AdminClientShell({
 
         {/* Navigation */}
         <nav className="flex-grow space-y-3">
-          {navLinks.map((link, i) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="admin-nav-link animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards] btn-hard-push"
-              style={{ animationDelay: `${i * 0.06}s`, opacity: 0 }}
-              onClick={() => setIsSidebarOpen(false)}
-            >
-              <span className="material-symbols-outlined text-[20px]">{link.icon}</span>
-              <span>{link.name}</span>
-            </Link>
-          ))}
+          {navLinks.map((link, i) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={`admin-nav-link animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards] btn-hard-push ${isActive ? "admin-nav-link-active" : ""}`}
+                style={{ animationDelay: `${i * 0.06}s`, opacity: 0 }}
+                onClick={() => setIsSidebarOpen(false)}
+              >
+                <span className="material-symbols-outlined text-[20px]">{link.icon}</span>
+                <span>{link.name}</span>
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Decorative Hanging Frames */}
@@ -98,35 +103,42 @@ export default function AdminClientShell({
 
       {/* ── Main Content Area ────────────────────────────────── */}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
-        <header className="admin-topbar sticky top-0 z-30 flex justify-between items-center px-4 md:px-[var(--spacing-admin-margin-desktop)] h-auto min-h-16 py-2 gap-4">
+        <header className="admin-topbar sticky top-0 z-30 flex justify-between items-center px-4 md:px-[var(--spacing-admin-margin-desktop)] w-full min-w-0 h-auto min-h-16 py-3 gap-4">
           <div className="flex items-center gap-4 shrink-0">
             {/* Hamburger Menu Button */}
             <button 
-              className="lg:hidden admin-btn admin-btn-mint !p-1 !min-w-[40px] h-10 flex items-center justify-center"
+              className="md:hidden admin-btn admin-btn-mint !p-1 !min-w-[40px] h-10 flex items-center justify-center"
               onClick={() => setIsSidebarOpen(true)}
             >
               <span className="material-symbols-outlined">menu</span>
             </button>
-            <span className="admin-heading-md text-black">BIO-ADMIN</span>
+            <span className="admin-heading-md">BIO-ADMIN</span>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 overflow-x-auto flex-1 px-2 scrollbar-hide admin-body-md text-sm">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-none border-2 border-transparent hover:border-black hover:bg-[var(--color-admin-surface)] transition-colors whitespace-nowrap text-sm font-bold tracking-tight uppercase neo-shadow-sm-hover"
-              >
-                <span className="material-symbols-outlined text-[18px]">{link.icon}</span>
-                <span>{link.name}</span>
-              </Link>
-            ))}
+          <nav className="hidden md:flex items-center gap-3 overflow-x-auto flex-1 min-w-0 px-4 py-2 scrollbar-hide touch-pan-x admin-body-md text-sm">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 border-2 transition-all whitespace-nowrap text-sm font-bold tracking-tight uppercase shrink-0 ${
+                    isActive 
+                      ? "bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] border-[var(--color-admin-text)] translate-y-[2px] translate-x-[2px]" 
+                      : "bg-[var(--color-admin-surface)] text-[var(--color-admin-text)] border-[var(--color-admin-border)] neo-shadow-xs hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-none hover:bg-[var(--color-admin-surface-container)]"
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[18px]">{link.icon}</span>
+                  <span>{link.name}</span>
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-4 shrink-0">
             {/* Desktop utilities */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden md:flex items-center gap-3">
               <ColorThemeToggle direction="down" />
               <ThemeToggle />
               <LogoutButton className="!w-auto px-4 !py-1.5 !text-xs !h-9" />
