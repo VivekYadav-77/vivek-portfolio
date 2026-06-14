@@ -390,7 +390,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
 
   const handleAdd = () => {
     if (stacks.length >= 10) {
-      showAlert("Maximum capacity reached. Cannot initialize more than 10 nodes.", "error");
+      showAlert("Maximum capacity reached. Cannot add more than 10 items.", "error");
       return;
     }
     setEditingId("new");
@@ -405,17 +405,17 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
   };
 
   const handleDelete = async (id: string) => {
-    showConfirm("Are you sure you want to delete this infrastructure node?", async () => {
+    showConfirm("Are you sure you want to delete this technology?", async () => {
       try {
         const res = await fetch(`/api/admin/techstack/${id}`, { method: "DELETE" });
         if (res.ok) {
           setStacks(stacks.filter(s => s._id !== id));
-          showAlert("Infrastructure node deleted successfully.", "success");
+          showAlert("Technology deleted successfully.", "success");
         } else {
           showAlert("Delete failed.", "error");
         }
       } catch (e) {
-        showAlert("Error deleting node.", "error");
+        showAlert("Error deleting technology.", "error");
       }
     });
   };
@@ -470,7 +470,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
     return (
       <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 neo-shadow animate-[pop-in_0.4s_ease-out_forwards] mb-12">
         <h3 className="admin-heading-lg mb-6 uppercase text-[var(--color-admin-text)]">
-          {editingId === "new" ? "Initialize New Node" : "Edit Node Metadata"}
+          {editingId === "new" ? "Add Technology" : "Edit Details"}
         </h3>
         <form onSubmit={handleSubmit} className="space-y-6 admin-body-md text-[var(--color-admin-text)]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -578,7 +578,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
               <span className="material-symbols-outlined text-[18px]">close</span> Cancel
             </button>
             <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] w-full sm:w-auto justify-center text-black px-6 py-3 admin-label-bold uppercase hover:brightness-110 transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-sm active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-50">
-              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SYNCING..." : "Save Node"}
+              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SAVING..." : "Save Details"}
             </button>
           </div>
         </form>
@@ -600,15 +600,15 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
   return (
     <div className="animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards] space-y-12">
       
-      {/* Neural Capacity Header */}
+      {/* Stack Capacity Header */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 neo-shadow relative overflow-hidden">
           <div className="relative z-10">
-            <h2 className="admin-heading-xl uppercase mb-6 text-[var(--color-admin-text)]">Neural Capacity</h2>
+            <h2 className="admin-heading-xl uppercase mb-6 text-[var(--color-admin-text)]">Stack Capacity</h2>
             <div className="space-y-6">
               <div>
                 <div className="flex justify-between mb-2 admin-label-bold uppercase text-[var(--color-admin-text)]">
-                  <span>Frontend Synapse</span>
+                  <span>Frontend Tech</span>
                   <span>94%</span>
                 </div>
                 <div className="h-8 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] overflow-hidden relative">
@@ -619,7 +619,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
               </div>
               <div>
                 <div className="flex justify-between mb-2 admin-label-bold uppercase text-[var(--color-admin-text)]">
-                  <span>Backend Core</span>
+                  <span>Backend Tech</span>
                   <span>81%</span>
                 </div>
                 <div className="h-8 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] overflow-hidden relative">
@@ -630,7 +630,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
               </div>
               <div>
                 <div className="flex justify-between mb-2 admin-label-bold uppercase text-[var(--color-admin-text)]">
-                  <span>AI/Data Cortex</span>
+                  <span>Data Tech</span>
                   <span>67%</span>
                 </div>
                 <div className="h-8 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] overflow-hidden relative">
@@ -665,11 +665,11 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
         </div>
       </section>
 
-      {/* Infrastructure Nodes Grid */}
+      {/* Tech Stack Grid */}
       <section id="infrastructure-section">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 border-b-4 border-[var(--color-admin-border)] pb-4 gap-4">
           <div>
-            <h2 className="admin-heading-xl uppercase text-[var(--color-admin-text)]">Infrastructure Nodes</h2>
+            <h2 className="admin-heading-xl uppercase text-[var(--color-admin-text)]">Tech Stack List</h2>
             <p className="admin-body-md text-[var(--color-admin-muted)] uppercase mt-2">Capacity: {stacks.length} / 10</p>
           </div>
           <button 
@@ -682,7 +682,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
             }`}
             title={stacks.length >= 10 ? "Maximum 10 nodes allowed" : ""}
           >
-            <span className="material-symbols-outlined">add_circle</span> Initialize Node
+            <span className="material-symbols-outlined">add_circle</span> Add Technology
           </button>
         </div>
         
@@ -705,7 +705,7 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
                 
                 <h3 className="admin-heading-lg uppercase mb-2 group-hover:text-[var(--color-admin-secondary)] transition-colors text-[var(--color-admin-text)] flex items-center gap-3">
                   <span className="material-symbols-outlined text-[32px] opacity-80">{stack.icon}</span>
-                  {stack.category} NODE
+                  {stack.category}
                 </h3>
                 
                 <div className="flex flex-wrap gap-2 mb-6 min-h-[48px]">
@@ -721,10 +721,10 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
                 
                 <div className="flex justify-between items-center pt-4 border-t-2 border-[var(--color-admin-border)] border-dashed">
                   <div className="flex items-center gap-3">
-                    <button onClick={() => handleEdit(stack)} className="text-[var(--color-admin-text)] hover:text-[var(--color-admin-primary)] transition-colors" title="Edit Node Metadata">
+                    <button onClick={() => handleEdit(stack)} className="text-[var(--color-admin-text)] hover:text-[var(--color-admin-primary)] transition-colors" title="Edit Details">
                       <span className="material-symbols-outlined">edit_square</span>
                     </button>
-                    <button onClick={() => handleDelete(stack._id)} className="text-[var(--color-admin-text)] hover:text-[var(--color-admin-error)] transition-colors" title="Decommission Node">
+                    <button onClick={() => handleDelete(stack._id)} className="text-[var(--color-admin-text)] hover:text-[var(--color-admin-error)] transition-colors" title="Delete">
                       <span className="material-symbols-outlined">delete</span>
                     </button>
                   </div>
@@ -741,8 +741,8 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
           
           {stacks.length === 0 && (
             <div className="col-span-full py-12 text-center border-4 border-[var(--color-admin-border)] border-dashed">
-              <p className="admin-heading-md text-[var(--color-admin-muted)] uppercase">NO INFRASTRUCTURE NODES FOUND.</p>
-              <p className="admin-body-md text-[var(--color-admin-muted)] mt-2">Initialize a new node to begin synchronization.</p>
+              <p className="admin-heading-md text-[var(--color-admin-muted)] uppercase">NO TECHNOLOGIES FOUND.</p>
+              <p className="admin-body-md text-[var(--color-admin-muted)] mt-2">Add a new technology to display on your portfolio.</p>
             </div>
           )}
         </div>

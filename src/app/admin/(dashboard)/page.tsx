@@ -18,10 +18,10 @@ const STAT_META = [
     name: "Projects",     
     icon: "precision_manufacturing", 
     link: "/admin/projects",      
-    sticker: "BIONICS",   
+    sticker: "PORTFOLIO",   
     color: "bg-[var(--color-admin-mint)]", 
     hoverBorder: "group-hover:border-[var(--color-admin-mint)]",
-    description: "Managing the neural interface for bionic controllers."
+    description: "Manage your portfolio projects and case studies."
   },
   { 
     name: "Certificates", 
@@ -30,16 +30,16 @@ const STAT_META = [
     sticker: "VERIFIED",  
     color: "bg-[var(--color-admin-yellow)]", 
     hoverBorder: "group-hover:border-[var(--color-admin-yellow)]",
-    description: "Official habitat telemetry and clearance logs."
+    description: "Manage your professional certifications and awards."
   },
   { 
     name: "Tech Stack",   
     icon: "psychology",              
     link: "/admin/techstack",      
-    sticker: "ORCHARD",   
+    sticker: "STACK",   
     color: "bg-[var(--color-admin-pink)]", 
     hoverBorder: "group-hover:border-[var(--color-admin-pink)]",
-    description: "Advanced migration patterns and algorithms."
+    description: "Manage the technologies and tools you use."
   },
   { 
     name: "Education",    
@@ -48,7 +48,7 @@ const STAT_META = [
     sticker: "GROWTH",    
     color: "bg-[var(--color-admin-mint)]", 
     hoverBorder: "group-hover:border-[var(--color-admin-mint)]",
-    description: "Foundational neural training and conditioning."
+    description: "Manage your academic background and degrees."
   },
   { 
     name: "Experience",   
@@ -57,7 +57,7 @@ const STAT_META = [
     sticker: "TIMELINE",  
     color: "bg-[var(--color-admin-yellow)]", 
     hoverBorder: "group-hover:border-[var(--color-admin-yellow)]",
-    description: "Historical data processing and deployments."
+    description: "Manage your work history and professional roles."
   },
   { 
     name: "Achievements", 
@@ -66,7 +66,7 @@ const STAT_META = [
     sticker: "TROPHIES",  
     color: "bg-[var(--color-admin-pink)]", 
     hoverBorder: "group-hover:border-[var(--color-admin-pink)]",
-    description: "Milestones and major system optimizations."
+    description: "Manage your key career milestones and awards."
   },
 ];
 
@@ -107,8 +107,8 @@ export default async function AdminDashboard() {
                 <ScrambleText text="System Overview" />
               </h2>
               <div className="flex items-center gap-4">
-                <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-mint)] px-3 py-1 text-sm font-bold border-2 border-[var(--color-admin-border)]">CORE_INFRA_V1.2</span>
-                <p className="admin-body-lg text-[var(--color-admin-muted)]">Manage your bionic infrastructure and organic deployments.</p>
+                <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-mint)] px-3 py-1 text-sm font-bold border-2 border-[var(--color-admin-border)]">DASHBOARD_V1.2</span>
+                <p className="admin-body-lg text-[var(--color-admin-muted)]">Manage your portfolio content and professional profile.</p>
               </div>
             </div>
 
@@ -117,7 +117,7 @@ export default async function AdminDashboard() {
               <div className="admin-card p-4 relative overflow-hidden group">
                 <div className="absolute top-0 left-0 w-full h-1 bg-[var(--color-admin-pink)]"></div>
                 <div className="flex justify-between items-center mb-4">
-                  <span className="admin-label-bold text-xs uppercase opacity-60">Neural Load</span>
+                  <span className="admin-label-bold text-xs uppercase opacity-60">System Load</span>
                   <span className="material-symbols-outlined text-[var(--color-admin-pink)]">bolt</span>
                 </div>
                 <div className="text-4xl admin-heading-md mb-2">42.8%</div>
@@ -141,7 +141,7 @@ export default async function AdminDashboard() {
               <div className="admin-card p-4 relative overflow-hidden group">
                 <div className="absolute top-0 left-0 w-full h-1 bg-[var(--color-admin-yellow)]"></div>
                 <div className="flex justify-between items-center mb-4">
-                  <span className="admin-label-bold text-xs uppercase opacity-60">Active Nodes</span>
+                  <span className="admin-label-bold text-xs uppercase opacity-60">Total Entries</span>
                   <span className="material-symbols-outlined text-[var(--color-admin-yellow)]">hub</span>
                 </div>
                 <div className="text-4xl admin-heading-md mb-2">{totalNodes}</div>
@@ -243,15 +243,15 @@ export default async function AdminDashboard() {
           
           <div className="relative z-20 flex flex-col h-full">
             <h3 className="admin-heading-lg text-3xl md:text-5xl uppercase mb-12 glitch-hover inline-block w-fit bg-[var(--color-admin-surface)] px-2">
-              System Connectivity
+              Data Overview
             </h3>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12">
               {[
-                { label: "NODE_ALPHA", sync: "88% SYNC", color: "text-[var(--color-admin-pink)]", sub: `${projectsCount + certificatesCount} ITEMS` },
-                { label: "NODE_BETA", sync: "100% SYNC", color: "text-[var(--color-admin-mint)]", sub: `${techStackCount + educationCount} ITEMS` },
-                { label: "NODE_GAMMA", sync: "42% SYNC", color: "text-[var(--color-admin-yellow)]", sub: `${experienceCount} ITEMS` },
-                { label: "ROOT_NODE", sync: "STABLE", color: "text-[var(--color-admin-text)]", sub: "ONLINE" },
+                { label: "PROJECTS", sync: "ACTIVE", color: "text-[var(--color-admin-pink)]", sub: `${projectsCount + certificatesCount} ITEMS` },
+                { label: "SKILLS", sync: "ACTIVE", color: "text-[var(--color-admin-mint)]", sub: `${techStackCount + educationCount} ITEMS` },
+                { label: "EXPERIENCE", sync: "ACTIVE", color: "text-[var(--color-admin-yellow)]", sub: `${experienceCount} ITEMS` },
+                { label: "SYSTEM", sync: "STABLE", color: "text-[var(--color-admin-text)]", sub: "ONLINE" },
               ].map((node) => (
                 <div key={node.label} className="backdrop-blur-md bg-[var(--color-admin-surface)]/80 border-2 border-[var(--color-admin-border)] p-4 text-center neo-shadow hover:scale-105 transition-transform cursor-help">
                   <p className="admin-label-bold mb-2">{node.label}</p>
@@ -281,7 +281,7 @@ export default async function AdminDashboard() {
                   alt="Cyborg Bird" 
                   className="w-40 h-40 object-contain drop-shadow-[8px_8px_0px_rgba(0,0,0,1)] hover:scale-110 transition-transform cursor-pointer"
                 />
-                <div className="absolute -bottom-4 -left-8 bg-white text-black border-2 border-black px-4 py-1 font-bold text-xs -rotate-6 neo-shadow-sm">ID: BIRD_07</div>
+                <div className="absolute -bottom-4 -left-8 bg-white text-black border-2 border-black px-4 py-1 font-bold text-xs -rotate-6 neo-shadow-sm">ID: ADMIN</div>
               </div>
             </div>
           </div>
@@ -292,7 +292,7 @@ export default async function AdminDashboard() {
       <div className="fixed bottom-10 left-[40px] pointer-events-none z-50 hidden lg:block">
         <div className="bg-[var(--color-admin-yellow)] text-black border-2 border-black p-2 admin-label-bold text-xs neo-shadow-sm flex items-center gap-2 -rotate-2">
           <span className="w-3 h-3 bg-black animate-[pulse_2s_infinite] rounded-full border border-black"></span>
-          SYNCED WITH DIGITAL FOREST v4.2
+          SYSTEM OPTIMIZED v4.2
         </div>
       </div>
     </div>

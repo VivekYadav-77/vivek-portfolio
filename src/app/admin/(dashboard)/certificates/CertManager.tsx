@@ -108,7 +108,7 @@ export default function CertManager({ initialData }: { initialData: ICertificate
     return (
       <div className="bg-[var(--color-admin-surface)] admin-border p-8 neo-shadow animate-[pop-in_0.4s_ease-out_forwards]">
         <h3 className="admin-heading-lg mb-6 uppercase text-[var(--color-admin-text)]">
-          {editingId === "new" ? "Initiate New Credential" : "Edit Credential Metadata"}
+          {editingId === "new" ? "Add Certificate" : "Edit Certificate"}
         </h3>
         <form onSubmit={handleSubmit} className="space-y-6 admin-body-md text-[var(--color-admin-text)]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -231,7 +231,7 @@ export default function CertManager({ initialData }: { initialData: ICertificate
               <span className="material-symbols-outlined text-[18px]">close</span> Cancel
             </button>
             <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] w-full sm:w-auto justify-center text-black px-6 py-3 font-label-bold uppercase hover:brightness-110 transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)] neo-shadow-sm active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-50">
-              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SYNCING..." : "Save Credential"}
+              <span className="material-symbols-outlined text-[18px]">save</span> {isLoading ? "SAVING..." : "Save Certificate"}
             </button>
           </div>
         </form>
@@ -274,7 +274,7 @@ export default function CertManager({ initialData }: { initialData: ICertificate
           </div>
           <div className="mt-4 flex items-center gap-2 text-white">
             <span className="material-symbols-outlined text-3xl animate-pulse">check_circle</span>
-            <span className="admin-label-bold">ALL SYSTEMS NOMINAL</span>
+            <span className="admin-label-bold">ALL CERTIFICATES VERIFIED</span>
           </div>
         </div>
       </section>
@@ -288,7 +288,7 @@ export default function CertManager({ initialData }: { initialData: ICertificate
             <div className="bg-[var(--color-admin-primary-container)] border-4 border-[var(--color-admin-border)] p-8 neo-shadow relative overflow-hidden group float-animation h-fit">
               <div className="relative z-10">
                 <div className="flex justify-between items-start mb-8">
-                  <div className="bg-[var(--color-admin-text)] text-[var(--color-admin-mint)] px-4 py-2 admin-label-bold uppercase">Featured Node</div>
+                  <div className="bg-[var(--color-admin-text)] text-[var(--color-admin-mint)] px-4 py-2 admin-label-bold uppercase">Featured Certificate</div>
                   <div className="bg-[var(--color-admin-surface)] border-2 border-[var(--color-admin-border)] text-[var(--color-admin-text)] px-3 py-1 admin-label-bold text-sm sticker-rotate-right">TOP TIER</div>
                 </div>
                 <h4 className="admin-heading-lg mb-2 uppercase text-[var(--color-admin-on-primary-container)]">{featuredCert.title}</h4>
@@ -296,12 +296,12 @@ export default function CertManager({ initialData }: { initialData: ICertificate
                 <div className="flex items-center gap-3 mb-8">
                   <span className="bg-[var(--color-admin-surface)] border-2 border-[var(--color-admin-border)] text-[var(--color-admin-text)] px-4 py-2 admin-label-bold flex items-center gap-2 animate-[pulse-glow_2s_infinite_alternate]">
                     <span className="w-3 h-3 rounded-full bg-[var(--color-admin-primary)]"></span>
-                    VERIFICATION: {featuredCert.isVisible ? "STABLE" : "HIDDEN"}
+                    STATUS: {featuredCert.isVisible ? "VISIBLE" : "HIDDEN"}
                   </span>
                 </div>
                 <div className="flex gap-4 flex-wrap">
                   <button onClick={() => handleEdit(featuredCert)} className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-6 py-3 admin-label-bold uppercase hover:bg-[var(--color-admin-primary)] transition-colors flex items-center gap-2 border-2 border-[var(--color-admin-border)]">
-                    Review Metadata <span className="material-symbols-outlined">edit</span>
+                    Review Details <span className="material-symbols-outlined">edit</span>
                   </button>
                   <button onClick={() => handleDelete(featuredCert._id)} className="bg-[var(--color-admin-surface)] text-[var(--color-admin-error)] p-3 border-2 border-[var(--color-admin-border)] hover:bg-[var(--color-admin-error-container)] transition-all flex items-center justify-center">
                     <span className="material-symbols-outlined">delete</span>
@@ -343,7 +343,7 @@ export default function CertManager({ initialData }: { initialData: ICertificate
                   <p className="admin-body-md opacity-70 mb-4 text-sm text-[var(--color-admin-text)]">Issued by: {cert.issuer} • {cert.date}</p>
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <button onClick={() => handleEdit(cert)} className="text-[var(--color-admin-text)] admin-label-bold underline decoration-4 decoration-[var(--color-admin-primary-container)] underline-offset-4 hover:decoration-[var(--color-admin-primary)] transition-all uppercase text-sm">
-                      Review Metadata
+                      Review Details
                     </button>
                     <div className="flex gap-2 text-[var(--color-admin-text)]">
                       {cert.verifyUrl && (
@@ -365,15 +365,15 @@ export default function CertManager({ initialData }: { initialData: ICertificate
       <section className="mb-24">
         <div className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] border-4 border-[var(--color-admin-mint)] p-8 neo-shadow flex flex-col md:flex-row items-center justify-between gap-8 group">
           <div className="max-w-xl">
-            <h4 className="admin-heading-lg mb-2 uppercase text-[var(--color-admin-mint)]">Initiate New Credential Upload</h4>
-            <p className="admin-body-md opacity-70">Synchronize your local achievement nodes with the global bionic registry. High-fidelity scan required.</p>
+            <h4 className="admin-heading-lg mb-2 uppercase text-[var(--color-admin-mint)]">Add New Certificate</h4>
+            <p className="admin-body-md opacity-70">Upload and verify your new certifications to display on your portfolio.</p>
           </div>
           <div className="flex flex-col gap-4 w-full md:w-auto">
             <button onClick={handleAdd} className="bg-[var(--color-admin-mint)] text-black px-8 py-4 admin-label-bold uppercase flex items-center justify-center gap-3 border-4 border-transparent hover:bg-white hover:border-[var(--color-admin-text)] hover:text-[var(--color-admin-text)] transition-all active:translate-x-1 active:translate-y-1 active:shadow-none">
               <span className="material-symbols-outlined">upload_file</span>
-              Select Node Data
+              Upload Details
             </button>
-            <span className="text-xs admin-label-bold text-center opacity-50 uppercase text-[var(--color-admin-surface)]">Supports manual sync form</span>
+            <span className="text-xs admin-label-bold text-center opacity-50 uppercase text-[var(--color-admin-surface)]">Supports manual entry</span>
           </div>
         </div>
       </section>

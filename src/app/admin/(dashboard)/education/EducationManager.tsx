@@ -123,7 +123,7 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
           <span className="material-symbols-outlined text-[var(--color-admin-text)] opacity-50 animate-pulse">terminal</span>
         </div>
         <h2 className="admin-heading-xl text-[var(--color-admin-text)] uppercase mb-8 transition-colors">
-          {editingId === "new" ? "Initiate Education Sync" : "Modify Neural Node"}
+          {editingId === "new" ? "Add Education" : "Edit Education"}
         </h2>
         <form onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -132,8 +132,8 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
               <input required className="bg-[var(--color-admin-surface-container)] text-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:border-[var(--color-admin-mint)] outline-none" placeholder="E.G. QUANTUM COMPUTING 101" value={formData.degree || ""} onChange={e => setFormData({ ...formData, degree: e.target.value })} />
             </div>
             <div className="flex flex-col gap-2">
-              <label className="admin-label-bold text-[var(--color-admin-text)] uppercase text-xs">Knowledge Source (Institution)</label>
-              <input required className="bg-[var(--color-admin-surface-container)] text-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:border-[var(--color-admin-yellow)] outline-none" placeholder="SELECT NEURAL PROVIDER" value={formData.institution || ""} onChange={e => setFormData({ ...formData, institution: e.target.value })} />
+              <label className="admin-label-bold text-[var(--color-admin-text)] uppercase text-xs">Institution</label>
+              <input required className="bg-[var(--color-admin-surface-container)] text-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:border-[var(--color-admin-yellow)] outline-none" placeholder="ENTER INSTITUTION" value={formData.institution || ""} onChange={e => setFormData({ ...formData, institution: e.target.value })} />
             </div>
             <div className="flex flex-col gap-2">
               <label className="admin-label-bold text-[var(--color-admin-text)] uppercase text-xs">Duration</label>
@@ -144,15 +144,15 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
               <input required className="bg-[var(--color-admin-surface-container)] text-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:border-[var(--color-admin-mint)] outline-none" placeholder="A+ / 4.0" value={formData.grade || ""} onChange={e => setFormData({ ...formData, grade: e.target.value })} />
             </div>
             <div className="flex flex-col gap-2 md:col-span-2">
-              <label className="admin-label-bold text-[var(--color-admin-text)] uppercase text-xs">Neural Sync Focus (Coursework - Comma Separated)</label>
-              <textarea className="bg-[var(--color-admin-surface-container)] text-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:border-[var(--color-admin-yellow)] outline-none" placeholder="DESCRIBE THE CORE DATA BLOCKS TO BE SYNCED..." rows={3} value={courseworkText} onChange={e => setCourseworkText(e.target.value)}></textarea>
+              <label className="admin-label-bold text-[var(--color-admin-text)] uppercase text-xs">Coursework (Comma Separated)</label>
+              <textarea className="bg-[var(--color-admin-surface-container)] text-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:border-[var(--color-admin-yellow)] outline-none" placeholder="ENTER RELEVANT COURSEWORK..." rows={3} value={courseworkText} onChange={e => setCourseworkText(e.target.value)}></textarea>
             </div>
             <div className="flex flex-col gap-2">
               <label className="admin-label-bold text-[var(--color-admin-text)] uppercase text-xs">Material Icon</label>
               <input className="bg-[var(--color-admin-surface-container)] text-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:border-[var(--color-admin-pink)] outline-none" placeholder="school" value={formData.icon || "school"} onChange={e => setFormData({ ...formData, icon: e.target.value })} />
             </div>
             <div className="flex flex-col gap-2">
-              <label className="admin-label-bold text-[var(--color-admin-text)] uppercase text-xs">Chronological Order</label>
+              <label className="admin-label-bold text-[var(--color-admin-text)] uppercase text-xs">Display Order</label>
               <input type="number" required className="bg-[var(--color-admin-surface-container)] text-[var(--color-admin-text)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:border-[var(--color-admin-mint)] outline-none" value={formData.order ?? 0} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
             </div>
             <div className="flex items-center gap-4">
@@ -162,7 +162,7 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
                   <div className="w-8 h-8 border-4 border-[var(--color-admin-mint)] bg-[var(--color-admin-surface-container)] peer-checked:bg-[var(--color-admin-mint)] transition-colors"></div>
                   <span className="material-symbols-outlined absolute text-black opacity-0 peer-checked:opacity-100 pointer-events-none">check</span>
                 </div>
-                <span className="admin-label-bold text-[var(--color-admin-text)] group-hover:text-[var(--color-admin-pink)] transition-colors">IS VISIBLE NODE</span>
+                <span className="admin-label-bold text-[var(--color-admin-text)] group-hover:text-[var(--color-admin-pink)] transition-colors">IS VISIBLE</span>
               </label>
             </div>
           </div>
@@ -171,14 +171,14 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
               CANCEL
             </button>
             <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] w-full sm:w-auto justify-center text-[var(--color-admin-text)] admin-heading-md uppercase px-8 py-3 border-4 border-[var(--color-admin-border)] neo-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-4 disabled:opacity-50 disabled:cursor-not-allowed">
-              {isLoading ? "SYNCING..." : "EXECUTE SYNC"} <span className="material-symbols-outlined">bolt</span>
+              {isLoading ? "SAVING..." : "SAVE ENTRY"} <span className="material-symbols-outlined">bolt</span>
             </button>
           </div>
         </form>
         {/* Cyborg Bird Mascot Sticker */}
         <div className="absolute -top-6 -left-6 parallax-sticker bg-[var(--color-admin-pink)] border-4 border-[var(--color-admin-border)] p-3 flex flex-col items-center neo-shadow z-20 sticker-rotate-left">
           <span className="material-symbols-outlined text-white text-4xl">cruelty_free</span>
-          <span className="text-white admin-label-bold text-[10px] mt-1">BIO-UNIT-01</span>
+          <span className="text-white admin-label-bold text-[10px] mt-1">EDUCATION</span>
         </div>
       </div>
     );
@@ -191,15 +191,15 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
         <div className="flex whitespace-nowrap animate-[marquee_30s_linear_infinite] w-fit">
           <div className="flex gap-20 px-10 admin-label-bold shrink-0">
             <span>SYSTEM STATUS: OPTIMAL</span>
-            <span>NEURAL SYNC: 98.4%</span>
-            <span>KNOWLEDGE SEEDS PLANTED: {data.length * 128}</span>
-            <span>ACADEMIC NODES ACTIVE: {data.length}</span>
+            <span>ACADEMIC SCORE: 98.4%</span>
+            <span>CREDITS EARNED: {data.length * 128}</span>
+            <span>DEGREES LISTED: {data.length}</span>
           </div>
           <div className="flex gap-20 px-10 admin-label-bold shrink-0">
             <span>SYSTEM STATUS: OPTIMAL</span>
-            <span>NEURAL SYNC: 98.4%</span>
-            <span>KNOWLEDGE SEEDS PLANTED: {data.length * 128}</span>
-            <span>ACADEMIC NODES ACTIVE: {data.length}</span>
+            <span>ACADEMIC SCORE: 98.4%</span>
+            <span>CREDITS EARNED: {data.length * 128}</span>
+            <span>DEGREES LISTED: {data.length}</span>
           </div>
         </div>
       </div>
@@ -209,14 +209,14 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow relative overflow-hidden group">
             <div className="flex justify-between items-start mb-4">
-              <h3 className="admin-heading-md uppercase">Cognitive Expansion</h3>
+              <h3 className="admin-heading-md uppercase">Academic Progress</h3>
               <span className="material-symbols-outlined text-[var(--color-admin-mint)] text-4xl">bolt</span>
             </div>
             <div className="text-6xl admin-heading-xl mb-4 text-[var(--color-admin-text)]">84%</div>
             <div className="w-full h-8 border-4 border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)] p-1">
               <div className="h-full bg-[var(--color-admin-mint)] transition-all duration-1000" style={{ width: "84%" }}></div>
             </div>
-            <div className="mt-2 text-xs admin-label-bold uppercase opacity-60">Syncing to next neural level...</div>
+            <div className="mt-2 text-xs admin-label-bold uppercase opacity-60">Continuing education...</div>
             <div className="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
               <span className="material-symbols-outlined text-[120px]">neurology</span>
             </div>
@@ -224,7 +224,7 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
           
           <div className="bg-[var(--color-admin-yellow)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow relative overflow-hidden group">
             <div className="flex justify-between items-start mb-4">
-              <h3 className="admin-heading-md uppercase">Degrees Synced</h3>
+              <h3 className="admin-heading-md uppercase">Degrees Listed</h3>
               <span className="material-symbols-outlined text-[var(--color-admin-text)] text-4xl opacity-80">school</span>
             </div>
             <div className="text-6xl admin-heading-xl mb-4">{data.length < 10 ? `0${data.length}` : data.length}</div>
@@ -238,24 +238,24 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
 
           <div className="bg-[var(--color-admin-pink)] border-4 border-[var(--color-admin-border)] p-6 neo-shadow relative overflow-hidden text-white group">
             <div className="flex justify-between items-start mb-4">
-              <h3 className="admin-heading-md uppercase">Neural Credits</h3>
+              <h3 className="admin-heading-md uppercase">Academic Credits</h3>
               <span className="material-symbols-outlined text-white text-4xl">token</span>
             </div>
             <div className="text-6xl admin-heading-xl mb-4">4.2K</div>
             <div className="flex items-center gap-2">
-              <span className="bg-white text-[var(--color-admin-pink)] px-2 py-1 admin-label-bold text-xs uppercase">LEGENDARY RANK</span>
+              <span className="bg-white text-[var(--color-admin-pink)] px-2 py-1 admin-label-bold text-xs uppercase">TOP TIER</span>
             </div>
-            <div className="absolute top-0 right-0 p-2 bg-[var(--color-admin-yellow)] text-[var(--color-admin-text)] admin-label-bold text-[10px] border-4 border-[var(--color-admin-border)] sticker-rotate-left">TOP 1% SYNCER</div>
+            <div className="absolute top-0 right-0 p-2 bg-[var(--color-admin-yellow)] text-[var(--color-admin-text)] admin-label-bold text-[10px] border-4 border-[var(--color-admin-border)] sticker-rotate-left">HONORS</div>
           </div>
         </section>
 
         {/* Academic Nodes Section */}
         <section>
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
-            <h2 className="admin-heading-xl uppercase tracking-tighter hover:text-[var(--color-admin-mint)] transition-colors glitch-text">Academic Nodes</h2>
+            <h2 className="admin-heading-xl uppercase tracking-tighter hover:text-[var(--color-admin-mint)] transition-colors glitch-text">Education History</h2>
             <div className="flex flex-wrap items-center gap-4">
               <button onClick={handleAdd} className="bg-[var(--color-admin-surface)] w-full sm:w-auto justify-center border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold uppercase hover:bg-[var(--color-admin-mint)] active:translate-y-1 transition-all flex items-center gap-2 neo-shadow-sm">
-                INITIATE NEW <span className="material-symbols-outlined">add</span>
+                ADD NEW <span className="material-symbols-outlined">add</span>
               </button>
               <label className="flex items-center gap-3 cursor-pointer group bg-[var(--color-admin-surface)] p-2 border-2 border-[var(--color-admin-border)] neo-shadow-sm hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all h-[52px]">
                 <input type="checkbox" className="w-5 h-5 border-2 border-[var(--color-admin-border)] checked:bg-[var(--color-admin-pink)] appearance-none relative checked:after:content-[''] checked:after:absolute checked:after:w-1.5 checked:after:h-3 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:left-[5px] checked:after:top-[-1px] bg-[var(--color-admin-surface-container)] cursor-pointer" checked={isSectionVisible} onChange={handleToggleSectionVisibility} />
@@ -270,7 +270,7 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
                 <div className="md:w-1/3 bg-[var(--color-admin-surface-dim)] overflow-hidden relative flex items-center justify-center p-8 border-b-4 md:border-b-0 md:border-r-4 border-[var(--color-admin-border)] min-h-[160px]">
                   <span className={`material-symbols-outlined text-[80px] ${i % 2 === 0 ? "text-[var(--color-admin-text)]" : "text-[var(--color-admin-muted)]"}`}>{item.icon || "school"}</span>
                   <div className={`absolute bottom-2 left-2 border-2 border-[var(--color-admin-border)] px-2 py-1 text-[10px] admin-label-bold uppercase ${item.isVisible ? "bg-[var(--color-admin-mint)] text-black sticker-rotate-left" : "bg-[var(--color-admin-yellow)] text-black sticker-rotate-right"}`}>
-                    {item.isVisible ? "VERIFIED SYNC" : "ARCHIVED"}
+                    {item.isVisible ? "ACTIVE" : "ARCHIVED"}
                   </div>
                 </div>
                 
@@ -293,7 +293,7 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
                   
                   <div className="mb-6">
                     <div className="flex justify-between items-end mb-1">
-                      <span className="admin-label-bold text-xs uppercase block">Neural Log (Grade)</span>
+                      <span className="admin-label-bold text-xs uppercase block">Grade / GPA</span>
                       <span className="admin-label-bold text-xs uppercase">{item.grade}</span>
                     </div>
                     <div className="w-full h-4 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)] overflow-hidden">
@@ -303,7 +303,7 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
                   
                   {item.coursework && item.coursework.length > 0 && (
                     <div className="p-4 bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] border-dashed mt-auto">
-                      <span className="admin-label-bold text-xs uppercase block mb-2">Skill Nodes:</span>
+                      <span className="admin-label-bold text-xs uppercase block mb-2">Coursework:</span>
                       <div className="flex flex-wrap gap-2">
                         {item.coursework.map((course, idx) => (
                           <span key={idx} className="text-[10px] admin-label-bold uppercase px-2 py-1 bg-[var(--color-admin-surface)] border border-[var(--color-admin-border)]">
@@ -321,9 +321,9 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
           {data.length === 0 && (
             <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] border-dashed p-12 flex flex-col items-center justify-center text-center neo-shadow mt-8">
               <span className="material-symbols-outlined text-6xl text-[var(--color-admin-muted)] mb-4">school</span>
-              <p className="admin-heading-md text-[var(--color-admin-muted)] uppercase">No Academic Nodes Found</p>
+              <p className="admin-heading-md text-[var(--color-admin-muted)] uppercase">No Education Entries Found</p>
               <button onClick={handleAdd} className="mt-6 bg-[var(--color-admin-mint)] w-full sm:w-auto justify-center text-black px-6 py-3 admin-label-bold uppercase flex items-center gap-2 border-4 border-[var(--color-admin-border)] neo-shadow-sm hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-                INITIATE FIRST SYNC
+                ADD EDUCATION
               </button>
             </div>
           )}
@@ -343,8 +343,8 @@ export default function EducationManager({ initialData, siteConfig }: { initialD
             <div className="font-display-lg text-[80px] md:text-[120px] leading-none text-white opacity-10 select-none absolute left-8 top-8">ROOTS</div>
             <div className="flex flex-col items-end pt-16 relative z-20">
               <div className="text-right max-w-lg">
-                <h2 className="admin-heading-xl uppercase text-[var(--color-admin-mint)]">The Root of Knowledge</h2>
-                <p className="admin-body-md text-gray-300 mt-2 mb-6">All bionic expansion begins here. Every node synced strengthens the core ecosystem. System integrity maintained at 100%.</p>
+                <h2 className="admin-heading-xl uppercase text-[var(--color-admin-mint)]">Educational Foundation</h2>
+                <p className="admin-body-md text-gray-300 mt-2 mb-6">A strong educational background provides the foundation for continuous professional growth and learning.</p>
                 <div className="flex gap-4 justify-end">
                   <div className="w-12 h-12 border-2 border-[var(--color-admin-border)] bg-[var(--color-admin-mint)] flex items-center justify-center hover:-translate-y-1 transition-transform cursor-pointer">
                     <span className="material-symbols-outlined text-black">settings</span>

@@ -16,11 +16,11 @@ export default async function ProjectsPage() {
     <div className="animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]">
       {/* Header Section */}
       <div className="mb-12 relative">
-        <h2 className="admin-heading-display uppercase glitch-hover inline-block cursor-default" data-text="PROJECT ARCHIVES">
-          PROJECT ARCHIVES
+        <h2 className="admin-heading-display uppercase inline-block cursor-default">
+          PROJECT MANAGER
         </h2>
         <p className="admin-body-lg text-[var(--color-admin-muted)] mt-2">
-          Central Node for Repository Management & Portfolio Syncing
+          Manage and organize your portfolio projects
         </p>
         <img 
           src="/images/admin/cyborg-bird.png" 

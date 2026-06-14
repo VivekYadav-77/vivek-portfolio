@@ -53,8 +53,8 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
     <form onSubmit={handleSubmit} className="relative pb-8 animate-[slide-up-stagger_0.5s_cubic-bezier(0.16,1,0.3,1)_forwards]">
       {/* Header Section */}
       <div className="mb-12">
-        <h2 className="admin-heading-display uppercase leading-none glitch-hover inline-block">SYSTEM CORE CONFIGURATION</h2>
-        <p className="admin-body-lg mt-4 text-[var(--color-admin-muted)] max-w-2xl">Manage global bionic parameters and neural context to ensure the cyber-natural interface remains optimized.</p>
+        <h2 className="admin-heading-display uppercase leading-none glitch-hover inline-block">GLOBAL SITE CONFIGURATION</h2>
+        <p className="admin-body-lg mt-4 text-[var(--color-admin-muted)] max-w-2xl">Manage global portfolio parameters and AI context to ensure the site interface remains optimized.</p>
       </div>
 
       {/* Top Metrics Bar (Mock Data for immersion) */}
@@ -64,7 +64,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
             <span className="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform">sensors</span>
             <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-2 py-1 text-xs admin-label-bold uppercase">LIVE</span>
           </div>
-          <h4 className="admin-label-bold text-sm uppercase mb-1">Core Uptime</h4>
+          <h4 className="admin-label-bold text-sm uppercase mb-1">System Uptime</h4>
           <p className="admin-heading-md group-hover:scale-110 transition-transform origin-left">99.982%</p>
           <div className="mt-4 h-2 bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)]">
             <div className="h-full bg-[var(--color-admin-text)] w-[99%] group-hover:bg-black transition-colors"></div>
@@ -75,8 +75,8 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
             <span className="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform">sync_saved_locally</span>
             <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-2 py-1 text-xs admin-label-bold uppercase">STABLE</span>
           </div>
-          <h4 className="admin-label-bold text-sm uppercase mb-1">Global Sync Status</h4>
-          <p className="admin-heading-md group-hover:scale-110 transition-transform origin-left">SYNCHRONIZED</p>
+          <h4 className="admin-label-bold text-sm uppercase mb-1">System Status</h4>
+          <p className="admin-heading-md group-hover:scale-110 transition-transform origin-left">ACTIVE</p>
           <div className="mt-4 flex gap-1 group-hover:[&>div]:bg-black">
             <div className="h-4 w-1 bg-[var(--color-admin-text)] animate-bounce" style={{ animationDelay: '-0.1s' }}></div>
             <div className="h-4 w-1 bg-[var(--color-admin-text)] animate-bounce" style={{ animationDelay: '-0.3s' }}></div>
@@ -88,7 +88,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
             <span className="material-symbols-outlined text-4xl group-hover:scale-110 transition-transform">memory</span>
             <span className="bg-[var(--color-admin-text)] text-[var(--color-admin-surface)] px-2 py-1 text-xs admin-label-bold uppercase">LOAD_HIGH</span>
           </div>
-          <h4 className="admin-label-bold text-sm uppercase mb-1">Neural Cache Usage</h4>
+          <h4 className="admin-label-bold text-sm uppercase mb-1">Cache Usage</h4>
           <p className="admin-heading-md group-hover:scale-110 transition-transform origin-left">14.2 TB / 20 TB</p>
           <div className="mt-4 h-2 bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)]">
             <div className="h-full bg-[var(--color-admin-text)] w-[71%] group-hover:bg-white transition-colors"></div>
@@ -100,7 +100,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
         {/* Identity Node */}
         <section className="bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative mt-8 lg:mt-0">
           <div className="absolute -top-5 -left-4 bg-[var(--color-admin-yellow)] text-black border-4 border-[var(--color-admin-border)] px-4 py-1 admin-heading-md sticker-rotate-left z-10 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-            IDENTITY_NODE
+            PROFILE SETTINGS
           </div>
           <div className="space-y-6 mt-6">
             <div>
@@ -133,7 +133,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
         {/* Digital Presence Node */}
         <section className="bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative mt-12 lg:mt-0">
           <div className="absolute -top-5 -right-4 bg-[var(--color-admin-pink)] text-white border-4 border-[var(--color-admin-border)] px-4 py-1 admin-heading-md sticker-rotate-right z-10 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-            PRESENCE_NODE
+            SOCIAL LINKS
           </div>
           <div className="space-y-6 mt-6">
             <div className="flex flex-col sm:flex-row items-center gap-6">
@@ -204,12 +204,12 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
         {/* Neural Core Config Node */}
         <section className="lg:col-span-2 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative mt-12 mb-8">
           <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-6 py-1 admin-heading-md whitespace-nowrap z-10 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-            NEURAL_CORE_CONFIG
+            SYSTEM CONFIGURATION
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
             <div className="lg:col-span-2">
-              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Neural Training Data (System Prompt)</label>
-              <textarea className="w-full h-32 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6" placeholder="INSERT ARCHITECTURAL DIRECTIVES..." value={formData.aiResumeContext || ""} onChange={e => setFormData({ ...formData, aiResumeContext: e.target.value })}></textarea>
+              <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">AI Context (System Prompt)</label>
+              <textarea className="w-full h-32 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6" placeholder="ENTER AI BEHAVIOR CONTEXT..." value={formData.aiResumeContext || ""} onChange={e => setFormData({ ...formData, aiResumeContext: e.target.value })}></textarea>
               
               <label className="block admin-label-bold uppercase text-sm mb-2 text-[var(--color-admin-text)]">Terminal Boot Sequence (One per line)</label>
               <textarea className="w-full h-32 bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 admin-body-md focus:outline-none focus:border-[var(--color-admin-mint)] focus:shadow-[4px_4px_0px_0px_var(--color-admin-mint)] transition-all resize-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6" placeholder="vyp-terminal — version 2.0.0..." value={formData.terminalBootLines?.join('\n') || ""} onChange={e => setFormData({ ...formData, terminalBootLines: e.target.value ? e.target.value.split('\n') : [] })}></textarea>
@@ -252,7 +252,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
               </div>
               <div className="bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mt-auto">
                 <h5 className="admin-label-bold text-xs mb-2 text-[var(--color-admin-yellow)] uppercase">SYSTEM NOTES:</h5>
-                <p className="text-xs leading-relaxed italic text-[var(--color-admin-muted)]">Updating the neural training data will restart the AI context for all public-facing interfaces. Procedural generation might fluctuate during the sync phase.</p>
+                <p className="text-xs leading-relaxed italic text-[var(--color-admin-muted)]">Updating the AI training data will restart the context for all public-facing interfaces. Responses might fluctuate during the update phase.</p>
               </div>
             </div>
           </div>
@@ -266,7 +266,7 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
              <img alt="Digital Tree Mascot" className="w-full h-full object-contain filter drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]" src="/images/admin/digital-tree.png" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
           </div>
           <div className="hidden md:block mb-4">
-            <p className="admin-label-bold text-[var(--color-admin-muted)] text-xs uppercase tracking-tighter mb-2">DATA STREAMING FROM ROOT_SYSTEM</p>
+            <p className="admin-label-bold text-[var(--color-admin-muted)] text-xs uppercase tracking-tighter mb-2">DATA STREAMING FROM SERVER</p>
             <div className="flex gap-1 mt-1">
               <div className="w-2 h-2 bg-[var(--color-admin-mint)] animate-[bounce_1s_infinite]"></div>
               <div className="w-2 h-2 bg-[var(--color-admin-mint)] opacity-50 animate-[bounce_1s_infinite]" style={{ animationDelay: '0.2s' }}></div>
@@ -279,12 +279,12 @@ export default function ConfigManager({ initialData }: { initialData: ISiteConfi
           <div className="flex items-center gap-4">
             <img alt="System Validator Bird" className="w-16 h-16 animate-[float-animation_3s_ease-in-out_infinite]" src="/images/admin/cyborg-bird.png" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             <div>
-              <p className="admin-label-bold text-xs text-[var(--color-admin-muted)] uppercase">SYSTEM_VALIDATOR</p>
-              <p className="admin-body-md text-sm uppercase">Status: <span className="text-[var(--color-admin-mint)] font-bold">{isLoading ? "SYNCING..." : "READY_TO_SYNC"}</span></p>
+              <p className="admin-label-bold text-xs text-[var(--color-admin-muted)] uppercase">SYSTEM CHECK</p>
+              <p className="admin-body-md text-sm uppercase">Status: <span className="text-[var(--color-admin-mint)] font-bold">{isLoading ? "SAVING..." : "READY"}</span></p>
             </div>
           </div>
           <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] text-black border-4 border-[var(--color-admin-border)] px-8 py-4 admin-heading-md uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95 disabled:opacity-50 w-full sm:w-auto text-center justify-center">
-            {isLoading ? "COMMITTING..." : "COMMIT CHANGES TO CORE"}
+            {isLoading ? "SAVING..." : "SAVE CONFIGURATION"}
           </button>
         </div>
       </div>

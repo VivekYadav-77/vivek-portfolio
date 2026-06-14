@@ -55,7 +55,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
               .sort((a, b) => a.order - b.order);
           });
           if (editingId === id) initializeNewProject();
-          showAlert("Project archived nodes cleared successfully.", "success");
+          showAlert("Project deleted successfully.", "success");
         } else {
           showAlert("Delete operation failed on API endpoint.", "error");
         }
@@ -133,10 +133,10 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
             const incremented = prev.map(p => ({ ...p, order: p.order + 1 }));
             return [...incremented, json.data].sort((a, b) => a.order - b.order);
           });
-          showAlert("Project Node initialized and synced successfully.", "success");
+          showAlert("Project added successfully.", "success");
         } else {
           setProjects(projects.map(p => p._id === editingId ? json.data : p).sort((a, b) => a.order - b.order));
-          showAlert("Project Node successfully updated and synced.", "success");
+          showAlert("Project updated successfully.", "success");
         }
         initializeNewProject();
       } else {
@@ -151,20 +151,20 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-[var(--spacing-admin-gutter)]">
-      {/* Bionic Blueprint Form (Add/Edit Project) */}
+      {/* Project Editor Form (Add/Edit Project) */}
       <section className="col-span-1 lg:col-span-4 flex flex-col gap-[var(--spacing-admin-gutter)]">
         <div className="admin-card p-6 md:p-8 bg-[var(--color-admin-surface)]/80 backdrop-blur-md relative overflow-visible">
           <div className="absolute -top-4 -left-4 bg-[var(--color-admin-tertiary)] border-2 border-[var(--color-admin-border)] px-4 py-1 admin-label-bold text-white -rotate-3 z-10 neo-shadow-xs">
-            {editingId === "new" ? "BLUEPRINT_V4" : "EDIT_MODE"}
+            {editingId === "new" ? "ADD_PROJECT" : "EDIT_MODE"}
           </div>
           <h3 className="admin-heading-md mb-6 uppercase border-b-2 border-[var(--color-admin-border)] pb-2 flex items-center gap-2 mt-2">
             <span className="material-symbols-outlined">{editingId === "new" ? "add_circle" : "edit"}</span>
-            {editingId === "new" ? "INITIALIZE NODE" : "MODIFY NODE"}
+            {editingId === "new" ? "ADD PROJECT" : "EDIT PROJECT"}
           </h3>
           
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <div className="flex flex-col gap-1.5">
-              <label className="admin-label-bold uppercase text-xs">Node Designation (Title)</label>
+              <label className="admin-label-bold uppercase text-xs">Project Title</label>
               <input required className="admin-input focus:border-[var(--color-admin-mint)]" placeholder="ENTER PROJECT NAME" value={formData.title || ""} onChange={e => setFormData({ ...formData, title: e.target.value })} />
             </div>
             
@@ -174,13 +174,13 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="admin-label-bold uppercase text-xs">Tech Matrix (Tags, comma separated)</label>
-              <input className="admin-input focus:border-[var(--color-admin-yellow)]" placeholder="REACT, THREEJS, BIONIC..." value={tagsText} onChange={e => setTagsText(e.target.value)} />
+              <label className="admin-label-bold uppercase text-xs">Tech Stack (Tags, comma separated)</label>
+              <input className="admin-input focus:border-[var(--color-admin-yellow)]" placeholder="REACT, THREEJS, EXPRESS..." value={tagsText} onChange={e => setTagsText(e.target.value)} />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="admin-label-bold uppercase text-xs">Operational Brief (Description)</label>
-              <textarea required rows={4} className="admin-input focus:border-[var(--color-admin-tertiary)]" placeholder="DESCRIBE NODE FUNCTIONALITY..." value={formData.description || ""} onChange={e => setFormData({ ...formData, description: e.target.value })} />
+              <label className="admin-label-bold uppercase text-xs">Project Description</label>
+              <textarea required rows={4} className="admin-input focus:border-[var(--color-admin-tertiary)]" placeholder="DESCRIBE PROJECT FUNCTIONALITY..." value={formData.description || ""} onChange={e => setFormData({ ...formData, description: e.target.value })} />
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -256,7 +256,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
             
             <div className="flex flex-col sm:flex-row gap-4 mt-6">
               <button type="submit" disabled={isLoading} className="flex-1 admin-btn admin-btn-mint btn-hard-push font-headline-md uppercase disabled:opacity-50 tracking-wide text-lg">
-                {isLoading ? "SAVING..." : "SAVE NODE"}
+                {isLoading ? "SAVING..." : "SAVE PROJECT"}
               </button>
               <button type="button" onClick={initializeNewProject} className="admin-btn btn-hard-push font-label-bold uppercase px-6">
                 RESET
@@ -265,12 +265,12 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
           </form>
         </div>
         
-        {/* System Connectivity Decor */}
+        {/* System Status Decor */}
         <div className="border-2 border-[var(--color-admin-border)] h-48 relative overflow-hidden bg-white neo-shadow flex items-center justify-center p-4 hidden lg:flex">
            <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
            <div className="text-center z-10 relative sway-animation">
              <span className="material-symbols-outlined text-4xl mb-2 text-[var(--color-admin-mint)] drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">hub</span>
-             <p className="admin-label-bold text-xs bg-black text-[var(--color-admin-mint)] px-3 py-1 border-2 border-[var(--color-admin-mint)]">SYSTEM_HEALTH: OPTIMAL<br/>CONNECTIVITY_STRENGTH: 98%</p>
+             <p className="admin-label-bold text-xs bg-black text-[var(--color-admin-mint)] px-3 py-1 border-2 border-[var(--color-admin-mint)]">SYSTEM_HEALTH: OPTIMAL<br/>UPLOAD_STRENGTH: 98%</p>
            </div>
         </div>
       </section>
@@ -353,8 +353,8 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
                    </div>
                    
                    <div className="flex flex-row gap-2 mt-4">
-                     <button onClick={() => handleEdit(project)} className="flex-1 border-2 border-black p-2 admin-label-bold uppercase hover:bg-black hover:text-white transition-colors text-xs text-center">EDIT ARCHIVE</button>
-                     <button onClick={() => handleDelete(project._id)} className="bg-[var(--color-admin-surface)] border-2 border-black p-2 admin-label-bold uppercase hover:bg-[var(--color-admin-pink)] hover:text-white transition-colors text-xs text-center group" title="Delete Archive"><span className="material-symbols-outlined text-[16px] group-hover:scale-110 transition-transform block">delete</span></button>
+                     <button onClick={() => handleEdit(project)} className="flex-1 border-2 border-black p-2 admin-label-bold uppercase hover:bg-black hover:text-white transition-colors text-xs text-center">EDIT PROJECT</button>
+                     <button onClick={() => handleDelete(project._id)} className="bg-[var(--color-admin-surface)] border-2 border-black p-2 admin-label-bold uppercase hover:bg-[var(--color-admin-pink)] hover:text-white transition-colors text-xs text-center group" title="Delete Project"><span className="material-symbols-outlined text-[16px] group-hover:scale-110 transition-transform block">delete</span></button>
                    </div>
                  </div>
               </motion.div>
@@ -364,7 +364,7 @@ export default function ProjectManager({ initialData }: { initialData: IProjectD
            {projects.length === 0 && (
              <div className="col-span-full py-16 text-center border-2 border-dashed border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)] admin-body-md opacity-60">
                <span className="material-symbols-outlined text-4xl block mb-2 opacity-50">folder_off</span>
-               NO PROJECTS FOUND. INITIALIZE A NODE.
+               NO PROJECTS FOUND. ADD A PROJECT.
              </div>
            )}
         </div>

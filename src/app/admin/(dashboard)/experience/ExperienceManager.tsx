@@ -60,7 +60,7 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
         const res = await fetch(`/api/admin/experience/${id}`, { method: "DELETE" });
         if (res.ok) {
           setData(data.filter(d => d._id !== id));
-          showAlert("Experience node deleted successfully.", "success");
+          showAlert("Experience entry deleted successfully.", "success");
         } else {
           showAlert("Delete failed.", "error");
         }
@@ -115,17 +115,17 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
       if (res.ok && json.success) {
         if (isNew) {
           setData([...data, json.data]);
-          showAlert("Experience node created successfully.", "success");
+          showAlert("Experience entry created successfully.", "success");
         } else {
           setData(data.map(d => d._id === editingId ? json.data : d));
-          showAlert("Experience node updated successfully.", "success");
+          showAlert("Experience entry updated successfully.", "success");
         }
         resetForm();
       } else {
         showAlert("Failed to save: " + (json.error || "Validation error"), "error");
       }
     } catch (err) {
-      showAlert("Error saving experience node.", "error");
+      showAlert("Error saving experience entry.", "error");
     } finally {
       setIsLoading(false);
     }
@@ -135,7 +135,7 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
     return (
       <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] animate-[pop-in_0.4s_ease-out_forwards] mb-12 relative z-20">
         <h3 className="admin-heading-lg mb-8 uppercase text-[var(--color-admin-text)]">
-          {editingId === "new" ? "Initialize Experience Node" : "Modify Experience Node"}
+          {editingId === "new" ? "Add Experience" : "Edit Experience"}
         </h3>
         <form onSubmit={handleSubmit} className="space-y-6 admin-body-md">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -156,7 +156,7 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
               <input className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={formData.icon || "work"} onChange={e => setFormData({ ...formData, icon: e.target.value })} />
             </div>
             <div className="col-span-1 md:col-span-2">
-              <label className="admin-label-bold block mb-2 uppercase">MISSION SCOPE (Points, one per line)</label>
+              <label className="admin-label-bold block mb-2 uppercase">RESPONSIBILITIES (Points, one per line)</label>
               <textarea rows={5} className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={pointsText} onChange={e => setPointsText(e.target.value)} />
             </div>
             <div className="col-span-1 md:col-span-2">
@@ -164,12 +164,12 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
               <input className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={techText} onChange={e => setTechText(e.target.value)} />
             </div>
             <div>
-              <label className="admin-label-bold block mb-2 uppercase">NODE INDEX (Order)</label>
+              <label className="admin-label-bold block mb-2 uppercase">DISPLAY ORDER</label>
               <input type="number" required className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] px-4 py-3 font-bold focus:outline-none focus:border-[var(--color-admin-mint)] transition-colors" value={formData.order ?? 0} onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })} />
             </div>
             
             <div className="col-span-1 md:col-span-2 mt-4 p-6 border-2 border-dashed border-[var(--color-admin-mint)] bg-[var(--color-admin-surface-container)] relative">
-              <label className="admin-label-bold block mb-4 uppercase text-[var(--color-admin-mint)]">OFFER LETTER / PROOF OF SYNC (Optional)</label>
+              <label className="admin-label-bold block mb-4 uppercase text-[var(--color-admin-mint)]">OFFER LETTER / PROOF (Optional)</label>
               {formData.offerLetterUrl ? (
                 <div className="flex flex-col sm:flex-row items-center gap-6">
                   <div className="w-48 h-32 relative border-4 border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] overflow-hidden neo-shadow-sm group">
@@ -189,7 +189,7 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
             <div className="flex items-center">
               <label className="flex items-center gap-3 cursor-pointer mt-8 group">
                 <input type="checkbox" className="w-6 h-6 border-2 border-[var(--color-admin-border)] checked:bg-[var(--color-admin-mint)] appearance-none relative checked:after:content-[''] checked:after:absolute checked:after:w-2 checked:after:h-4 checked:after:border-r-4 checked:after:border-b-4 checked:after:border-[var(--color-admin-text)] checked:after:rotate-45 checked:after:left-[6px] checked:after:top-[-2px] bg-[var(--color-admin-surface-container)] cursor-pointer" checked={formData.isVisible ?? true} onChange={e => setFormData({ ...formData, isVisible: e.target.checked })} />
-                <span className="admin-label-bold uppercase group-hover:text-[var(--color-admin-mint)] transition-colors">NODE IS VISIBLE</span>
+                <span className="admin-label-bold uppercase group-hover:text-[var(--color-admin-mint)] transition-colors">ENTRY IS VISIBLE</span>
               </label>
             </div>
           </div>
@@ -197,11 +197,11 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
           <div className="flex flex-col sm:flex-row justify-end gap-4 mt-8 pt-8 border-t-4 border-[var(--color-admin-border)]">
             <button type="button" onClick={resetForm} className="bg-[var(--color-admin-surface-container)] border-4 border-[var(--color-admin-border)] px-6 py-3 font-bold uppercase hover:translate-x-1 hover:translate-y-1 transition-transform flex items-center gap-2">
               <span className="material-symbols-outlined text-[18px]">close</span>
-              Abort
+              Cancel
             </button>
             <button type="submit" disabled={isLoading} className="bg-[var(--color-admin-mint)] border-4 border-[var(--color-admin-border)] px-8 py-3 font-bold uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-2 disabled:opacity-50">
               <span className="material-symbols-outlined text-[18px]">save</span>
-              {isLoading ? "SYNCING..." : "COMMIT NODE"}
+              {isLoading ? "SAVING..." : "SAVE ENTRY"}
             </button>
           </div>
         </form>
@@ -217,8 +217,8 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
       <div className="w-full bg-[var(--color-admin-pink)] text-white py-2 border-y-4 border-[var(--color-admin-border)] mb-8 overflow-hidden">
         <div className="whitespace-nowrap overflow-hidden inline-block animate-[marquee_20s_linear_infinite]">
           <span className="admin-label-bold text-sm tracking-widest uppercase">
-            SYSTEM UPDATE COMPLETED /// LATEST DEPLOYMENT: NEURAL-ROUTING V.4.2 /// ACTIVE UPTIME: 99.9% /// NEW NODE DISCOVERED IN SECTOR 7G /// CONNECTING TO BIO-HUB /// 
-            SYSTEM UPDATE COMPLETED /// LATEST DEPLOYMENT: NEURAL-ROUTING V.4.2 /// ACTIVE UPTIME: 99.9% /// NEW NODE DISCOVERED IN SECTOR 7G /// CONNECTING TO BIO-HUB ///
+            SYSTEM UPDATE COMPLETED /// LATEST DEPLOYMENT V.4.2 /// ACTIVE UPTIME: 99.9% /// NEW ENTRY DISCOVERED /// CONNECTING TO SERVER /// 
+            SYSTEM UPDATE COMPLETED /// LATEST DEPLOYMENT V.4.2 /// ACTIVE UPTIME: 99.9% /// NEW ENTRY DISCOVERED /// CONNECTING TO SERVER ///
           </span>
         </div>
       </div>
@@ -226,16 +226,16 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
       {/* BIONIC CAREER TIMELINE HEADER */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12 relative z-10">
         <div className="lg:col-span-8 bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-          <h2 className="font-display-lg text-[48px] lg:text-[64px] uppercase leading-none mb-4 text-[var(--color-admin-text)]">CAREER INFRASTRUCTURE</h2>
+          <h2 className="font-display-lg text-[48px] lg:text-[64px] uppercase leading-none mb-4 text-[var(--color-admin-text)]">CAREER TIMELINE</h2>
           <p className="admin-body-lg text-[var(--color-admin-muted)] max-w-2xl">
-            Mapping the growth cycles and neural expansions of the professional matrix. Each node represents a successful bio-integration and architectural deployment.
+            Mapping professional growth and experience. Each entry represents a career milestone.
           </p>
           <div className="mt-8 flex flex-wrap gap-4 items-center">
             <button className="bg-[var(--color-admin-mint)] w-full sm:w-auto text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase">
               Generate Report
             </button>
             <button onClick={handleAdd} className="bg-[var(--color-admin-yellow)] w-full sm:w-auto justify-center text-black border-4 border-[var(--color-admin-border)] px-6 py-3 admin-label-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all uppercase flex items-center gap-2">
-              <span className="material-symbols-outlined">add</span> New Node
+              <span className="material-symbols-outlined">add</span> Add Experience
             </button>
             <label className="flex items-center gap-3 cursor-pointer group bg-[var(--color-admin-surface)] p-2 border-2 border-[var(--color-admin-border)] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all ml-auto">
               <input type="checkbox" className="w-5 h-5 border-2 border-[var(--color-admin-border)] checked:bg-[var(--color-admin-pink)] appearance-none relative checked:after:content-[''] checked:after:absolute checked:after:w-1.5 checked:after:h-3 checked:after:border-r-2 checked:after:border-b-2 checked:after:border-white checked:after:rotate-45 checked:after:left-[5px] checked:after:top-[-1px] bg-[var(--color-admin-surface-container)] cursor-pointer" checked={isSectionVisible} onChange={handleToggleSectionVisibility} />
@@ -256,7 +256,7 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
               <span className="admin-heading-md text-4xl text-white">{yearsField}</span>
             </div>
             <div className="flex justify-between items-end">
-              <span className="admin-label-bold text-white opacity-80 uppercase">Nodes Deployed</span>
+              <span className="admin-label-bold text-white opacity-80 uppercase">Roles</span>
               <span className="admin-heading-md text-4xl text-white">{data.length}</span>
             </div>
             <div className="flex justify-between items-end">
@@ -277,7 +277,7 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
         <div className="hidden lg:block absolute -left-[140px] top-0 w-32 h-32 z-20 pointer-events-none transform -rotate-12">
           <div className="bg-[var(--color-admin-mint)] border-4 border-[var(--color-admin-border)] p-2 rounded-xl shadow-lg relative">
             <img alt="Bionic Bird Mascot" className="w-full h-full object-contain" src="/images/admin/cyborg-bird.png" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-            <div className="absolute -top-4 -right-4 bg-[var(--color-admin-pink)] text-white admin-label-bold px-2 py-1 text-[10px] border-2 border-[var(--color-admin-border)]">BIONIC RECRUITER</div>
+            <div className="absolute -top-4 -right-4 bg-[var(--color-admin-pink)] text-white admin-label-bold px-2 py-1 text-[10px] border-2 border-[var(--color-admin-border)]">CAREER OVERVIEW</div>
           </div>
         </div>
 
@@ -312,19 +312,18 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
                   <div className="flex flex-col sm:flex-row gap-4 w-full xl:w-auto shrink-0">
                     <button onClick={() => handleEdit(item)} className="bg-[var(--color-admin-surface)] w-full sm:w-auto justify-center border-4 border-[var(--color-admin-border)] px-4 py-2 admin-label-bold hover:bg-[var(--color-admin-mint)] transition-all flex items-center gap-2 uppercase">
                       <span className="material-symbols-outlined text-[18px]">edit</span>
-                      Modify
+                      Edit
                     </button>
                     <button onClick={() => handleDelete(item._id)} className="bg-[var(--color-admin-surface)] w-full sm:w-auto justify-center border-4 border-[var(--color-admin-border)] px-4 py-2 admin-label-bold hover:bg-[var(--color-admin-pink)] hover:text-white transition-all flex items-center gap-2 uppercase">
                       <span className="material-symbols-outlined text-[18px]">delete</span>
-                      Wipe
+                      Delete
                     </button>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-                  {/* Mission Scope / Points */}
                   <div className="xl:col-span-2 p-4 border-4 border-[var(--color-admin-border)] bg-[var(--color-admin-surface-container)]">
-                    <span className="admin-label-bold block mb-4 uppercase opacity-60">MISSION SCOPE</span>
+                    <span className="admin-label-bold block mb-4 uppercase opacity-60">RESPONSIBILITIES</span>
                     <ul className="list-none space-y-3">
                       {item.points && item.points.map((point, idx) => (
                         <li key={idx} className="admin-body-md flex gap-3">
@@ -357,9 +356,9 @@ export default function ExperienceManager({ initialData, siteConfig }: { initial
         {data.length === 0 && (
           <div className="bg-[var(--color-admin-surface)] border-4 border-[var(--color-admin-border)] border-dashed p-12 flex flex-col items-center justify-center text-center mt-8">
             <span className="material-symbols-outlined text-6xl text-[var(--color-admin-muted)] mb-4">work_history</span>
-            <p className="admin-heading-md text-[var(--color-admin-muted)] uppercase">No Career Nodes Found</p>
+            <p className="admin-heading-md text-[var(--color-admin-muted)] uppercase">No Experience Entries Found</p>
             <button onClick={handleAdd} className="mt-6 bg-[var(--color-admin-mint)] text-black px-6 py-3 admin-label-bold uppercase flex items-center gap-2 border-4 border-[var(--color-admin-border)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-              INITIALIZE FIRST NODE
+              ADD FIRST EXPERIENCE
             </button>
           </div>
         )}
