@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { LANG_COLORS, styles } from '../../constants/devPipeline';
+import { LANG_COLORS, styles } from '../../constants/dev-pipeline';
 
 // ─── REPO CARD ──────────────────────────────────────────────────────────────
 export default function RepoCard({ repo, index }: any) {

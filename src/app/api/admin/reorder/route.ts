@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '@/lib/db/connection';
-import { apiError } from '@/lib/api-helpers';
+import { apiError, withAdminAuth } from '@/lib/api-helpers';
 import Project from '@/lib/db/models/Project';
 import Certificate from '@/lib/db/models/Certificate';
 import TechStack from '@/lib/db/models/TechStack';
@@ -32,54 +32,54 @@ const MODEL_MAP: Record<string, mongoose.Model<any>> = {
  * }
  */
 export async function PATCH(request: NextRequest) {
-  try {
-    await connectDB();
-
-    let body: { collection?: string; items?: Array<{ id: string; order: number }> };
+  return withAdminAuth(request, async () => {
     try {
-      body = await request.json();
-    } catch {
-      return apiError('Invalid JSON body.', 400);
-    }
+      let body: { collection?: string; items?: Array<{ id: string; order: number }> };
+      try {
+        body = await request.json();
+      } catch {
+        return apiError('Invalid JSON body.', 400);
+      }
 
-    const { collection, items } = body;
+      const { collection, items } = body;
 
-    if (!collection || typeof collection !== 'string') {
-      return apiError('"collection" field is required.', 400);
-    }
+      if (!collection || typeof collection !== 'string') {
+        return apiError('"collection" field is required.', 400);
+      }
 
-    const Model = MODEL_MAP[collection.toLowerCase()];
-    if (!Model) {
-      return apiError(
-        `Unknown collection "${collection}". Valid options: ${Object.keys(MODEL_MAP).join(', ')}.`,
-        400
-      );
-    }
+      const Model = MODEL_MAP[collection.toLowerCase()];
+      if (!Model) {
+        return apiError(
+          `Unknown collection "${collection}". Valid options: ${Object.keys(MODEL_MAP).join(', ')}.`,
+          400
+        );
+      }
 
-    if (!Array.isArray(items) || items.length === 0) {
-      return apiError('"items" must be a non-empty array of { id, order } objects.', 400);
-    }
+      if (!Array.isArray(items) || items.length === 0) {
+        return apiError('"items" must be a non-empty array of { id, order } objects.', 400);
+      }
 
-    // Execute all order updates in parallel
-    const updates = await Promise.all(
-      items.map(({ id, order }) =>
-        Model.findByIdAndUpdate(
-          id,
-          { $set: { order } },
-          { new: false, runValidators: false }
+      // Execute all order updates in parallel
+      const updates = await Promise.all(
+        items.map(({ id, order }) =>
+          Model.findByIdAndUpdate(
+            id,
+            { $set: { order } },
+            { new: false, runValidators: false }
+          )
         )
-      )
-    );
+      );
 
-    const updated = updates.filter(Boolean).length;
+      const updated = updates.filter(Boolean).length;
 
-    return NextResponse.json({
-      success: true,
-      data: { updated, total: items.length },
-    });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Reorder failed';
-    console.error('[PATCH /api/admin/reorder]', message);
-    return apiError(`Reorder failed: ${message}`, 500);
-  }
+      return NextResponse.json({
+        success: true,
+        data: { updated, total: items.length },
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Reorder failed';
+      console.error('[PATCH /api/admin/reorder]', message);
+      return apiError(`Reorder failed: ${message}`, 500);
+    }
+  });
 }

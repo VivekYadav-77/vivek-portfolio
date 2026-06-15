@@ -42,9 +42,13 @@ export async function POST(request: NextRequest) {
 
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
-    const folder = (formData.get('folder') as string) || 'general';
+    let folder = (formData.get('folder') as string) || 'general';
     const uploadType = (formData.get('type') as string) || 'image';
-    const filename = (formData.get('filename') as string) || `upload_${Date.now()}`;
+    let filename = (formData.get('filename') as string) || `upload_${Date.now()}`;
+
+    // Sanitize folder and filename
+    folder = folder.replace(/[^a-zA-Z0-9_-]/g, '');
+    filename = filename.replace(/[^a-zA-Z0-9_-]/g, '');
 
     if (!file) {
       return apiError('No file provided. Include a "file" field in the form data.', 400);
@@ -62,6 +66,9 @@ export async function POST(request: NextRequest) {
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
+    // ── Magic byte validation ────────────────────────────────────────────────
+    const header = buffer.toString('hex', 0, 4).toUpperCase();
+    
     // ── Handle image upload ──────────────────────────────────────────────────
     if (uploadType === 'image') {
       if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
@@ -69,6 +76,15 @@ export async function POST(request: NextRequest) {
           `Unsupported image type: "${file.type}". Allowed: jpeg, png, webp, gif.`,
           415
         );
+      }
+
+      const isValidImage = header.startsWith('FFD8FF') || // JPEG
+                           header.startsWith('89504E47') || // PNG
+                           header.startsWith('47494638') || // GIF
+                           header.startsWith('52494646');   // WebP (RIFF)
+                           
+      if (!isValidImage) {
+        return apiError('Invalid image file signature.', 415);
       }
 
       const result = await uploadImage(buffer, folder);
@@ -80,6 +96,10 @@ export async function POST(request: NextRequest) {
       if (file.type !== 'application/pdf') {
         return apiError('Only PDF files are allowed for type "pdf".', 415);
       }
+      
+      if (!header.startsWith('25504446')) { // %PDF
+        return apiError('Invalid PDF file signature.', 415);
+      }
 
       const result = await uploadPDF(buffer, filename);
       return NextResponse.json({ success: true, data: result }, { status: 200 });
@@ -90,7 +110,7 @@ export async function POST(request: NextRequest) {
     const message =
       error instanceof Error ? error.message : 'Upload failed';
     console.error('[POST /api/admin/upload]', message);
-    return apiError(`Upload failed: ${message}`, 500);
+    return apiError(`Upload failed. Please try again.`, 500);
   }
 }
 
@@ -115,6 +135,10 @@ export async function DELETE(request: NextRequest) {
     if (!publicId || typeof publicId !== 'string') {
       return apiError('publicId is required.', 400);
     }
+    
+    if (!publicId.startsWith('portfolio/')) {
+      return apiError('Invalid publicId. Asset must belong to the portfolio.', 400);
+    }
 
     const deleted = await deleteAsset(publicId, resourceType);
     if (!deleted) {
@@ -129,6 +153,6 @@ export async function DELETE(request: NextRequest) {
     const message =
       error instanceof Error ? error.message : 'Delete failed';
     console.error('[DELETE /api/admin/upload]', message);
-    return apiError(`Delete failed: ${message}`, 500);
+    return apiError(`Delete failed. Please try again.`, 500);
   }
 }

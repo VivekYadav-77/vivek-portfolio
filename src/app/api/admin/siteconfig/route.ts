@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { ok, apiError, parseBody, withDB } from '@/lib/api-helpers';
+import { ok, apiError, parseBody, withAdminAuth } from '@/lib/api-helpers';
 import SiteConfig from '@/lib/db/models/SiteConfig';
 
 /**
@@ -9,7 +9,7 @@ import SiteConfig from '@/lib/db/models/SiteConfig';
  * Admin-only endpoint.
  */
 export async function GET(request: NextRequest) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const config = await SiteConfig.findOne().lean();
     if (!config) {
       return apiError('Site configuration not found. Create one first via POST.', 404);
@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
  * Fails if one already exists — use PATCH to update.
  */
 export async function POST(request: NextRequest) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const existing = await SiteConfig.findOne();
     if (existing) {
       return apiError(
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
  * Creates one if it doesn't exist yet (upsert).
  */
 export async function PATCH(request: NextRequest) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const body = await parseBody(request);
     if (!body) {
       return apiError('Request body is required.', 400);
@@ -78,3 +78,4 @@ export async function PATCH(request: NextRequest) {
     return ok(config);
   });
 }
+

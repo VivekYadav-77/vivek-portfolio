@@ -1,4 +1,4 @@
-import { ok, apiError, parseBody, withDB, isValidObjectId } from '@/lib/api-helpers';
+import { ok, apiError, parseBody, withAdminAuth, isValidObjectId } from '@/lib/api-helpers';
 import { validateData, achievementSchema } from '@/lib/validations';
 import Achievement from '@/lib/db/models/Achievement';
 import { deleteAssetByUrl } from '@/lib/cloudinary';
@@ -11,7 +11,7 @@ type RouteContext = { params: Promise<{ id: string }> };
  * Returns a single achievement by ID.
  */
 export async function GET(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
     if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
 
@@ -27,7 +27,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
  * Partially updates an achievement.
  */
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
     if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
 
@@ -69,7 +69,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
  * Deletes an achievement.
  */
 export async function DELETE(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
     if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
 

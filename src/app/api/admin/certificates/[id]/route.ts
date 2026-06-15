@@ -5,7 +5,7 @@
  * DELETE /api/admin/certificates/[id]  — Delete a certificate.
  */
 
-import { ok, apiError, parseBody, withDB, isValidObjectId } from '@/lib/api-helpers';
+import { ok, apiError, parseBody, withAdminAuth, isValidObjectId } from '@/lib/api-helpers';
 import { validateData, certificateSchema } from '@/lib/validations';
 import Certificate from '@/lib/db/models/Certificate';
 import { deleteAssetByUrl } from '@/lib/cloudinary';
@@ -20,7 +20,7 @@ type RouteContext = { params: Promise<{ id: string }> };
  * @returns 200 with the certificate document, 400 for invalid ID, or 404 if not found.
  */
 export async function GET(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
 
     if (!isValidObjectId(id)) {
@@ -44,7 +44,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
  * @returns 200 with the updated document, 400 for invalid ID/body, or 404 if not found.
  */
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
 
     if (!isValidObjectId(id)) {
@@ -119,7 +119,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
  * @returns 200 with `{ deleted: true }`, 400 for invalid ID, or 404 if not found.
  */
 export async function DELETE(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
 
     if (!isValidObjectId(id)) {

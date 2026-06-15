@@ -1,4 +1,4 @@
-import { ok, apiError, parseBody, withDB, isValidObjectId } from '@/lib/api-helpers';
+import { ok, apiError, parseBody, withAdminAuth, isValidObjectId } from '@/lib/api-helpers';
 import { validateData, techStackSchema } from '@/lib/validations';
 import TechStack from '@/lib/db/models/TechStack';
 import type { NextRequest } from 'next/server';
@@ -10,7 +10,7 @@ type RouteContext = { params: Promise<{ id: string }> };
  * Returns a single tech stack item by ID.
  */
 export async function GET(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
     if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
 
@@ -26,7 +26,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
  * Partially updates a tech stack item.
  */
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
     if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
 
@@ -58,7 +58,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
  * Deletes a tech stack item.
  */
 export async function DELETE(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
     if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
 

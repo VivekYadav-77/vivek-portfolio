@@ -1,4 +1,4 @@
-import { list, ok, apiError, parseBody, withDB } from '@/lib/api-helpers';
+import { list, ok, apiError, parseBody, withAdminAuth } from '@/lib/api-helpers';
 import { validateData, experienceSchema } from '@/lib/validations';
 import Experience from '@/lib/db/models/Experience';
 import type { NextRequest } from 'next/server';
@@ -8,7 +8,7 @@ import type { NextRequest } from 'next/server';
  * Returns ALL experience entries (including hidden) sorted by order ascending.
  */
 export async function GET(request: NextRequest) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const docs = await Experience.find().sort({ order: 1 }).lean();
     return list(docs, docs.length);
   });
@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
  * Creates a new experience entry. Validates body against experienceSchema.
  */
 export async function POST(request: NextRequest) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const body = await parseBody(request);
     if (body === null) return apiError('Request body is required.', 400);
 
@@ -37,3 +37,4 @@ export async function POST(request: NextRequest) {
     return ok(doc, 201);
   });
 }
+

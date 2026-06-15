@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ISiteConfigDoc, ISiteConfig } from "@/types";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
-import { deleteCloudinaryAsset } from "@/components/Admin/cloudinary-utils";
+import { deleteCloudinaryAsset } from "@/utils/cloudinary-helpers";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 export default function ConfigManager({ initialData }: { initialData: ISiteConfigDoc | null }) {

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ICertificateDoc, ICertificate } from "@/types";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
-import { deleteCloudinaryAsset } from "@/components/Admin/cloudinary-utils";
+import { deleteCloudinaryAsset } from "@/utils/cloudinary-helpers";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 
 export default function CertManager({ initialData }: { initialData: ICertificateDoc[] }) {

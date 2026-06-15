@@ -1,16 +1,16 @@
 import { connectDB } from "@/lib/db/connection";
 import { SiteConfig, Project, TechStack, Certificate, Experience, Education, Achievement } from "@/lib/db/models";
-import Navbar from "@/components/Navbar/Navbar";
-import Hero from "@/components/Hero/Hero";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
 import HelpWidget from "@/components/HelpWidget/HelpWidget";
-import Stack from "@/components/Stack/Stack";
-import ExperienceSection from "@/components/Experience/Experience";
-import EducationSection from "@/components/Education/Education";
-import Projects from "@/components/Projects/Projects";
-import AchievementsSection from "@/components/Achievements/Achievements";
-import Certs from "@/components/Certs/Certs";
-import DevPipeline from "@/components/DevPipeline/DevPipeline";
-import Footer from "@/components/Footer/Footer";
+import Stack from "@/components/Stack";
+import ExperienceSection from "@/components/Experience";
+import EducationSection from "@/components/Education";
+import Projects from "@/components/Projects";
+import AchievementsSection from "@/components/Achievements";
+import Certs from "@/components/Certs";
+import DevPipeline from "@/components/DevPipeline";
+import Footer from "@/components/Footer";
 
 export const dynamic = "force-dynamic";
 

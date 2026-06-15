@@ -4,7 +4,7 @@
  * POST /api/admin/projects  — Create a new project.
  */
 
-import { ok, list, apiError, parseBody, withDB } from '@/lib/api-helpers';
+import { ok, list, apiError, parseBody, withAdminAuth } from '@/lib/api-helpers';
 import { validateData, projectSchema } from '@/lib/validations';
 import Project from '@/lib/db/models/Project';
 import type { NextRequest } from 'next/server';
@@ -14,7 +14,7 @@ import type { NextRequest } from 'next/server';
  * Returns all projects (visible and hidden), sorted by `order` ascending.
  */
 export async function GET(request: NextRequest) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const docs = await Project.find().sort({ order: 1 }).lean();
 
     return list(docs, docs.length);
@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
  * @returns 201 with the created project, or 400 with validation field errors.
  */
 export async function POST(request: NextRequest) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const body = await parseBody(request);
 
     if (body === null) {
@@ -74,3 +74,4 @@ export async function POST(request: NextRequest) {
     return ok(doc, 201);
   });
 }
+

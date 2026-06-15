@@ -1,4 +1,4 @@
-import { ok, apiError, parseBody, withDB, isValidObjectId } from '@/lib/api-helpers';
+import { ok, apiError, parseBody, withAdminAuth, isValidObjectId } from '@/lib/api-helpers';
 import { validateData, educationSchema } from '@/lib/validations';
 import Education from '@/lib/db/models/Education';
 import type { NextRequest } from 'next/server';
@@ -10,7 +10,7 @@ type RouteContext = { params: Promise<{ id: string }> };
  * Returns a single education entry by ID.
  */
 export async function GET(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
     if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
 
@@ -26,7 +26,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
  * Partially updates an education entry.
  */
 export async function PATCH(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
     if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
 
@@ -58,7 +58,7 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
  * Deletes an education entry.
  */
 export async function DELETE(request: NextRequest, { params }: RouteContext) {
-  return withDB(request, async () => {
+  return withAdminAuth(request, async () => {
     const { id } = await params;
     if (!isValidObjectId(id)) return apiError('Invalid ID format.', 400);
 

@@ -7,6 +7,7 @@ import Education from '@/lib/db/models/Education';
 import Experience from '@/lib/db/models/Experience';
 import Achievement from '@/lib/db/models/Achievement';
 import SiteConfig from '@/lib/db/models/SiteConfig';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 /**
  * GET /api/public/portfolio
@@ -25,6 +26,23 @@ import SiteConfig from '@/lib/db/models/SiteConfig';
  */
 export async function GET(request: NextRequest) {
   try {
+    // ── Rate limiting (30 requests per minute per IP) ──────────────────────
+    const clientIp = getClientIp(request);
+    const { allowed, remaining, resetTime } = checkRateLimit(`portfolio:${clientIp}`, 30, 60_000);
+    if (!allowed) {
+      const retryAfter = Math.ceil((resetTime - Date.now()) / 1000);
+      return NextResponse.json(
+        { success: false, error: 'Too many requests. Please try again later.' },
+        {
+          status: 429,
+          headers: {
+            'Retry-After': String(retryAfter),
+            'X-RateLimit-Remaining': '0',
+          },
+        }
+      );
+    }
+
     await connectDB();
 
     // Fetch all collections in parallel for maximum performance

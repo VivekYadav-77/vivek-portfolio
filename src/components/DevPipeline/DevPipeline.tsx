@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { GITHUB_USERNAME, CACHE_KEY, CACHE_DURATION, ERROR_CACHE_DURATION, styles } from '../../constants/devPipeline';
+import { GITHUB_USERNAME, CACHE_KEY, CACHE_DURATION, ERROR_CACHE_DURATION, styles } from '../../constants/dev-pipeline';
 import DevQuotesFallback from '../DevQuotesFallback/DevQuotesFallback';
 import RepoCard from '../RepoCard/RepoCard';
 

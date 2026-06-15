@@ -7,6 +7,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '@/lib/db/connection';
 import type { ApiErrorResponse } from '@/types';
+import { verifyToken } from '@/lib/auth';
 
 // ── Response helpers ─────────────────────────────────────────────────────────
 
@@ -99,6 +100,21 @@ export async function withDB(
 
     return apiError('An unexpected server error occurred.', 500);
   }
+}
+
+/**
+ * Wraps an admin API route with authentication verification.
+ * Use this in every admin API route handler.
+ */
+export async function withAdminAuth(
+  request: NextRequest,
+  handler: () => Promise<NextResponse>
+): Promise<NextResponse> {
+  const token = request.cookies.get('admin_token')?.value;
+  if (!token) return apiError('Unauthorized.', 401);
+  const decoded = verifyToken(token);
+  if (!decoded) return apiError('Invalid or expired session.', 401);
+  return withDB(request, handler);
 }
 
 // ── ID validation ────────────────────────────────────────────────────────────

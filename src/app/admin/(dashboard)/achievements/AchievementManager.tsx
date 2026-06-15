@@ -4,7 +4,7 @@ import { useState } from "react";
 import { IAchievementDoc, IAchievement, ISiteConfigDoc } from "@/types";
 import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
 import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
-import { deleteCloudinaryAsset } from "@/components/Admin/cloudinary-utils";
+import { deleteCloudinaryAsset } from "@/utils/cloudinary-helpers";
 
 export default function AchievementManager({ initialData, siteConfig }: { initialData: IAchievementDoc[], siteConfig?: ISiteConfigDoc }) {
   const { showAlert, showConfirm } = useAdminNotification();

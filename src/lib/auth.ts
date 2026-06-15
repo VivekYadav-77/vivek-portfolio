@@ -10,7 +10,7 @@ const TOKEN_ISSUER = 'vivek-portfolio';
 const TOKEN_SUBJECT = 'admin-auth';
 
 /** Token lifetime. */
-const TOKEN_EXPIRY = '7d';
+const TOKEN_EXPIRY = '24h';
 
 /** bcrypt salt rounds for password hashing. */
 const BCRYPT_SALT_ROUNDS = 12;
@@ -49,6 +49,7 @@ export function signToken(payload: object): string {
     expiresIn: TOKEN_EXPIRY,
     issuer: TOKEN_ISSUER,
     subject: TOKEN_SUBJECT,
+    algorithm: 'HS256',
   };
 
   return jwt.sign(payload, secret, options);
@@ -80,6 +81,7 @@ export function verifyToken(token: string): DecodedToken | null {
     const decoded = jwt.verify(token, secret, {
       issuer: TOKEN_ISSUER,
       subject: TOKEN_SUBJECT,
+      algorithms: ['HS256'],
     });
 
     // jwt.verify can return a string for non-object payloads — guard against that

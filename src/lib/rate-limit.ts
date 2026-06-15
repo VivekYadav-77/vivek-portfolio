@@ -1,9 +1,10 @@
 /**
  * @fileoverview In-memory rate limiter for serverless API routes.
  *
- * Uses a sliding window approach with automatic cleanup of expired entries.
- * Suitable for single-instance deployments (Vercel, etc.).
- * For multi-instance production deployments, consider a Redis-backed solution.
+ * NOTE: This is an in-memory implementation that works well for a single Node.js process.
+ * If deploying to Vercel/serverless environments where instances spin up/down or scale
+ * horizontally, this rate limiter will not be global. For robust production rate limiting,
+ * consider a Redis-backed solution like @upstash/ratelimit.
  */
 
 interface RateLimitEntry {
@@ -88,6 +89,9 @@ export function checkRateLimit(
  * then falls back to `x-real-ip`, and finally a default value.
  */
 export function getClientIp(request: Request): string {
+  // NOTE: When trusting x-forwarded-for, ensure your deployment platform (e.g. Vercel)
+  // is setting this securely, otherwise it is vulnerable to IP spoofing.
+  // In Vercel, x-real-ip or x-forwarded-for are generally safe to read from middleware/edge.
   const forwarded = request.headers.get('x-forwarded-for');
   if (forwarded) {
     // x-forwarded-for can contain multiple IPs; the first is the client
