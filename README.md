@@ -1,42 +1,118 @@
 <div align="center">
-  <img src="public/logo.svg" alt="Portfolio Logo" width="120" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VivekYadav-77/vivek-portfolio/main/public/logo.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/VivekYadav-77/vivek-portfolio/main/public/logo.svg">
+  <img alt="Portfolio Logo" src="public/logo.svg" width="120">
+</picture>
+
+# Developer Portfolio & Cyber-Admin Ecosystem
+
+A modern, high-performance developer portfolio featuring a **custom-built Admin Dashboard** for managing content (projects, experiences, analytics, certificates) dynamically. Built with **Next.js 16, React 19, Tailwind CSS v4, and MongoDB**.
+
+[**Live Preview**](https://your-domain.com) • [**Admin Panel**](#)
+
 </div>
 
-# Developer Portfolio
+---
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+### 🌍 Frontend Public Portfolio
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/dashboard/frontend-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="public/dashboard/frontend-light.png">
+  <img alt="Frontend Portfolio Demo" src="public/dashboard/frontend-dark.png" style="border-radius: 8px; max-width: 100%; margin-bottom: 20px;">
+</picture>
 
-First, run the development server:
+### 🔐 Cyber-Admin Dashboard
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/dashboard/admin-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="public/dashboard/admin-light.png">
+  <img alt="Admin Dashboard Demo" src="public/dashboard/admin-dark.png" style="border-radius: 8px; max-width: 100%;">
+</picture>
 
+</div>
+
+---
+
+## 🚀 Features
+
+### 🌍 Frontend (Public Portfolio)
+- **Stunning UI/UX**: Designed with sleek aesthetics, micro-animations, and glassmorphism.
+- **Theme Toggling**: Seamless light/dark mode support (`next-themes`).
+- **Dynamic Content**: Projects, tech stack, education, and achievements are fetched straight from the database.
+- **Responsive**: Mobile-first design looking flawless on all screen sizes.
+
+### 🔐 Backend & Admin Dashboard (Cyber-Admin)
+- **Secure Authentication**: JWT-based authentication with `bcryptjs` password hashing.
+- **Content Management**: Add, edit, or delete projects, skills, certificates, and more on the fly without touching code.
+- **Traffic Analytics & Geolocation**: Built-in analytics tracking unique visitors, traffic charts, and location (country/city) natively leveraging Vercel IP headers.
+- **Image Uploads**: Integrated with `Cloudinary` for seamless asset management directly from the dashboard.
+- **Privacy-First Tracking**: User IPs are hashed using SHA-256 for GDPR-compliant traffic tracking.
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technology |
+|---|---|
+| **Framework** | Next.js 16.2 (App Router), React 19 |
+| **Styling & UI** | Tailwind CSS v4, Framer Motion |
+| **Database & ORM** | MongoDB, Mongoose |
+| **Authentication** | JSON Web Tokens (JWT), BcryptJS |
+| **Asset Management**| Cloudinary API |
+| **Validation** | Zod |
+
+---
+
+## ⚙️ Local Development Setup
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/VivekYadav-77/vivek-portfolio.git
+cd vivek-portfolio
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Environment Variables
+Create a `.env` file in the root directory and configure the following variables:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+# Database
+MONGODB_URI=your_mongodb_connection_string
 
-## Learn More
+# Authentication
+JWT_SECRET=your_super_secret_jwt_key
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=your_secure_password
 
-To learn more about Next.js, take a look at the following resources:
+# Cloudinary (For image uploads via Admin Panel)
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 4. Run the development server
+```bash
+npm run dev
+```
+Your application will be available at [http://localhost:3000](http://localhost:3000).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 📈 Vercel Deployment & Analytics
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is optimized for deployment on [Vercel](https://vercel.com). 
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Note on Analytics**: The custom traffic analytics dashboard relies on Vercel's Edge network headers (`x-vercel-ip-country`, `x-vercel-ip-city`). Once deployed to Vercel, the Geographic Region tracking on the Admin Dashboard will automatically begin capturing real traffic data.
+
+---
+
+<div align="center">
+  Built with ❤️ by Vivek Yadav
+</div>
