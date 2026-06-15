@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { DEV_QUOTES, styles } from '@/constants/dev-pipeline';
 
 // ─── ANIMATED QUOTES FALLBACK ──────────────────────────────────────────────
-export default function DevQuotesFallback() {
+export default function DevQuotesFallback({ status = "loading" }: { status?: string }) {
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState("in");
 
@@ -19,6 +19,18 @@ export default function DevQuotesFallback() {
   }, [idx]);
 
   const quote = DEV_QUOTES[idx];
+
+  // Determine the status message
+  let statusMessage = "Connecting to GitHub…";
+  let showSpinner = true;
+  
+  if (status === "error") {
+    statusMessage = "GitHub API limit reached. Showing cached quotes...";
+    showSpinner = false;
+  } else if (status === "empty") {
+    statusMessage = "No active repos found. Add 'active-dev' topic to your repos!";
+    showSpinner = false;
+  }
 
   return (
     <div style={styles.quotesWrapper as any}>
@@ -64,8 +76,8 @@ export default function DevQuotesFallback() {
 
       {/* Footer status */}
       <div style={styles.statusFooter as any}>
-        <div style={styles.spinnerRing as any} />
-        <span style={styles.statusText as any}>Connecting to GitHub…</span>
+        {showSpinner && <div style={styles.spinnerRing as any} />}
+        <span style={styles.statusText as any}>{statusMessage}</span>
       </div>
     </div>
   );

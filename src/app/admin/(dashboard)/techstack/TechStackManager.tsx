@@ -206,7 +206,10 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
               <CustomDropdown 
                 options={MATERIAL_ICONS}
                 value={formData.icon || ""}
-                onChange={(val) => setFormData({ ...formData, icon: val })}
+                onChange={(val, customIcon) => {
+                  const option = MATERIAL_ICONS.find(o => o.label === val || o.icon === val);
+                  setFormData({ ...formData, icon: customIcon !== undefined ? customIcon : (option ? option.icon : val) });
+                }}
                 placeholder="-- Select Icon --"
               />
             </div>
@@ -271,8 +274,12 @@ export default function TechStackManager({ initialData }: { initialData: ITechSt
                       activeIcon={item.icon || ""}
                       onChange={(val, customIcon) => {
                         const option = currentCategoryOptions.find(o => o.label.toLowerCase() === val.toLowerCase());
-                        handleItemChange(index, "name", val);
-                        handleItemChange(index, "icon", customIcon !== undefined ? customIcon : (option ? option.icon : ""));
+                        const newIcon = customIcon !== undefined ? customIcon : (option ? option.icon : "");
+                        setItemsList(prev => {
+                          const newItems = [...prev];
+                          newItems[index] = { ...newItems[index], name: val, icon: newIcon };
+                          return newItems;
+                        });
                       }}
                       placeholder="Search or Type Technology..."
                     />

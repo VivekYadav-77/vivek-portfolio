@@ -160,7 +160,7 @@ export default function DevPipeline({ isDark }: any) {
 
       {/* Content */}
       {showQuotes ? (
-        <DevQuotesFallback />
+        <DevQuotesFallback status={status} />
       ) : (
         <div style={styles.grid}>
           {repos.map((repo, i) => (

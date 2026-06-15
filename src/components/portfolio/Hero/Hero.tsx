@@ -277,15 +277,11 @@ export default function Hero({ owner, resumeUrl, heroSubtitle, whoamiMission, wh
             <img
               src={owner.avatarUrl || "/images/VYimage.jpeg"} 
               alt={owner.name}
-              className={`w-full h-full object-cover object-top transition-all duration-700 ease-out ${
-                isImageActive ? 'grayscale-0 opacity-100' : 'grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100'
-              }`}
+              className="w-full h-full object-cover object-top transition-all duration-700 ease-out opacity-100"
             />
 
             {/* Texture Overlays */}
-            <div className={`absolute inset-0 z-10 mix-blend-overlay pointer-events-none transition-opacity duration-700 ${
-              isImageActive ? 'opacity-10' : 'opacity-40 group-hover:opacity-10'
-            }`}>
+            <div className="absolute inset-0 z-10 mix-blend-overlay pointer-events-none transition-opacity duration-700 opacity-10">
               <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
             </div>
 

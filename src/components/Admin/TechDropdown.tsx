@@ -301,9 +301,9 @@ export const ALL_DEVICONS = Array.from(
 export function CustomDropdown({ options, value, activeIcon, onChange, placeholder }: { options: {icon: string, label: string}[], value: string, activeIcon?: string, onChange: (v: string, customIcon?: string) => void, placeholder: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const isPreset = !value || options.some(o => o.label.toLowerCase() === value.toLowerCase());
+  const isPreset = !value || options.some(o => o.label.toLowerCase() === value.toLowerCase() || o.icon === value);
   const [isCustom, setIsCustom] = useState(!isPreset);
-  const selectedOption = options.find(o => o.label.toLowerCase() === value.toLowerCase());
+  const selectedOption = options.find(o => o.label.toLowerCase() === value.toLowerCase() || o.icon === value);
   const renderIcon = selectedOption ? selectedOption.icon : (activeIcon || "");
 
   const [localCustomName, setLocalCustomName] = useState(value && !isPreset ? value : "");
@@ -315,7 +315,7 @@ export function CustomDropdown({ options, value, activeIcon, onChange, placehold
         <div>
            <label className="block text-xs font-bold mb-1 opacity-80 uppercase tracking-wider">Tech Name</label>
            <input 
-             className="admin-input flex-1 w-full text-sm"
+             className="admin-input flex-1 w-full text-sm placeholder:text-gray-500! placeholder:opacity-100!"
              value={localCustomName}
              onChange={e => setLocalCustomName(e.target.value)}
              placeholder="e.g. My Framework"
@@ -334,7 +334,7 @@ export function CustomDropdown({ options, value, activeIcon, onChange, placehold
              )}
            </label>
            <input 
-             className="admin-input flex-1 w-full text-sm"
+             className="admin-input flex-1 w-full text-sm placeholder:text-gray-500! placeholder:opacity-100!"
              value={localCustomIcon}
              onChange={e => setLocalCustomIcon(e.target.value)}
              placeholder="e.g. devicon-react-original OR api"
@@ -382,7 +382,7 @@ export function CustomDropdown({ options, value, activeIcon, onChange, placehold
          <span className="truncate opacity-90 flex items-center gap-2 flex-1 min-w-0">
            {renderIcon && renderIcon.startsWith("devicon-") && <i className={`${renderIcon} colored text-xl shrink-0`}></i>}
            {renderIcon && !renderIcon.startsWith("devicon-") && !renderIcon.includes(" ") && !renderIcon.includes("/") && <span className="material-symbols-outlined text-xl shrink-0">{renderIcon}</span>}
-           <span className="truncate">{value ? options.find(o => o.label.toLowerCase() === value.toLowerCase())?.label || value : placeholder}</span>
+           <span className="truncate">{value ? options.find(o => o.label.toLowerCase() === value.toLowerCase() || o.icon === value)?.label || value : placeholder}</span>
          </span>
          <span className="material-symbols-outlined shrink-0">{isOpen ? 'expand_less' : 'expand_more'}</span>
        </div>
@@ -396,7 +396,7 @@ export function CustomDropdown({ options, value, activeIcon, onChange, placehold
                    autoFocus
                    type="text" 
                    placeholder="Type to search options..." 
-                   className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] p-2 text-[var(--color-admin-text)] admin-body-md outline-none focus:border-[var(--color-admin-primary)] transition-colors"
+                   className="w-full bg-[var(--color-admin-surface-container)] border-2 border-[var(--color-admin-border)] p-2 text-[var(--color-admin-text)] admin-body-md outline-none focus:border-[var(--color-admin-primary)] transition-colors placeholder:text-gray-500! placeholder:opacity-100!"
                    value={searchQuery}
                    onChange={e => setSearchQuery(e.target.value)}
                    onClick={e => e.stopPropagation()}
