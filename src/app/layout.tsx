@@ -24,8 +24,9 @@ export const metadata: Metadata = {
   },
 };
 
-import { ThemeProvider } from "@/components/ThemeToggle/ThemeProvider";
-import { ColorThemeProvider } from "@/components/ThemeToggle/ColorThemeProvider";
+import { ThemeProvider } from "@/components/portfolio/ThemeToggle/ThemeProvider";
+import { ColorThemeProvider } from "@/components/portfolio/ThemeToggle/ColorThemeProvider";
+import AnalyticsTracker from "@/components/portfolio/AnalyticsTracker";
 
 export default function RootLayout({
   children,
@@ -59,6 +60,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <AnalyticsTracker />
         <ColorThemeProvider>
           <ThemeProvider
             attribute="class"

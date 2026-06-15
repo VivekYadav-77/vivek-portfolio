@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { IEducationDoc, IEducation, ISiteConfigDoc } from "@/types";
-import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
+import { useAdminNotification } from "@/components/admin/AdminNotificationContext";
 
 export default function EducationManager({ initialData, siteConfig }: { initialData: IEducationDoc[], siteConfig?: ISiteConfigDoc }) {
   const { showAlert, showConfirm } = useAdminNotification();

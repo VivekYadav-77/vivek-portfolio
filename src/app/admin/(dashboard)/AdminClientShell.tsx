@@ -4,9 +4,9 @@ import { useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LogoutButton from "./LogoutButton";
-import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
-import ColorThemeToggle from "@/components/ThemeToggle/ColorThemeToggle";
-import { AdminNotificationProvider } from "@/components/Admin/AdminNotificationContext";
+import ThemeToggle from "@/components/portfolio/ThemeToggle/ThemeToggle";
+import ColorThemeToggle from "@/components/portfolio/ThemeToggle/ColorThemeToggle";
+import { AdminNotificationProvider } from "@/components/admin/AdminNotificationContext";
 
 interface NavLink {
   name: string;

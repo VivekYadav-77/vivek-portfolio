@@ -2,9 +2,9 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { ITechStackDoc, ITechStack, ITechItem, IProjectDoc } from "@/types";
-import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
+import { useAdminNotification } from "@/components/admin/AdminNotificationContext";
 
-import { ALL_DEVICONS, CustomDropdown, CATEGORY_TO_DEVICONS, MATERIAL_ICONS } from "@/components/Admin/TechDropdown";
+import { ALL_DEVICONS, CustomDropdown, CATEGORY_TO_DEVICONS, MATERIAL_ICONS } from "@/components/admin/TechDropdown";
 
 const CATEGORY_PRESETS = [
   { icon: "Frontend / UI", label: "Frontend / UI" },

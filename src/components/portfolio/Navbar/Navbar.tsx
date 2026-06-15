@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import ColorThemeToggle from '../ThemeToggle/ColorThemeToggle';
 import { INavLink } from '@/types';
-import { getDownloadUrl } from '../../utils/helpers';
+import { getDownloadUrl } from '@/utils/helpers';
 
 interface NavbarProps {
   navLinks: INavLink[];

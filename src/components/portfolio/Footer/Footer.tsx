@@ -1,8 +1,8 @@
 "use client";
 import { useState, useEffect, useRef } from 'react';
-import { useRotatingTypewriter } from '../../hooks/useTypewriter';
+import { useRotatingTypewriter } from '@/hooks/useTypewriter';
 import ContactForm from '../ContactForm/ContactForm';
-import { getDownloadUrl } from '../../utils/helpers';
+import { getDownloadUrl } from '@/utils/helpers';
 
 export default function Footer({ owner, resumeUrl }: any) {
   const [showResumeMenu, setShowResumeMenu] = useState(false);

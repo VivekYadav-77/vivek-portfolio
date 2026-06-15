@@ -14,6 +14,7 @@ export { default as Education } from './Education';
 export { default as Experience } from './Experience';
 export { default as Achievement } from './Achievement';
 export { default as SiteConfig } from './SiteConfig';
+export { default as Analytics } from './Analytics';
 
 // Re-export document interfaces for convenience
 export type { ProjectDocument } from './Project';
@@ -23,3 +24,4 @@ export type { EducationDocument } from './Education';
 export type { ExperienceDocument } from './Experience';
 export type { AchievementDocument } from './Achievement';
 export type { SiteConfigDocument } from './SiteConfig';
+export type { AnalyticsDocument } from './Analytics';

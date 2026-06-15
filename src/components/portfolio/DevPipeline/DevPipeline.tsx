@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-import { GITHUB_USERNAME, CACHE_KEY, CACHE_DURATION, ERROR_CACHE_DURATION, styles } from '../../constants/dev-pipeline';
-import DevQuotesFallback from '../DevQuotesFallback/DevQuotesFallback';
-import RepoCard from '../RepoCard/RepoCard';
+import { GITHUB_USERNAME, CACHE_KEY, CACHE_DURATION, ERROR_CACHE_DURATION, styles } from '@/constants/dev-pipeline';
+import DevQuotesFallback from '@/components/portfolio/DevQuotesFallback';
+import RepoCard from '@/components/portfolio/RepoCard';
 
 // ─── MAIN COMPONENT ─────────────────────────────────────────────────────────
 export default function DevPipeline({ isDark }: any) {

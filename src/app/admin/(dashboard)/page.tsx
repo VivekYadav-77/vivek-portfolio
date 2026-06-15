@@ -6,9 +6,10 @@ import {
   Education,
   Experience,
   Achievement,
+  Analytics,
 } from "@/lib/db/models";
-import ScrambleText from "@/components/ScrambleText/ScrambleText";
-import ParticleCanvas from "@/components/Admin/ParticleCanvas";
+import ScrambleText from "@/components/portfolio/ScrambleText/ScrambleText";
+import ParticleCanvas from "@/components/admin/ParticleCanvas";
 import ClientDecorations from "./ClientDecorations";
 
 export const dynamic = "force-dynamic";
@@ -68,6 +69,15 @@ const STAT_META = [
     hoverBorder: "group-hover:border-[var(--color-admin-pink)]",
     description: "Manage your key career milestones and awards."
   },
+  { 
+    name: "Analytics", 
+    icon: "query_stats",            
+    link: "/admin/analytics",   
+    sticker: "TRAFFIC",  
+    color: "bg-[var(--color-admin-yellow)]", 
+    hoverBorder: "group-hover:border-[var(--color-admin-yellow)]",
+    description: "Monitor visitor traffic and location data."
+  },
 ];
 
 export default async function AdminDashboard() {
@@ -80,6 +90,7 @@ export default async function AdminDashboard() {
     educationCount,
     experienceCount,
     achievementsCount,
+    analyticsCount,
   ] = await Promise.all([
     Project.countDocuments(),
     Certificate.countDocuments(),
@@ -87,10 +98,12 @@ export default async function AdminDashboard() {
     Education.countDocuments(),
     Experience.countDocuments(),
     Achievement.countDocuments(),
+    Analytics.countDocuments(),
   ]);
 
-  const counts = [projectsCount, certificatesCount, techStackCount, educationCount, experienceCount, achievementsCount];
-  const totalNodes = counts.reduce((a, b) => a + b, 0);
+  const counts = [projectsCount, certificatesCount, techStackCount, educationCount, experienceCount, achievementsCount, analyticsCount];
+  // Total nodes calculates portfolio entries, ignoring analytics count
+  const totalNodes = projectsCount + certificatesCount + techStackCount + educationCount + experienceCount + achievementsCount;
 
   return (
     <div className="relative min-h-screen pb-12">

@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
-import ColorThemeToggle from "@/components/ThemeToggle/ColorThemeToggle";
+import ThemeToggle from "@/components/portfolio/ThemeToggle/ThemeToggle";
+import ColorThemeToggle from "@/components/portfolio/ThemeToggle/ColorThemeToggle";
 
 export default function AdminLogin() {
   const [password, setPassword] = useState("");

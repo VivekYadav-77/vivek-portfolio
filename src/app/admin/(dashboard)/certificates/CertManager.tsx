@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { ICertificateDoc, ICertificate } from "@/types";
-import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
+import CloudinaryUpload from "@/components/admin/CloudinaryUpload";
 import { deleteCloudinaryAsset } from "@/utils/cloudinary-helpers";
-import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
+import { useAdminNotification } from "@/components/admin/AdminNotificationContext";
 
 export default function CertManager({ initialData }: { initialData: ICertificateDoc[] }) {
   const { showAlert, showConfirm } = useAdminNotification();

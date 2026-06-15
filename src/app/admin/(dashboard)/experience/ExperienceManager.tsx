@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { IExperienceDoc, IExperience, ISiteConfigDoc } from "@/types";
-import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
-import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
+import { useAdminNotification } from "@/components/admin/AdminNotificationContext";
+import CloudinaryUpload from "@/components/admin/CloudinaryUpload";
 import { deleteCloudinaryAsset } from "@/utils/cloudinary-helpers";
 
 export default function ExperienceManager({ initialData, siteConfig }: { initialData: IExperienceDoc[], siteConfig?: ISiteConfigDoc }) {

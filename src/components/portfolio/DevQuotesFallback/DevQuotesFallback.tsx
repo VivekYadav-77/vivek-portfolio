@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { DEV_QUOTES, styles } from '../../constants/dev-pipeline';
+import { DEV_QUOTES, styles } from '@/constants/dev-pipeline';
 
 // ─── ANIMATED QUOTES FALLBACK ──────────────────────────────────────────────
 export default function DevQuotesFallback() {

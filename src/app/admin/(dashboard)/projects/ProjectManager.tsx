@@ -3,10 +3,10 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IProjectDoc, IProject, ITechStackDoc } from "@/types";
-import CloudinaryUpload from "@/components/Admin/CloudinaryUpload";
+import CloudinaryUpload from "@/components/admin/CloudinaryUpload";
 import { deleteCloudinaryAsset } from "@/utils/cloudinary-helpers";
-import { useAdminNotification } from "@/components/Admin/AdminNotificationContext";
-import { ALL_DEVICONS, CustomDropdown } from "@/components/Admin/TechDropdown";
+import { useAdminNotification } from "@/components/admin/AdminNotificationContext";
+import { ALL_DEVICONS, CustomDropdown } from "@/components/admin/TechDropdown";
 
 export default function ProjectManager({ initialData }: { initialData: IProjectDoc[] }) {
   const { showAlert, showConfirm } = useAdminNotification();
