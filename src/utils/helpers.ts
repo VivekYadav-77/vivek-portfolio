@@ -23,7 +23,8 @@ export const getDownloadUrl = (url: string | undefined): string => {
   return url;
 };
 
-export const triggerDownload = async (url: string, filename: string = 'Resume.pdf') => {
+export const triggerDownload = async (url: string | undefined, filename: string = 'Resume.pdf') => {
+  if (!url) return;
   try {
     const response = await fetch(url);
     const blob = await response.blob();
