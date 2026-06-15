@@ -1,0 +1,776 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CYBER-NATURE NEO-BRUTALIST ADMIN DESIGN SYSTEM
+   ============================================================
+   Based on Design.md — High-contrast, raw structural elements,
+   acid-toned accents, Anton headlines, JetBrains Mono body,
+   4–6px borders, 6px hard shadows, zero gradients/blur.
+   ============================================================ */
+
+/* ── Design Tokens (Light Mode — Default) ──────────────────── */
+@theme inline {
+  /* Canvas & Surfaces */
+  --color-admin-bg: #F5F5F5;
+  --color-admin-surface: #FFFFFF;
+  --color-admin-surface-dim: #DADADA;
+  --color-admin-surface-container: #EEEEEE;
+
+  /* Structural */
+  --color-admin-border: #000000;
+  --color-admin-text: #1A1C1C;
+  --color-admin-muted: #3A4A43;
+
+  --color-admin-mint: var(--clr-primary);
+  --color-admin-pink: #FF10F0;
+  --color-admin-yellow: #FFF000;
+  --color-admin-accent: #c084fc;
+  --color-admin-gold: #fbbf24;
+  --color-admin-emerald: #10b981;
+  --color-admin-rose: #f43f5e;
+
+  /* Semantic Colors */
+  --color-admin-primary: var(--clr-primary);
+  --color-admin-on-primary: #FFFFFF;
+  --color-admin-primary-container: var(--clr-primary-container);
+  --color-admin-on-primary-container: #007255;
+
+  --color-admin-secondary: #A7009D;
+  --color-admin-on-secondary: #FFFFFF;
+  --color-admin-secondary-container: #D100C5;
+
+  --color-admin-tertiary: #676000;
+  --color-admin-tertiary-container: #F4E500;
+  --color-admin-on-tertiary-container: #6C6500;
+
+  --color-admin-error: #BA1A1A;
+  --color-admin-error-container: #FFDAD6;
+
+  /* Shadows — 100% solid black, no blur */
+  --shadow-admin-neo: 6px 6px 0px 0px #000;
+  --shadow-admin-neo-sm: 4px 4px 0px 0px #000;
+  --shadow-admin-neo-xs: 2px 2px 0px 0px #000;
+  --shadow-admin-neo-active: 0px 0px 0px 0px #000;
+
+  /* Spacing from Design.md */
+  --spacing-admin-border: 4px;
+  --spacing-admin-border-thick: 6px;
+  --spacing-admin-shadow-offset: 6px;
+  --spacing-admin-gutter: 24px;
+  --spacing-admin-margin-mobile: 16px;
+  --spacing-admin-margin-desktop: 40px;
+
+  /* Animation durations */
+  --animate-slide-up-stagger: slide-up-stagger 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-pop-in: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ── Dark Mode Tokens — Vibrant, not muted ─────────────────── */
+html.dark {
+  --color-admin-bg: #0C0C0C;
+  --color-admin-surface: #1A1A1A;
+  --color-admin-surface-dim: #111111;
+  --color-admin-surface-container: #1E1E1E;
+
+  --color-admin-border: rgba(255, 255, 255, 0.2);
+  --color-admin-text: #F1F1F1;
+  --color-admin-muted: rgba(255, 255, 255, 0.5);
+
+  /* Keep accents VIBRANT in dark mode — user says vibe should not disappear */
+  --color-admin-mint: var(--clr-primary);
+  --color-admin-pink: #FF30F0;
+  --color-admin-yellow: #FFF000;
+  --color-admin-accent: #c084fc;
+  --color-admin-gold: #fbbf24;
+  --color-admin-emerald: #10b981;
+  --color-admin-rose: #f43f5e;
+
+  --color-admin-primary: var(--clr-primary);
+  --color-admin-on-primary: #002116;
+  --color-admin-primary-container: var(--clr-primary-container);
+  --color-admin-on-primary-container: #36FFC4;
+
+  --color-admin-secondary: #FFACED;
+  --color-admin-on-secondary: #390035;
+  --color-admin-secondary-container: #83007B;
+
+  --color-admin-tertiary: #D7CA00;
+  --color-admin-tertiary-container: #4D4800;
+  --color-admin-on-tertiary-container: #F5E700;
+
+  --color-admin-error: #FFB4AB;
+  --color-admin-error-container: #93000A;
+
+  /* Dark shadows — translucent white glow */
+  --shadow-admin-neo: 6px 6px 0px 0px rgba(255, 255, 255, 0.12);
+  --shadow-admin-neo-sm: 4px 4px 0px 0px rgba(255, 255, 255, 0.1);
+  --shadow-admin-neo-xs: 2px 2px 0px 0px rgba(255, 255, 255, 0.08);
+  --shadow-admin-neo-active: 0px 0px 0px 0px rgba(255, 255, 255, 0);
+}
+
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+/* Sway — gentle pendulum for cards & frames */
+@keyframes sway {
+  0%   { transform: rotate(-1.5deg) translateX(-2px); }
+  50%  { transform: rotate(1.5deg) translateX(2px); }
+  100% { transform: rotate(-1.5deg) translateX(-2px); }
+}
+
+/* Float — bobbing for cyborg bird */
+@keyframes float {
+  0%   { transform: translateY(0px) rotate(12deg); }
+  50%  { transform: translateY(-15px) rotate(14deg); }
+  100% { transform: translateY(0px) rotate(12deg); }
+}
+
+/* Tree fade-in — digital tree draw effect */
+@keyframes treeFadeIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to   { opacity: 0.8; transform: translateY(12px) scale(1); }
+}
+
+/* Slide up stagger — page entry */
+@keyframes slide-up-stagger {
+  0%   { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Pop in — form/modal entry */
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(0.95); }
+  50%  { transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Pulse glow — for status indicators */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--color-admin-mint); }
+  50%      { box-shadow: 0 0 12px 4px var(--color-admin-mint); }
+}
+
+/* Glitch Animation */
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* Perspective Grid Move */
+@keyframes grid-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 40px; }
+}
+
+
+/* ============================================================
+   ANIMATION UTILITY CLASSES
+   ============================================================ */
+
+.sway-animation {
+  transform-origin: top center;
+  animation: sway 5s ease-in-out infinite;
+}
+
+.float-animation {
+  animation: float 4s ease-in-out infinite;
+}
+
+.tree-draw-effect {
+  animation: treeFadeIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .sway-animation, .float-animation, .tree-draw-effect, .glitch-hover:hover {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Glitch Hover */
+.glitch-hover:hover {
+  animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+  text-shadow: 2px 0 var(--color-admin-pink), -2px 0 var(--color-admin-mint);
+}
+
+
+/* ============================================================
+   STICKER ROTATIONS — DIY chaotic feel
+   ============================================================ */
+
+.sticker-rotate-left  { transform: rotate(-2deg); }
+.sticker-rotate-right { transform: rotate(3deg); }
+
+
+/* ============================================================
+   STRUCTURAL UTILITIES
+   ============================================================ */
+
+.admin-bg {
+  background-color: var(--color-admin-bg);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  color: var(--color-admin-text);
+  font-family: 'JetBrains Mono', monospace;
+  /* Custom Cursor Base */
+  cursor: crosshair;
+}
+
+html.dark .admin-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+}
+
+/* CRT Scanlines Overlay */
+.scanlines {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.05));
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 9998; /* Below cursor, above UI */
+}
+html.dark .scanlines {
+  background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+  background-size: 100% 4px;
+}
+
+/* Custom Cyber Cursor */
+.cyber-cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 8px; height: 8px;
+  background-color: var(--color-admin-mint);
+  border: 1px solid #000;
+  border-radius: 0; /* brutalist square */
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+  mix-blend-mode: difference;
+}
+.cyber-cursor-trail {
+  position: fixed;
+  top: 0; left: 0;
+  width: 30px; height: 30px;
+  border: 2px solid var(--color-admin-pink);
+  border-radius: 0; /* brutalist square */
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s linear, width 0.2s, height 0.2s, border-color 0.2s;
+  mix-blend-mode: difference;
+}
+/* Hovering states for cursor */
+.cyber-cursor-dot.hovering {
+  width: 16px; height: 16px;
+  background-color: var(--color-admin-pink);
+}
+.cyber-cursor-trail.hovering {
+  width: 50px; height: 50px;
+  border-color: var(--color-admin-mint);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* Dynamic Perspective Grid */
+.cyber-grid {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background-image: 
+    linear-gradient(var(--color-admin-mint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-admin-mint) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center bottom;
+  transform: perspective(600px) rotateX(70deg) translateY(100px) translateZ(-200px);
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0; /* Background level */
+  animation: grid-move 5s linear infinite;
+  transform-origin: center bottom;
+}
+html.dark .cyber-grid {
+  opacity: 0.08;
+}
+
+.admin-surface { background-color: var(--color-admin-surface); }
+.admin-border  { border: var(--spacing-admin-border) solid var(--color-admin-border); }
+.admin-border-thick { border: var(--spacing-admin-border-thick) solid var(--color-admin-border); }
+
+/* Neo-Brutalist shadows */
+.neo-shadow    { box-shadow: var(--shadow-admin-neo); }
+.neo-shadow-sm { box-shadow: var(--shadow-admin-neo-sm); }
+.neo-shadow-xs { box-shadow: var(--shadow-admin-neo-xs); }
+
+
+/* ============================================================
+   CARD COMPONENT
+   ============================================================ */
+
+.admin-card {
+  background-color: var(--color-admin-surface);
+  border: var(--spacing-admin-border) solid var(--color-admin-border);
+  box-shadow: var(--shadow-admin-neo);
+  border-radius: 0;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-card:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-admin-neo-sm);
+}
+
+/* Card Lift and Glow Variations */
+.card-glow-mint:hover {
+  box-shadow: 10px 10px 0px 0px var(--color-admin-border), 0 0 20px rgba(0, 255, 194, 0.4);
+  transform: translate(-4px, -4px);
+}
+.card-glow-pink:hover {
+  box-shadow: 10px 10px 0px 0px var(--color-admin-border), 0 0 20px rgba(255, 16, 240, 0.4);
+  transform: translate(-4px, -4px);
+}
+.card-glow-yellow:hover {
+  box-shadow: 10px 10px 0px 0px var(--color-admin-border), 0 0 20px rgba(255, 240, 0, 0.4);
+  transform: translate(-4px, -4px);
+}
+
+html.dark .card-glow-mint:hover {
+  box-shadow: 10px 10px 0px 0px #000, 0 0 20px rgba(0, 255, 194, 0.6);
+}
+html.dark .card-glow-pink:hover {
+  box-shadow: 10px 10px 0px 0px #000, 0 0 20px rgba(255, 48, 240, 0.6);
+}
+html.dark .card-glow-yellow:hover {
+  box-shadow: 10px 10px 0px 0px #000, 0 0 20px rgba(255, 240, 0, 0.6);
+}
+
+/* Tape Accent Decoration */
+.tape-accent {
+  position: absolute;
+  width: 40px;
+  height: 15px;
+  background: rgba(0,0,0,0.1);
+  border: 1px solid rgba(0,0,0,0.2);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+}
+html.dark .tape-accent {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Digital Moss / Overgrowth */
+.digital-moss {
+  position: relative;
+}
+.digital-moss::after {
+  content: "";
+  position: absolute;
+  top: -8px; left: -8px;
+  width: 50px; height: 50px;
+  /* Abstract digital/geometric moss SVG */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0 L60,0 L60,20 L40,20 L40,40 L20,40 L20,60 L0,60 Z M10,10 L30,10 L30,30 L10,30 Z M0,70 L20,70 L20,90 L0,90 Z' fill='%2300FFC2' /%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.8);
+}
+.digital-moss:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+html.dark .digital-moss::after {
+  filter: drop-shadow(0 0 5px rgba(0,255,194,0.5));
+}
+
+
+/* ============================================================
+   BUTTON COMPONENT — Hard Push Mechanics
+   ============================================================ */
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0.625rem 1.25rem;
+  background-color: var(--color-admin-surface);
+  color: var(--color-admin-text);
+  border: var(--spacing-admin-border) solid var(--color-admin-border);
+  box-shadow: var(--shadow-admin-neo-sm);
+  transition: all 0.15s ease-out;
+  cursor: pointer;
+  border-radius: 0;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.admin-btn:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-admin-neo-xs);
+}
+
+/* Hard-push active — button physically presses into shadow */
+.admin-btn:active:not(:disabled),
+.btn-hard-push:active {
+  transform: translate(4px, 4px) !important;
+  box-shadow: var(--shadow-admin-neo-active) !important;
+}
+
+.admin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+/* ── Button Variants ───────────────────────────────────────── */
+
+/* Neo-Mint — Primary actions */
+.admin-btn-mint,
+.admin-btn-primary {
+  background-color: var(--color-admin-mint);
+  color: #000;
+  border-color: #000;
+  box-shadow: 6px 6px 0px 0px #000;
+}
+.admin-btn-mint:hover:not(:disabled),
+.admin-btn-primary:hover:not(:disabled) {
+  box-shadow: 4px 4px 0px 0px #000;
+  transform: translate(2px, 2px);
+}
+
+/* Bright Yellow — Secondary/Highlight */
+.admin-btn-yellow {
+  background-color: var(--color-admin-yellow);
+  color: #000;
+  border-color: #000;
+  box-shadow: 6px 6px 0px 0px #000;
+}
+.admin-btn-yellow:hover:not(:disabled) {
+  box-shadow: 4px 4px 0px 0px #000;
+  transform: translate(2px, 2px);
+}
+
+/* Electric Pink — Destructive/Danger */
+.admin-btn-pink,
+.admin-btn-danger {
+  background-color: var(--color-admin-pink);
+  color: #000;
+  border-color: #000;
+  box-shadow: 6px 6px 0px 0px #000;
+}
+.admin-btn-pink:hover:not(:disabled),
+.admin-btn-danger:hover:not(:disabled) {
+  box-shadow: 4px 4px 0px 0px #000;
+  transform: translate(2px, 2px);
+}
+
+/* Dark mode: keep button shadows visible */
+html.dark .admin-btn-mint,
+html.dark .admin-btn-primary,
+html.dark .admin-btn-yellow,
+html.dark .admin-btn-pink,
+html.dark .admin-btn-danger {
+  border-color: #000;
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 0.5);
+}
+html.dark .admin-btn-mint:hover:not(:disabled),
+html.dark .admin-btn-primary:hover:not(:disabled),
+html.dark .admin-btn-yellow:hover:not(:disabled),
+html.dark .admin-btn-pink:hover:not(:disabled),
+html.dark .admin-btn-danger:hover:not(:disabled) {
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ============================================================
+   INPUT COMPONENT
+   ============================================================ */
+
+.admin-input {
+  width: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  background-color: var(--color-admin-surface);
+  color: var(--color-admin-text);
+  border: var(--spacing-admin-border) solid var(--color-admin-border);
+  padding: 0.75rem 1rem;
+  outline: none;
+  border-radius: 0;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-input::placeholder {
+  color: var(--color-admin-muted);
+  opacity: 0.6;
+}
+
+.admin-input:focus {
+  border-color: var(--color-admin-mint);
+  box-shadow: 4px 4px 0px 0px var(--color-admin-mint);
+}
+
+/* Pink focus for destructive contexts (optional utility) */
+.admin-input-danger:focus {
+  border-color: var(--color-admin-pink);
+  box-shadow: 4px 4px 0px 0px var(--color-admin-pink);
+}
+
+/* Select arrow fix */
+.admin-input select,
+select.admin-input {
+  appearance: auto;
+}
+
+
+/* ============================================================
+   BADGE / STICKER LABELS (Chips)
+   ============================================================ */
+
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid #000;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: var(--color-admin-surface);
+  color: var(--color-admin-text);
+}
+
+.admin-badge-mint {
+  background-color: var(--color-admin-mint);
+  color: #000;
+  border-color: #000;
+}
+
+.admin-badge-pink {
+  background-color: var(--color-admin-pink);
+  color: #000;
+  border-color: #000;
+}
+
+.admin-badge-yellow {
+  background-color: var(--color-admin-yellow);
+  color: #000;
+  border-color: #000;
+}
+
+/* Legacy aliases for compatibility */
+.admin-badge-lime { 
+  background-color: var(--color-admin-mint); 
+  color: #000; 
+  border-color: #000; 
+}
+.admin-badge-cyan { 
+  background-color: var(--color-admin-yellow); 
+  color: #000; 
+  border-color: #000; 
+}
+
+
+/* ============================================================
+   ICON FRAME — Bordered icon containers (from Design.html)
+   ============================================================ */
+
+.admin-icon-frame {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: var(--spacing-admin-border) solid var(--color-admin-border);
+  background-color: var(--color-admin-surface-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-admin-neo-sm);
+  flex-shrink: 0;
+}
+
+
+/* ============================================================
+   NAV LINK — Sidebar navigation items
+   ============================================================ */
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-admin-text);
+  background-color: var(--color-admin-surface);
+  border: var(--spacing-admin-border) solid var(--color-admin-border);
+  box-shadow: var(--shadow-admin-neo-sm);
+  transition: all 0.15s ease-out;
+  text-decoration: none;
+  border-radius: 0;
+}
+
+.admin-nav-link:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-admin-neo-xs);
+}
+
+/* Active state — pushed in, mint accent */
+.admin-nav-link-active {
+  background-color: var(--color-admin-primary-container);
+  color: var(--color-admin-on-primary-container);
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+
+/* ============================================================
+   TOPBAR — Yellow header strip
+   ============================================================ */
+
+.admin-topbar {
+  background-color: var(--color-admin-surface);
+  border-bottom: var(--spacing-admin-border) solid var(--color-admin-border);
+  color: var(--color-admin-text);
+}
+
+html.dark .admin-topbar {
+  background-color: var(--color-admin-surface);
+  border-bottom-color: var(--color-admin-border);
+  color: var(--color-admin-text);
+}
+
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+
+.admin-sidebar {
+  background-color: var(--color-admin-surface);
+  border-right: var(--spacing-admin-border) solid var(--color-admin-border);
+  box-shadow: var(--shadow-admin-neo);
+}
+
+
+/* ============================================================
+   CHECKBOX — Neo-brutalist toggle
+   ============================================================ */
+
+.admin-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--color-admin-border);
+  background-color: var(--color-admin-surface);
+  cursor: pointer;
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.admin-checkbox:checked {
+  background-color: var(--color-admin-mint);
+  border-color: #000;
+}
+
+.admin-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: #000;
+}
+
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+
+.admin-heading-display {
+  font-family: 'Anton', sans-serif;
+  font-size: 4rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.admin-heading-xl {
+  font-family: 'Anton', sans-serif;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.admin-heading-lg {
+  font-family: 'Anton', sans-serif;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.admin-heading-md {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.admin-body-lg {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.admin-body-md {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.admin-label-bold {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+/* ============================================================
+   SCROLLBAR — Brutalist
+   ============================================================ */
+
+.admin-bg ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.admin-bg ::-webkit-scrollbar-track {
+  background: var(--color-admin-bg);
+}
+
+.admin-bg ::-webkit-scrollbar-thumb {
+  background: var(--color-admin-border);
+  border: 1px solid var(--color-admin-bg);
+}

@@ -1,100 +1,118 @@
 <div align="center">
-  <br />
-  <img src="./src/assests/logo.svg" alt="VYP Logo" width="80" />
-  <h2>Vivek Yadav | Full Stack Developer</h2>
-  <p>An immersive, interactive developer portfolio featuring a live AI assistant, dynamic app windows, GitHub repository syncing, and a sleek modern UI built on the MERN stack.</p>
 
-  <p align="center">
-    <img src="https://img.shields.io/badge/React-18-blue.svg?logo=react&logoColor=white" alt="React" />
-    <img src="https://img.shields.io/badge/Vite-Build_Tool-646CFF.svg?logo=vite&logoColor=white" alt="Vite" />
-    <img src="https://img.shields.io/badge/Tailwind_CSS-Utility_First-38B2AC.svg?logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
-    <img src="https://img.shields.io/badge/Node.js-Backend-339933.svg?logo=node.js&logoColor=white" alt="Node JS" />
-    <img src="https://img.shields.io/badge/Gemini-AI_Assistant-8E75B2.svg?logo=googlebard&logoColor=white" alt="Gemini AI" />
-  </p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo.svg">
+  <source media="(prefers-color-scheme: light)" srcset="public/logo.svg">
+  <img alt="Portfolio Logo" src="public/logo.svg" width="120">
+</picture>
+
+# Developer Portfolio & Cyber-Admin Ecosystem
+
+A modern, high-performance developer portfolio featuring a **custom-built Admin Dashboard** for managing content (projects, experiences, analytics, certificates) dynamically. Built with **Next.js 16, React 19, Tailwind CSS v4, and MongoDB**.
+
+[**Live Preview**](https://your-domain.com) • [**Admin Panel**](#)
+
 </div>
 
 ---
 
-## 🙋‍♂️ About Me
+<div align="center">
 
-Hi, I'm **Vivek Yadav**, a dedicated Full Stack Developer. I specialize in engineering highly interactive, scalable, and responsive web applications using the MERN stack (MongoDB, Express, React, Node.js). I thrive on exploring emerging technologies and resolving complex architectural challenges with clean, efficient code. 
+### 🌍 Frontend Public Portfolio
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/dashboard/frontend-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="public/dashboard/frontend-light.png">
+  <img alt="Frontend Portfolio Demo" src="public/dashboard/frontend-dark.png" style="border-radius: 8px; max-width: 100%; margin-bottom: 20px;">
+</picture>
 
-- 📧 **Email**: [shivamyadav9462@gmail.com](mailto:shivamyadav9462@gmail.com)
-- 💼 **LinkedIn**: [linkedin.com/in/vivekyadav94](https://www.linkedin.com/in/vivekyadav94/)
-- 🐙 **GitHub**: [@VivekYadav-77](https://github.com/VivekYadav-77)
+### 🔐 Cyber-Admin Dashboard
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/dashboard/admin-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="public/dashboard/admin-light.png">
+  <img alt="Admin Dashboard Demo" src="public/dashboard/admin-dark.png" style="border-radius: 8px; max-width: 100%;">
+</picture>
 
----
-
-## ✨ Key Technical Features
-
-This portfolio is not just a static display of projects, but an immersive web application designed to demonstrate my engineering capabilities:
-
-- 🤖 **Interactive AI CLI (VYP)**: A floating macOS-style terminal embedded globally. Powered by the Google Gemini API, allowing visitors to ask natural-language questions about my resume, tech stack, and experience directly in the browser.
-- 🚀 **App Launcher & Window Management**: A custom-built `/apps` ecosystem inside the terminal that launches dynamic, fully functional React window components containing live iframes of my projects with independent drag, resize, and z-index focal behaviors.
-- 🔄 **Active Sync Git Pipeline**: Extracts, analyzes, and caches my most recently active public GitHub repositories on the fly.
-- 🎨 **Scalable Modular Architecture**: A heavily componentized React architecture explicitly separating functional logic, custom hooks, centralized configuration constants, and pure UI elements.
-- 🌗 **Advanced Theming System**: Robust Light and Dark mode capabilities driven seamlessly by custom CSS variables, Tailwind classes, and granular transitions.
+</div>
 
 ---
 
-## 🛠️ Main Technology Stack
+## 🚀 Features
 
-| Category | Technologies |
+### 🌍 Frontend (Public Portfolio)
+- **Stunning UI/UX**: Designed with sleek aesthetics, micro-animations, and glassmorphism.
+- **Theme Toggling**: Seamless light/dark mode support (`next-themes`).
+- **Dynamic Content**: Projects, tech stack, education, and achievements are fetched straight from the database.
+- **Responsive**: Mobile-first design looking flawless on all screen sizes.
+
+### 🔐 Backend & Admin Dashboard (Cyber-Admin)
+- **Secure Authentication**: JWT-based authentication with `bcryptjs` password hashing.
+- **Content Management**: Add, edit, or delete projects, skills, certificates, and more on the fly without touching code.
+- **Traffic Analytics & Geolocation**: Built-in analytics tracking unique visitors, traffic charts, and location (country/city) natively leveraging Vercel IP headers.
+- **Image Uploads**: Integrated with `Cloudinary` for seamless asset management directly from the dashboard.
+- **Privacy-First Tracking**: User IPs are hashed using SHA-256 for GDPR-compliant traffic tracking.
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technology |
 |---|---|
-| **Frontend** | React 18, Vite, HTML5, CSS3, Tailwind CSS |
-| **Backend & Databases** | Node.js, Express, MongoDB (MERN Stack) |
-| **External Integrations** | GitHub REST API, Google Gemini AI API |
-| **Deployment** | Vercel / Netlify |
+| **Framework** | Next.js 16.2 (App Router), React 19 |
+| **Styling & UI** | Tailwind CSS v4, Framer Motion |
+| **Database & ORM** | MongoDB, Mongoose |
+| **Authentication** | JSON Web Tokens (JWT), BcryptJS |
+| **Asset Management**| Cloudinary API |
+| **Validation** | Zod |
 
 ---
 
-## 📂 Project Architecture
+## ⚙️ Local Development Setup
 
-The original monolithic architecture was purposely refactored into strict functional boundaries and clear service injection layers to make maintaining and scaling the application effortless:
-
-```text
-src/
-├── assets/          # Static assets, PDFs, and vector graphics
-├── components/      # Modular React UI components (Hero, Navbar, Terminal Widget)
-├── constants/       # Global constants (configuration, project data, routing dictionaries)
-├── hooks/           # Custom React hooks (useTheme, useTypewriter)
-├── services/        # External API integrations (gemini.service.js)
-├── styles/          # Global stylesheets and overriding theme design tokens
-├── utils/           # Shared helper utilities and formatting abstractions
-├── App.jsx          # Root application layout boundary
-└── main.jsx         # React DOM entry point
+### 1. Clone the repository
+```bash
+git clone https://github.com/VivekYadav-77/vivek-portfolio.git
+cd vivek-portfolio
 ```
 
----
-
-## 🚀 Local Development Setup
-
-To test the application infrastructure locally:
-
-### 1. Prerequisites
-Ensure you have **Node.js (v18+)** and **npm/yarn** installed locally.
-
-### 2. Installation
+### 2. Install dependencies
 ```bash
-git clone https://github.com/VivekYadav-77/portfolio-website.git
-cd portfolio-website
 npm install
 ```
 
 ### 3. Environment Variables
-Create a `.env` file in the root directory and securely append your internal AI configuration keys for the terminal intelligence:
+Create a `.env` file in the root directory and configure the following variables:
+
 ```env
-VITE_GEMINI_API_KEY="your_gemini_api_key_here"
-VITE_GEMINI_MODEL="gemini-1.5-flash"
+# Database
+MONGODB_URI=your_mongodb_connection_string
+
+# Authentication
+JWT_SECRET=your_super_secret_jwt_key
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=your_secure_password
+
+# Cloudinary (For image uploads via Admin Panel)
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
 ```
 
-### 4. Run Development Server
+### 4. Run the development server
 ```bash
 npm run dev
 ```
-Navigate your browser to `http://localhost:5173` to interact with the local development build.
+Your application will be available at [http://localhost:3000](http://localhost:3000).
 
 ---
+
+## 📈 Vercel Deployment & Analytics
+
+This project is optimized for deployment on [Vercel](https://vercel.com). 
+
+**Note on Analytics**: The custom traffic analytics dashboard relies on Vercel's Edge network headers (`x-vercel-ip-country`, `x-vercel-ip-city`). Once deployed to Vercel, the Geographic Region tracking on the Admin Dashboard will automatically begin capturing real traffic data.
+
+---
+
 <div align="center">
-  <sub>Built with React, Vite, and lots of coffee. ☕</sub>
+  Built with ❤️ by Vivek Yadav
 </div>
