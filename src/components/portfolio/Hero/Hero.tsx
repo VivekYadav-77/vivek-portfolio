@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from 'react';
 import { IOwnerInfo } from "@/types";
-import { getDownloadUrl } from "@/utils/helpers";
+import { getDownloadUrl, triggerDownload } from "@/utils/helpers";
 
 interface HeroProps {
   owner: IOwnerInfo;
@@ -100,15 +100,13 @@ export default function Hero({ owner, resumeUrl, heroSubtitle, whoamiMission, wh
                 Contact Me
               </a>
               {resumeUrl && (
-                <a 
-                  href={getDownloadUrl(resumeUrl)} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-primary text-primary hover:bg-primary/10 px-8 py-3.5 rounded-full font-bold transition-all hover:-translate-y-1"
+                <button 
+                  onClick={() => triggerDownload(resumeUrl, 'Vivek_Yadav_Resume.pdf')} 
+                  className="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-primary text-primary hover:bg-primary/10 px-8 py-3.5 rounded-full font-bold transition-all hover:-translate-y-1 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-xl">download</span>
                   Download Resume
-                </a>
+                </button>
               )}
             </div>
 
@@ -146,14 +144,15 @@ export default function Hero({ owner, resumeUrl, heroSubtitle, whoamiMission, wh
                     >
                       <span className="material-symbols-outlined text-[16px]">visibility</span> View
                     </a>
-                    <a
-                      href={getDownloadUrl(resumeUrl)}
-                      download="Vivek_Yadav_Resume.pdf"
-                      className="px-5 py-4 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors flex items-center gap-3 text-xs font-label uppercase tracking-wider"
-                      onClick={() => setShowResumeMenu(false)}
+                    <button
+                      onClick={() => {
+                        triggerDownload(resumeUrl, 'Vivek_Yadav_Resume.pdf');
+                        setShowResumeMenu(false);
+                      }}
+                      className="px-5 py-4 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors flex items-center justify-start gap-3 text-xs font-label uppercase tracking-wider w-full text-left"
                     >
                       <span className="material-symbols-outlined text-[16px]">download</span> Download
-                    </a>
+                    </button>
                   </div>
                 )}
               </div>

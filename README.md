@@ -88,8 +88,8 @@ MONGODB_URI=your_mongodb_connection_string
 
 # Authentication
 JWT_SECRET=your_super_secret_jwt_key
-ADMIN_USERNAME=admin
-ADMIN_PASSWORD=your_secure_password
+# Generate hash using: npx tsx -e "import { hashPassword } from './src/lib/auth'; hashPassword('your-password').then(console.log)"
+ADMIN_PASSWORD_HASH=your_bcrypt_hashed_password
 
 # Cloudinary (For image uploads via Admin Panel)
 CLOUDINARY_CLOUD_NAME=your_cloud_name

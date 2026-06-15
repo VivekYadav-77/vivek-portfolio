@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import ColorThemeToggle from '../ThemeToggle/ColorThemeToggle';
 import { INavLink } from '@/types';
-import { getDownloadUrl } from '@/utils/helpers';
+import { getDownloadUrl, triggerDownload } from '@/utils/helpers';
 
 interface NavbarProps {
   navLinks: INavLink[];
@@ -81,15 +81,13 @@ export default function Navbar({ navLinks, resumeUrl }: NavbarProps) {
         </div>
         
         {resumeUrl && (
-          <a 
-            href={getDownloadUrl(resumeUrl)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:flex items-center justify-center p-2 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+          <button 
+            onClick={() => triggerDownload(resumeUrl, 'Vivek_Yadav_Resume.pdf')}
+            className="hidden sm:flex items-center justify-center p-2 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors cursor-pointer"
             title="Download Resume"
           >
             <span className="material-symbols-outlined text-[20px]">download</span>
-          </a>
+          </button>
         )}
         
         <button
