@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
     await connectDB();
 
     // 1. Get IP address securely
-    let ip = request.headers.get("x-forwarded-for") || request.ip || "127.0.0.1";
+    let ip = request.headers.get("x-forwarded-for") || "127.0.0.1";
     // x-forwarded-for can be a comma-separated list if it passed through multiple proxies. Take the first one.
     if (ip.includes(",")) {
       ip = ip.split(",")[0].trim();

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VivekYadav-77/vivek-portfolio/main/public/logo.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/VivekYadav-77/vivek-portfolio/main/public/logo.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo.svg">
+  <source media="(prefers-color-scheme: light)" srcset="public/logo.svg">
   <img alt="Portfolio Logo" src="public/logo.svg" width="120">
 </picture>
 
