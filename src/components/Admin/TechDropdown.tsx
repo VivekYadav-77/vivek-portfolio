@@ -95,6 +95,7 @@ export const CATEGORY_TO_DEVICONS: Record<string, { icon: string, label: string 
     { icon: "api", label: "WebRTC" },
     { icon: "devicon-openapi-original", label: "OpenAPI / Swagger" },
     { icon: "api", label: "Webhooks" },
+    { icon: "key", label: "JWT" },
     { icon: "api", label: "Apollo" },
     { icon: "devicon-socketio-original", label: "Socket.io" },
     { icon: "devicon-php-plain", label: "PHP Backend" },

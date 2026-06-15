@@ -5,6 +5,7 @@ import AdminClientShell from "./AdminClientShell";
 
 const NAV_LINKS = [
   { name: "Ecosystem",       href: "/admin",              icon: "eco" },
+  { name: "Analytics",       href: "/admin/analytics",    icon: "analytics" },
   { name: "Project Bionics", href: "/admin/projects",     icon: "precision_manufacturing" },
   { name: "Certificates",    href: "/admin/certificates", icon: "workspace_premium" },
   { name: "Skill Orchard",   href: "/admin/techstack",    icon: "psychology" },
